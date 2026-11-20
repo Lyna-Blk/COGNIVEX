@@ -7,7 +7,7 @@
 - Version consultée et date : Nomenclature MIPH (août 2026)
 
 - Noms commerciaux, laboratoires, formes et dosages :
-  - Aucune spécialité listée
+  - Aucune spécialité listée
 
 
 ## Documents de référence

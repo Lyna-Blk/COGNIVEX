@@ -7,16 +7,16 @@
 - Version consultée et date : Nomenclature MIPH (août 2026)
 
 - Noms commerciaux, laboratoires, formes et dosages :
-  - DAGHTAN 50 — COMPRIME PELLICULE — 50MG
-  - CARDINOL BGL — COMPRIME PELLICULE SECABLE — 100MG
-  - DAGHTAN 100 — COMPRIME PELLICULE SECABLE — 100MG
-  - CARDINOL BGL — COMPRIME PELLICULE SECABLE — 50MG
-  - TENORMED — COMPRIME SECABLE — 100MG
+  - DAGHTAN 50 — COMPRIME PELLICULE — 50MG
+  - CARDINOL BGL — COMPRIME PELLICULE SECABLE — 100MG
+  - DAGHTAN 100 — COMPRIME PELLICULE SECABLE — 100MG
+  - CARDINOL BGL — COMPRIME PELLICULE SECABLE — 50MG
+  - TENORMED — COMPRIME SECABLE — 100MG
 
 
 ## Documents de référence
-- RCP : TENORMINE 100 mg, comprimé pelliculé sécable, ANSM / France, 13/03/2026, `aténolol_RCP_ANSM.pdf`
-- Notice : TENORMINE 100 mg, comprimé pelliculé sécable, ANSM / France, 03/11/2026, `aténolol_Notice_ANSM.pdf`
+- RCP : TENORMINE 100 mg, comprimé pelliculé sécable, ANSM / France, 13/03/2026, aténolol_RCP_ANSM.pdf
+- Notice : TENORMINE 100 mg, comprimé pelliculé sécable, ANSM / France, 03/11/2026, aténolol_Notice_ANSM.pdf
 
 
 ## Recherche ANPP
