@@ -2,7 +2,7 @@
 __pycache__/
 *.py[codz]
 *$py.class
-
+.venv312/
 # Distribution / packaging
 build/
 dist/
@@ -28,3 +28,10 @@ data/ocr_pipeline_log.json
 validate_corpus_metadata.py
 
 .venv312/      
+# Large binary stores — rebuild locally with scripts
+data/processed/vectordb_*/
+data/processed/vector_store/
+
+# API keys
+.env
+*.key

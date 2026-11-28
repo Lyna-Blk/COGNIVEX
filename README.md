@@ -55,6 +55,52 @@ Depuis le dossier du projet, installez les dépendances :
 ```bash
 python -m pip install -r requirements.txt
 ``` 
+
+## Avancement du projet
+
+| Semaine | Contenu | Statut |
+|---|---|---|
+| Semaine 1 | Collecte et préparation du corpus (audit, OCR, nettoyage, métadonnées) ; réponses du LLM seul, sans RAG | Terminée |
+| Semaine 2 | Découpage en chunks, embeddings, base vectorielle, comparaison mots-clés / sémantique | Terminée |
+| Semaine 3 | Normalisation des noms (DCI ↔ noms commerciaux ↔ variantes) ; graphe de connaissances | Terminée |
+
+### Semaine 1 — Préparation du corpus
+
+Le corpus (`data/corpus/`) n’est jamais modifié ; les résultats sont écrits dans `data/processed/` et `data/processed_corpus/`.
+
+| Étape | Script | Rôle |
+|---|---|---|
+| 1. Audit | `src/audit_corpus.py` | Détecte les PDF scannés, vides ou corrompus, les doublons (SHA-256) et le bruit (en-têtes/pieds de page répétés). Écrit `corpus_audit_report.json` et `.txt`. |
+| 2. OCR et nettoyage | `src/ocr_pipeline.py` | OCR (RapidOCR) des PDF scannés et des images, extraction et nettoyage des PDF avec texte. Produit un Markdown par document, avec un titre `## Page N` pour citer la page. Reprend là où il s’est arrêté. |
+| 3. Métadonnées | `src/generate_corpus_metadata.py` | Regroupe par DCI les fiches DCI, les fichiers, le type de source, le niveau d’autorité et la qualité du texte dans `corpus_metadata.json`. |
+
+### Semaine 2 — Recherche par mots-clés et recherche sémantique
+
+| Étape | Fichier | Rôle |
+|---|---|---|
+| 1. Chunks | `src/build_chunks.py` | Découpe le texte page par page en passages de 120 mots (chevauchement 20) avec DCI, marque, type de document, fichier et page. Sortie : `chunks.jsonl` (**4 411 chunks**). |
+| 2. Embeddings | `notebooks/recherche.ipynb` | Calcule les embeddings (`multilingual-e5-small`, 384 dimensions) et monte la base ChromaDB (cosinus). |
+| 3. Comparaison | `src/compare_search.py` | Pose les 8 questions de `questions_llm.md` à BM25 et à la recherche sémantique (top-5) et écrit le rapport de comparaison. |
+
+```bash
+python src/compare_search.py              # mots-clés + sémantique
+python src/compare_search.py --bm25-only  # mots-clés seulement
+```
+
+#### Premières observations (8 questions, top-5)
+- Les deux méthodes retrouvent souvent des passages différents (0 à 2 chunks communs sur 5) : elles sont complémentaires.
+- Pour une DCI précise (Q1), les deux retrouvent la bonne DCI. Pour une marque absente (Q2, CARDENSIEL), aucune ne retrouve de passage qui répond.
+- Pour les questions hors périmètre ou pièges (Q7, Q8), elles retournent quand même 5 résultats sans rapport clair.
+- Les scores sémantiques sont très proches (0,85 à 0,91) : un score élevé ne prouve pas que la réponse est dans le corpus.
+
+**Suite prévue** : seuil pour répondre « information non trouvée », recherche hybride, puis liaison avec le LLM.
+
+#### Pistes pour la suite
+
+- Ajouter un **seuil** ou une règle de décision pour répondre « information non trouvée dans les sources » quand les passages ne répondent pas à la question.
+- Tester une recherche **hybride** (BM25 + sémantique) et un filtrage par DCI.
+- Relier la recherche au LLM (Groq) avec le format de réponse prévu et les références (document, page).
+
 ## Documentation
 
 ### 1. Présentation du projet
@@ -83,6 +129,69 @@ Découpage des documents, embeddings sémantiques (TF-IDF + SVD, calculés local
 - [Semaine 2 — Comparaison mots-clés et recherche sémantique](docs/evaluation/comparaison_recherche.md)
 - [Semaine 2 — Analyse de la comparaison](docs/evaluation/analyse_comparaison_recherche.md)
 
+
+### 5. Normalisation (Semaine 3)
+
+- [Tableau d'évaluation — 40 noms testés (100 %, 40/40)](data/evaluation/normalisation_eval.csv)
+
+| Étape | Script | Rôle |
+|---|---|---|
+| 1. Dictionnaire DCI | `src/build_dci_dict.py` | Lit l'Excel et construit `dci_dict.json` : 40 DCI, noms commerciaux, ATC, formes, dosages. |
+| 2. Normaliseur | `src/normalize_names.py` | Résout un nom (DCI, commercial, variante, faute) vers la DCI canonique. Exact → alias manuel → fuzzy (rapidfuzz). |
+
+```bash
+python src/build_dci_dict.py               # génère data/knowledge_graph/dci_dict.json
+python src/normalize_names.py "dolipranee" # normalise un nom
+python src/normalize_names.py --eval       # tableau 40 noms → data/evaluation/normalisation_eval.csv
+```
+
+#### Résultats de l'évaluation (40 noms)
+
+| Méthode | Cas |
+|---|---|
+| Exact (normalisé) | DCI directes, noms commerciaux présents dans l'Excel |
+| Alias manuel | Noms commerciaux internationaux absents de l'Excel algérien (AUGMENTIN, COAPROVEL, LODOZ…) |
+| Fuzzy (rapidfuzz) | Fautes de frappe, accents manquants, dosages inclus dans la requête |
+
+**Score final : 40/40 (100 %) — 1 cas ambigu correctement signalé**
+
+### 6. Graphe de connaissances (Semaine 3)
+
+- [Graphe JSON — NetworkX node-link](data/knowledge_graph/graph.json)
+- [Graphe GraphML — pour Gephi/Cytoscape](data/knowledge_graph/graph.graphml)
+- [Résumé du graphe](data/knowledge_graph/graph_summary.md)
+
+| Étape | Script | Rôle |
+|---|---|---|
+| 3. Enrichissement chunks | `src/enrich_chunks.py` | Ajoute `dci_normalized`, `atc`, `classe`, `noms_commerciaux` à chaque chunk ; reconstruit ChromaDB (`vectordb_enriched`). |
+| 4. Graphe de connaissances | `src/build_knowledge_graph.py` | Construit le graphe NetworkX (757 nœuds, 4 210 arêtes) depuis `dci_dict.json`. |
+| 5. Recherche avec normalisation | `src/retrieval_v2.py` | Normalise la requête → DCI canonique → filtre BM25/ChromaDB par DCI. |
+
+```bash
+python src/enrich_chunks.py                                # enrichit chunks + reconstruit ChromaDB
+python src/build_knowledge_graph.py                        # construit graph.json + graph.graphml
+python src/retrieval_v2.py "DOLIPRANE posologie" --method bm25
+python src/retrieval_v2.py "amoxiciline interaction" --method hybrid
+```
+
+#### Résultats du graphe (Semaine 3)
+
+| Type de nœud | Nombre |
+|---|---|
+| DCI (substances actives) | 40 |
+| Medicament (nom commercial + forme + dosage) | 674 |
+| ClasseTherapeutique | 3 |
+| CodeATC | 40 |
+| **Total nœuds** | **757** |
+
+| Relation | Nombre |
+|---|---|
+| EST_GENERIQUE_DE (Médicament → DCI) | 674 |
+| APPARTIENT_A (DCI → Classe) | 40 |
+| A_CODE_ATC (DCI → ATC) | 40 |
+| MEME_CLASSE_QUE (DCI ↔ DCI) | 496 |
+| EQUIVALENT_A (Médicament ↔ Médicament) | 2 960 |
+| **Total arêtes** | **4 210** |
 
 ## Équipe
 - Lyna Anfel BELKHAIRI
