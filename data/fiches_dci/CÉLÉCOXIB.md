@@ -55,10 +55,10 @@
 ## Sources consultées
 - Nomenclature nationale des produits pharmaceutiques (MIPH, version août 2026) — présence, noms commerciaux, formes, dosages, code ATC (via le fichier Excel du cours) — Algérie — https://www.miph.gov.dz/fr/ — août 2026
 - ANPP — recherche du RCP et de la notice algériens (document ANPP non trouvé) — Algérie — https://anpp.dz — 17/11/2026
-- RCP au format algérien — laboratoire LDM (Constantine) — RCP de CEBREX 100 mg, gélule ; CEBREX 200 mg, gélule (texte daté : Avril 2024) — Algérie — [provenance exacte et lien à confirmer : ANPP ou site du laboratoire] — [date de consultation à compléter]
+- RCP au format algérien — laboratoire LDM (Constantine) — RCP de CEBREX 100 mg, gélule ; CEBREX 200 mg, gélule (texte daté : Avril 2024) — Algérie — 17/11/2026
 - Base de Données Publique des Médicaments (ANSM) — RCP et notice de CELEBREX 100 mg, gélule ; CELEBREX 200 mg, gélule (mise à jour ANSM : 12/09/2025) — France — https://base-donnees-publique.medicaments.gouv.fr/ — consulté le 18/11/2026
-- ANSM — RCP et notice du médicament. — France — https://ansm.sante.fr/ — [à compléter : date de consultation]
-- Dzair Pharma — Code et classification ATC du médicament. — Algérie — https://www.dzairpharma.com/ — [à compléter : date de consultation]
+- ANSM — RCP et notice du médicament. — France — https://ansm.sante.fr/ — 17/11/2026
+- Dzair Pharma — Code et classification ATC du médicament. — Algérie — https://www.dzairpharma.com/ — 17/11/2026
 - PubMed — Revue systématique comparant les traitements antibiotiques de première intention de l'otite moyenne aiguë chez l'enfant. — États-Unis — https://pubmed.ncbi.nlm.nih.gov/ — 18/11/2026
 
 ## Précision

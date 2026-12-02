@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 CORPUS_DIR = ROOT / "data" / "corpus"
 OCR_DIR = ROOT / "data" / "processed_corpus"
-SEMAINE = os.getenv("COGNIVEX_SEMAINE", "semaine 2")
+SEMAINE = os.getenv("COGNIVEX_SEMAINE", "")
 EVAL_DIR = ROOT / "docs" / "evaluation" / SEMAINE
 QUESTIONS_FILE = EVAL_DIR / "questions_llm.md"
 

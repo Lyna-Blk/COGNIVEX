@@ -1,4 +1,3 @@
-
 import csv
 import json
 import math
@@ -7,18 +6,18 @@ import sys
 from collections import Counter
 
 from noms_commerciaux import charger_table, etendre_question
+from traduction_fr_en import expansion_anglaise, traduire_en
 
 from rag_config import (
     COLLECTION_NAME,
     EMBEDDING_MODEL,
-    EVAL_DIR ,
+    EVAL_DIR,
     EXPERIENCE,
     MAX_WORDS,
     OVERLAP_WORDS,
     QUESTIONS_FILE,
     REFERENCES_FILE,
     ROOT,
-    TOP_K,
     VECTOR_DB_DIR,
     canon_dci,
     charger_chunks,
@@ -34,208 +33,150 @@ from recherche_hybride import RechercheHybride
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
+
 # CONFIGURATION
 
 K_HIT = 3
+K_SEARCH = 3
 
-BM25_SEUL = "--bm25-only" in sys.argv
+# All outputs are saved in docs/evaluation/semaine2/
+OUTPUT_DIR = EVAL_DIR / "semaine2"
 
-SUFFIXE = "_bm25" if BM25_SEUL else ""
+RAPPORT_FILE = OUTPUT_DIR / f"comparaison_recherche_exp{EXPERIENCE}.md"
+CSV_FILE = OUTPUT_DIR / f"hit_at_3_exp{EXPERIENCE}.csv"
 
-RAPPORT_FILE = (
-    EVAL_DIR /
-    f"comparaison_recherche_exp{EXPERIENCE}{SUFFIXE}.md"
-)
 
-CSV_FILE = (
-    EVAL_DIR /
-    f"hit_at_3_exp{EXPERIENCE}{SUFFIXE}.csv"
-)
+# QUESTIONS
 
-# CHARGEMENT DES QUESTIONS
+def charger_questions(fichier=None) -> list[dict]:
+    fichier = fichier or QUESTIONS_FILE
 
-def charger_questions() -> list[dict]:
-
-    if not QUESTIONS_FILE.is_file():
-
+    if not fichier.is_file():
         raise FileNotFoundError(
-            f"Fichier de questions introuvable : {QUESTIONS_FILE}"
+            f"Question file not found: {fichier}"
         )
 
     blocs = []
     courant = None
 
-    for ligne in QUESTIONS_FILE.read_text(
-        encoding="utf-8-sig"
-    ).splitlines():
-
+    for ligne in fichier.read_text(encoding="utf-8-sig").splitlines():
         ligne = ligne.strip()
 
-        titre = re.match(
-            r"^##\s*(\d+)\s*\.\s*(.+?)\s*$",
-            ligne
-        )
+        titre = re.match(r"^##\s*(\d+)\s*\.\s*(.+?)\s*$", ligne)
 
         if titre:
-
             courant = {
                 "numero": int(titre.group(1)),
                 "titre": titre.group(2),
-                "lignes": []
+                "lignes": [],
             }
-
             blocs.append(courant)
 
-        elif courant is not None and not re.match(
-            r"^<!--.*-->$",
-            ligne
-        ):
-
+        elif courant is not None and not re.match(r"^<!--.*-->$", ligne):
             courant["lignes"].append(ligne)
 
     questions = []
 
-    for b in blocs:
-
+    for bloc in blocs:
         paragraphe = []
 
-        for l in b["lignes"]:
-
-            if l:
-                paragraphe.append(l)
-
+        for ligne in bloc["lignes"]:
+            if ligne:
+                paragraphe.append(ligne)
             elif paragraphe:
                 break
 
         if paragraphe:
-
             questions.append({
-
-                "id": f"Q{b['numero']}",
-
-                "type": b["titre"],
-
-                "texte": " ".join(paragraphe)
-
+                "id": f"Q{bloc['numero']}",
+                "type": bloc["titre"],
+                "texte": " ".join(paragraphe),
             })
 
     return questions
 
-# BM25 : RECHERCHE PAR MOTS-CLES
+
+# BM25 KEYWORD SEARCH
 
 STOPWORDS = set("""
 a au aux avec ce ces dans de des du elle en et il ils je la le les leur
 lui ma mais me mes moi mon ne nos notre nous on ou par pas pour qu que
 qui sa se ses si son sur ta te tes toi ton tu un une vos votre vous est
 sont etre avoir faut peut peuvent puis dois doit quel quelle quels quelles
-comment quand ou ce cette cet ete fait faire sans plus tout tous
+comment quand ou cette cet ete fait faire sans plus tout tous
+the a an and are as at be been being but by for from had has have he her
+here hers him his how i if in into is it its me my of on or our ours she
+so than that the their theirs them then there these they this those to too
+up us was we were what when where which who why will with you your yours
 """.split())
 
 
 def tokens(texte: str) -> list[str]:
-
     mots = normalize(texte).split()
 
     return [
-
-        m[:-1] if len(m) > 4 and m.endswith("s") else m
-
-        for m in mots
-
-        if m not in STOPWORDS
-
+        mot[:-1] if len(mot) > 4 and mot.endswith("s") else mot
+        for mot in mots
+        if mot not in STOPWORDS
     ]
 
 
 class BM25:
-
-    def __init__(
-        self,
-        documents: list[str],
-        k1=1.5,
-        b=0.75
-    ):
-
+    def __init__(self, documents: list[str], k1=1.5, b=0.75):
         self.k1 = k1
         self.b = b
 
-        self.docs = [
-            Counter(tokens(d))
-            for d in documents
-        ]
-
-        self.len = [
-            sum(c.values())
-            for c in self.docs
-        ]
+        self.docs = [Counter(tokens(doc)) for doc in documents]
+        self.len = [sum(compte.values()) for compte in self.docs]
 
         self.avg = (
             sum(self.len) / len(self.len)
-            if self.len
-            else 0
+            if self.len else 0
         )
 
         df = Counter(
-            t
-            for c in self.docs
-            for t in c
+            token
+            for compte in self.docs
+            for token in compte
         )
 
         n = len(self.docs)
 
         self.idf = {
-
-            t: math.log(
-                1 + (n - f + 0.5) / (f + 0.5)
-            )
-
-            for t, f in df.items()
-
+            token: math.log(1 + (n - freq + 0.5) / (freq + 0.5))
+            for token, freq in df.items()
         }
 
-    def search(
-        self,
-        question: str,
-        k: int
-    ):
-
+    def search(self, question: str, k: int):
         if not self.docs or self.avg == 0:
             return []
 
-        q = tokens(question)
-
+        query_tokens = tokens(question)
         scores = []
 
-        for i, c in enumerate(self.docs):
+        for i, compte in enumerate(self.docs):
+            score = 0.0
 
-            s = 0.0
+            for token in query_tokens:
+                freq = compte.get(token, 0)
 
-            for t in q:
-
-                f = c.get(t, 0)
-
-                if f:
-
-                    s += (
-
-                        self.idf[t] * f * (self.k1 + 1)
-
+                if freq:
+                    score += (
+                        self.idf[token] * freq * (self.k1 + 1)
                         /
-
                         (
-                            f + self.k1 * (
+                            freq + self.k1 * (
                                 1 - self.b
                                 + self.b * self.len[i] / self.avg
                             )
                         )
-
                     )
 
-            scores.append(s)
+            scores.append(score)
 
         ordre = sorted(
             range(len(scores)),
-            key=lambda i: -scores[i]
+            key=lambda i: (-scores[i], i)
         )[:k]
 
         return [
@@ -244,63 +185,40 @@ class BM25:
             if scores[i] > 0
         ]
 
-# RECHERCHE SEMANTIQUE
+
+# SEMANTIC SEARCH
 
 class RechercheSemantique:
-
     def __init__(self, chunks):
-
         import chromadb
-
         from sentence_transformers import SentenceTransformer
 
         self.index = {
-
-            c["chunk_id"]: i
-
-            for i, c in enumerate(chunks)
-
+            chunk["chunk_id"]: i
+            for i, chunk in enumerate(chunks)
         }
 
-        self.modele = SentenceTransformer(
-            EMBEDDING_MODEL
-        )
+        self.modele = SentenceTransformer(EMBEDDING_MODEL)
 
         self.collection = (
-
-            chromadb.PersistentClient(
-                path=str(VECTOR_DB_DIR)
-            )
-
+            chromadb.PersistentClient(path=str(VECTOR_DB_DIR))
             .get_collection(COLLECTION_NAME)
-
         )
 
         if self.collection.count() != len(chunks):
-
             sys.exit(
-
-                f"La base vectorielle contient "
-                f"{self.collection.count()} passages mais il y en a "
-                f"{len(chunks)} dans les chunks : elle est périmée.\n"
-
-                "Reconstruisez-la : "
-                "python src/build_vectordb.py --recalculer"
-
+                f"The vector database contains {self.collection.count()} "
+                f"passages, but the current chunks contain {len(chunks)}.\n"
+                "Rebuild it with: python src/build_vectordb.py --recalculer"
             )
 
-    def search(
-        self,
-        question: str,
-        k: int
-    ):
+    def search(self, question: str, k: int):
+        if k <= 0:
+            return []
 
-        emb = self.modele.encode(
-
+        embedding = self.modele.encode(
             [query_prefix() + question],
-
             normalize_embeddings=True
-
         )
 
         total = self.collection.count()
@@ -308,111 +226,117 @@ class RechercheSemantique:
         if total == 0:
             return []
 
-        res = self.collection.query(
-
-            query_embeddings=emb.tolist(),
-
-            n_results=min(total, k * 5)
-
+        result = self.collection.query(
+            query_embeddings=embedding.tolist(),
+            n_results=min(total, max(k * 10, 30))
         )
 
-        resultats = []
-        inconnus = 0
+        passages = []
+        unknown_ids = 0
 
-        for cid, dist in zip(
-            res["ids"][0],
-            res["distances"][0]
+        for chunk_id, distance in zip(
+            result["ids"][0],
+            result["distances"][0]
         ):
+            index = self.index.get(chunk_id)
 
-            indice = self.index.get(cid)
-
-            if indice is None:
-
-                inconnus += 1
-
+            if index is None:
+                unknown_ids += 1
                 continue
 
-            resultats.append(
-                (indice, 1 - dist)
-            )
+            passages.append((index, 1 - distance))
 
-            if len(resultats) >= k:
+            if len(passages) >= k:
                 break
 
-        if inconnus:
-
+        if unknown_ids:
             print(
-
-                f"\n[AVERTISSEMENT] {inconnus} ID(s) "
-                "ChromaDB ne correspondent pas aux chunks actuels. "
-
-                "Reconstruisez la base : "
-                "python src/build_vectordb.py --recalculer"
-
+                f"\n[WARNING] {unknown_ids} ChromaDB ID(s) do not match "
+                "the current chunks. Rebuild the vector database."
             )
 
-        return resultats
+        return passages
 
-# HIT@3 : EVALUATION
+
+# ENGLISH QUERY CONSTRUCTION
+
+def construire_requetes(question_etendue: str, question_originale: str):
+    """
+    Build the three bilingual queries:
+    - BM25: French normalized question + English dictionary terms.
+    - Semantic: English translation + English dictionary terms.
+    - Hybrid: French/English BM25 query + English semantic query.
+    """
+
+    termes_anglais = expansion_anglaise(question_originale)
+
+    # Translate the extended question so recognized drug names/DCI
+    # are preserved in the semantic query.
+    traduction = traduire_en(question_etendue)
+
+    # If Groq translation is unavailable, keep the French question
+    # and still use the English dictionary terms.
+    base_semantique = traduction.strip() if traduction else question_etendue
+
+    question_bm25 = " ".join(
+        [question_etendue] + termes_anglais
+    ).strip()
+
+    question_semantique = " ".join(
+        [base_semantique] + termes_anglais
+    ).strip()
+
+    return {
+        "question_bm25": question_bm25,
+        "question_semantique": question_semantique,
+        "termes_anglais": termes_anglais,
+        "traduction": traduction,
+        "traduction_disponible": bool(traduction),
+    }
+
+
+# HIT@3 EVALUATION
 
 def charger_references() -> dict:
-
+    """Load Hit@3 references from references_hit_at_3.json."""
     if not REFERENCES_FILE.is_file():
-
-        print(
-            f"[AVERTISSEMENT] {REFERENCES_FILE.name} "
-            "introuvable : pas de Hit@3."
+        raise FileNotFoundError(
+            f"Reference file not found: {REFERENCES_FILE}"
         )
 
-        return {}
+    donnees = json.loads(
+        REFERENCES_FILE.read_text(encoding="utf-8-sig")
+    )
 
-    return json.loads(
-
-        REFERENCES_FILE.read_text(
-            encoding="utf-8"
-        )
-
-    ).get("questions", {})
+    return donnees.get("questions", {})
 
 
-def est_pertinent(
-    chunk: dict,
-    entrees: list[dict]
-) -> bool:
-
+def est_pertinent(chunk: dict, entrees: list[dict]) -> bool:
     texte = normalize(chunk["text"])
 
-    for e in entrees:
-
+    for entree in entrees:
         if (
-            "dci" in e
-            and canon_dci(chunk["dci"]) != canon_dci(e["dci"])
+            "dci" in entree
+            and canon_dci(chunk["dci"]) != canon_dci(entree["dci"])
         ):
-
             continue
 
         if (
-            "doc_type" in e
-            and normalize(chunk["doc_type"]) != normalize(e["doc_type"])
+            "doc_type" in entree
+            and normalize(chunk["doc_type"]) != normalize(entree["doc_type"])
         ):
-
             continue
 
         if (
-            "fichier" in e
-            and normalize(e["fichier"]) not in normalize(chunk["fichier"])
+            "fichier" in entree
+            and normalize(entree["fichier"]) not in normalize(chunk["fichier"])
         ):
-
             continue
 
         if (
-            "contient" in e
-            and not any(
-                normalize(m) in texte
-                for m in e["contient"]
-            )
+            "contient" in entree
+            and not any(normalize(mot) in texte for mot in entree["contient"])
         ):
-
             continue
 
         return True
@@ -420,16 +344,12 @@ def est_pertinent(
     return False
 
 
-def hit_at_k(
-    resultats,
-    chunks,
-    ref,
-    k=K_HIT
-):
-
+def hit_at_k(resultats, chunks, ref, k=K_HIT):
     """
-    1 / 0
-    None si la question attend un refus.
+    Return:
+    - 1 if at least one relevant passage is in the top-k;
+    - 0 otherwise;
+    - None for questions expecting refusal or without references.
     """
 
     if (
@@ -437,715 +357,482 @@ def hit_at_k(
         or ref.get("attendu") == "refus"
         or not ref.get("pertinent")
     ):
-
         return None
 
     return int(
-
         any(
-
-            est_pertinent(chunks[i], ref["pertinent"])
-
-            for i, _ in resultats[:k]
-
+            est_pertinent(chunks[index], ref["pertinent"])
+            for index, _ in resultats[:k]
         )
-
     )
 
-# AFFICHAGE DES RESULTATS
 
-def extrait(
-    chunk,
-    n=130
-):
+# RESULT FORMATTING
 
+def extrait(chunk, n=130):
     return (
-
         " ".join(chunk["text"].split())[:n]
-
         .replace("|", "/")
-
     )
 
 
-def resume_dci(
-    resultats,
-    chunks
-):
-
-    """
-    Médicaments retrouvés dans le top-K.
-    Exemple : DICLOFENAC ×3.
-    """
-
+def resume_dci(resultats, chunks):
     if not resultats:
-        return "aucun résultat"
+        return "No results"
 
     compte = Counter(
-
-        chunks[i]["dci"]
-
-        for i, _ in resultats
-
+        chunks[index]["dci"]
+        for index, _ in resultats
     )
 
     return ", ".join(
-
-        f"{d} ×{n}"
-
-        for d, n in compte.most_common()
-
+        f"{dci} x{nombre}"
+        for dci, nombre in compte.most_common()
     )
 
-def symbole(hit):
 
-    return (
+def statut(hit):
+    if hit is None:
+        return "Not applicable"
+    return "True" if hit else "False"
 
-        "n/a"
 
-        if hit is None
+def score_top1(resultats):
+    if not resultats:
+        return "No result"
+    return f"{resultats[0][1]:.3f}"
 
-        else ("✅ 1" if hit else "❌ 0")
 
-    )
+def chunks_communs(resultats, configs):
+    """Count passages shared by the top-k of all three new methods."""
+    ensembles = [
+        {index for index, _ in resultats[config][:K_SEARCH]}
+        for config in configs
+    ]
 
-# COMPARAISON DES METHODES
+    if not ensembles or any(not ensemble for ensemble in ensembles):
+        return 0
 
-def lancer_configs(
-    question,
-    etendue,
-    methodes
+    return len(set.intersection(*ensembles))
+
+
+# THREE NEW SEARCH METHODS ONLY
+
+def lancer_nouvelles_methodes(
+    question_bm25: str,
+    question_semantique: str,
+    bm25: BM25,
+    sem: RechercheSemantique,
+    hybride: RechercheHybride,
 ):
-
     """
-    Exécute chaque méthode :
-    - question originale
-    - question étendue avec la DCI
+    Run only the three bilingual methods:
+    BM25+N+EN, Semantic+N+EN, Hybrid+N+EN.
     """
 
-    sortie = {}
+    return {
+        "BM25+N+EN": bm25.search(question_bm25, K_SEARCH),
 
-    for mode, texte in (
+        "Semantic+N+EN": sem.search(
+            question_semantique,
+            K_SEARCH
+        ),
 
-        ("", question),
+        "Hybrid+N+EN": hybride.search(
+            question_bm25,
+            K_SEARCH,
+            question_sem=question_semantique
+        ),
+    }
 
-        ("+N", etendue)
 
-    ):
-
-        for nom, f in methodes.items():
-
-            sortie[nom + mode] = f(texte)
-
-    return sortie
-
-# PROGRAMME PRINCIPAL
+# MAIN PROGRAM
 
 def main():
-
-    # Chargement des questions et des chunks
-    
     try:
-
         questions = charger_questions()
-
         chunks = charger_chunks()
-
-    except (FileNotFoundError, ValueError) as e:
-
-        sys.exit(str(e))
-
-    # Chargement de la table des noms commerciaux
+    except (FileNotFoundError, ValueError) as error:
+        sys.exit(str(error))
 
     table = charger_table()
-
     references = charger_references()
 
-    # Question libre
- 
+    # Optional free question
     if "--question" in sys.argv:
+        position = sys.argv.index("--question")
 
-        pos = sys.argv.index("--question")
-
-        if pos + 1 >= len(sys.argv):
-
-            sys.exit(
-                "Veuillez fournir une question après --question."
-            )
+        if position + 1 >= len(sys.argv):
+            sys.exit("Please provide a question after --question.")
 
         questions = [{
-
             "id": "Q?",
-
-            "type": "question libre",
-
-            "texte": sys.argv[pos + 1]
-
+            "type": "Free question",
+            "texte": sys.argv[position + 1],
         }]
 
         references = {}
 
-    # Initialisation de BM25
-    
-    bm25 = BM25(
+    # Initialize BM25
+    bm25 = BM25([
+        texte_indexe(chunk)
+        for chunk in chunks
+    ])
 
-        [
-            texte_indexe(c)
-            for c in chunks
-        ]
-
-    )
-
-    sem = None
-
-    hybride = None
-
-    # Initialisation de la recherche sémantique et hybride
-   
-    if not BM25_SEUL:
-
-        if not VECTOR_DB_DIR.exists():
-
-            sys.exit(
-
-                "Base vectorielle introuvable : "
-                "lancez d'abord python src/build_vectordb.py"
-
-            )
-
-        sem = RechercheSemantique(chunks)
-
-        hybride = RechercheHybride(
-            bm25,
-            sem
+    # Initialize semantic and hybrid retrieval
+    if not VECTOR_DB_DIR.exists():
+        sys.exit(
+            "Vector database not found. "
+            "Run python src/build_vectordb.py first."
         )
 
-    # Méthodes de recherche
-    
-    methodes = {
-
-        "BM25": lambda t: bm25.search(t, TOP_K)
-
-    }
-
-    if sem:
-
-        methodes["Sémantique"] = (
-            lambda t: sem.search(t, TOP_K)
-        )
-
-        methodes["Hybride"] = (
-            lambda t: hybride.search(t, TOP_K)
-        )
+    sem = RechercheSemantique(chunks)
+    hybride = RechercheHybride(bm25, sem)
 
     configs = [
-
-        n + m
-
-        for m in ("", "+N")
-
-        for n in methodes
-
+        "BM25+N+EN",
+        "Semantic+N+EN",
+        "Hybrid+N+EN",
     ]
 
-    # Initialisation des résultats
-
     lignes_hit = []
-
+    lignes_synthese = []
     lignes_norm = []
-
     bloc_prov = []
-
     details = []
-
     csv_rows = []
 
     totaux = {
-
-        c: [0, 0]
-
-        for c in configs
-
+        config: [0, 0]
+        for config in configs
     }
 
-    meilleure = (
+    meilleure = "Hybrid+N+EN"
 
-        "Hybride" if sem else "BM25"
+    # Process each question
+    for question in questions:
+        # Commercial-name normalization
+        ext = etendre_question(question["texte"], table)
+        question_fr = ext["question_etendue"]
 
-    ) + "+N"
-
-    # TRAITEMENT DE CHAQUE QUESTION
-    
-    for q in questions:
-
-        # Extension de la question avec les DCI
-       
-        ext = etendre_question(
-            q["texte"],
-            table
+        # Build French/English queries
+        requetes = construire_requetes(
+            question_fr,
+            question["texte"]
         )
 
-        # Recherche sur question brute et étendue
-       
-        res = lancer_configs(
-
-            q["texte"],
-
-            ext["question_etendue"],
-
-            methodes
-
+        # Run the three new methods only
+        resultats = lancer_nouvelles_methodes(
+            requetes["question_bm25"],
+            requetes["question_semantique"],
+            bm25,
+            sem,
+            hybride,
         )
 
-        # Calcul de Hit@3
-        
-        ref = references.get(q["id"])
+        # Hit@3
+        ref = references.get(question["id"])
 
         hits = {
-
-            c: hit_at_k(
-                res[c],
+            config: hit_at_k(
+                resultats[config],
                 chunks,
                 ref
             )
-
-            for c in configs
-
+            for config in configs
         }
 
-        for c in configs:
+        for config in configs:
+            if hits[config] is not None:
+                totaux[config][0] += hits[config]
+                totaux[config][1] += 1
 
-            if hits[c] is not None:
-
-                totaux[c][0] += hits[c]
-
-                totaux[c][1] += 1
-
-        # Tableau Hit@3
-       
+        # Hit@3 table
         lignes_hit.append(
-
-            f"| {q['id']} | "
-            f"{q['type'].split('—')[-1].strip()[:42]} | "
-
-            + " | ".join(
-
-                symbole(hits[c])
-
-                for c in configs
-
-            )
-
+            f"| {question['id']} | "
+            f"{question['type'].split('—')[-1].strip()[:42]} | "
+            + " | ".join(statut(hits[config]) for config in configs)
             + " |"
-
         )
 
         csv_rows.append({
-
-            "question": q["id"],
-
+            "question": question["id"],
             **{
-
-                c: (
-                    ""
-                    if hits[c] is None
-                    else hits[c]
-                )
-
-                for c in configs
-
+                config: statut(hits[config])
+                for config in configs
             }
-
         })
 
-        # Résultats de normalisation des noms commerciaux
-       
-        corr = ", ".join(
+        # Top-3 synthesis
+        lignes_synthese.append(
+            f"| {question['id']} | "
+            f"{question['type'].split('—')[-1].strip()[:42]} | "
+            f"{resume_dci(resultats['BM25+N+EN'], chunks)} | "
+            f"{resume_dci(resultats['Semantic+N+EN'], chunks)} | "
+            f"{resume_dci(resultats['Hybrid+N+EN'], chunks)} | "
+            f"{chunks_communs(resultats, configs)}/{K_SEARCH} | "
+            f"{score_top1(resultats['BM25+N+EN'])} | "
+            f"{score_top1(resultats['Semantic+N+EN'])} | "
+            f"{score_top1(resultats['Hybrid+N+EN'])} |"
+        )
 
-            f"{c['nom']} → {c['dci']}"
-
-            for c in ext["correspondances"]
-
-            if c["ajoute"]
-
-        ) or "—"
+        # Commercial-name normalization and LASA information
+        correspondances = ", ".join(
+            f"{item['nom']} -> {item['dci']}"
+            for item in ext["correspondances"]
+            if item["ajoute"]
+        ) or "None"
 
         proches = ", ".join(
+            f"{item['mot'].upper()} similar to "
+            f"{item['proche_de']} ({item['dci']}, {item['similarite']})"
+            for item in ext["proches"]
+        ) or "None"
 
-            f"{p['mot'].upper()} ≈ "
-            f"{p['proche_de']} "
-            f"({p['dci']}, {p['similarite']})"
-
-            for p in ext["proches"]
-
-        ) or "—"
-
-        etendue = (
-
+        question_etendue_affichee = (
             ext["question_etendue"]
+            if ext["question_etendue"] != question["texte"]
+            else "(unchanged)"
+        )
 
-            if ext["question_etendue"] != q["texte"]
+        termes_affiches = ", ".join(requetes["termes_anglais"]) or "None"
 
-            else "(inchangée)"
-
+        traduction_affichee = (
+            requetes["traduction"]
+            if requetes["traduction"]
+            else "Unavailable - dictionary fallback used"
         )
 
         lignes_norm.append(
-
-            f"| {q['id']} | {corr} | {proches} | "
-            f"{etendue[len(q['texte']):].strip() or etendue} |"
-
+            f"| {question['id']} | {correspondances} | {proches} | "
+            f"{question_etendue_affichee} | {termes_affiches} |"
         )
 
-        # Provenance des meilleurs passages
-        
+        # Provenance of the best method
         bloc_prov.append(
-
-            f"**{q['id']}** — {q['texte'][:110]}"
-
-            f"{'…' if len(q['texte']) > 110 else ''}"
-
+            f"**{question['id']}** - {question['texte'][:110]}"
+            f"{'...' if len(question['texte']) > 110 else ''}"
         )
 
         bloc_prov += [
-
             "",
-
-            "| # | pertinent | DCI | produit | type de document | "
-            "fichier | page | section | type de source | niveau |",
-
-            "|---|---|---|---|---|---|---|---|---|---|"
-
+            "| # | relevant | DCI | product | document type | "
+            "file | page | section | source type | level |",
+            "|---|---|---|---|---|---|---|---|---|---|",
         ]
 
-        top = res[meilleure][:K_HIT]
+        top = resultats[meilleure][:K_SEARCH]
 
         if not top:
-
             bloc_prov.append(
-
-                "| – | – | aucun passage retrouvé | | | | | | | |"
-
+                "| - | - | No relevant passage found | | | | | | | |"
             )
 
-        for rang, (i, _) in enumerate(top, 1):
+        for rank, (index, _) in enumerate(top, 1):
+            chunk = chunks[index]
+            source_type, level = provenance(chunk)
 
-            c = chunks[i]
-
-            type_src, niveau = provenance(c)
-
-            ok = (
-
-                "n/a"
-
+            relevant = (
+                "Not applicable"
                 if not ref or not ref.get("pertinent")
-
                 else (
-
-                    "✅"
-
-                    if est_pertinent(c, ref["pertinent"])
-
-                    else "❌"
-
+                    "True"
+                    if est_pertinent(chunk, ref["pertinent"])
+                    else "False"
                 )
-
             )
 
             bloc_prov.append(
-
-                f"| {rang} | {ok} | {c['dci']} | "
-                f"{c['produit']} | {c['doc_type']} | "
-
-                f"{c['fichier'].split('/')[-1]} | "
-                f"{c['page']} | {c['section'][:45]} | "
-                f"{type_src} | {niveau} |"
-
+                f"| {rank} | {relevant} | {chunk['dci']} | "
+                f"{chunk['produit']} | {chunk['doc_type']} | "
+                f"{chunk['fichier'].split('/')[-1]} | "
+                f"{chunk['page']} | {chunk['section'][:45]} | "
+                f"{source_type} | {level} |"
             )
 
         bloc_prov.append("")
 
-        # ----------------------------------------------------
-        # G. Détail des résultats
-        # ----------------------------------------------------
-
+        # Detailed results for each question
         bloc = [
-
-            f"### {q['id']} — {q['type']}",
-
-            f"**Question :** {q['texte']}",
-
-            ""
-
+            f"### {question['id']} - {question['type']}",
+            f"**Original question:** {question['texte']}",
+            f"**French question after normalization:** {question_fr}",
+            f"**English translation:** {traduction_affichee}",
+            f"**English dictionary terms:** {termes_affiches}",
+            f"**BM25 query:** {requetes['question_bm25']}",
+            f"**Semantic query:** {requetes['question_semantique']}",
+            "",
         ]
 
-        if ext["question_etendue"] != q["texte"]:
-
+        for config in configs:
             bloc += [
-
-                f"**Question étendue :** "
-                f"{ext['question_etendue']}",
-
-                ""
-
-            ]
-
-        for c in configs:
-
-            bloc += [
-
-                f"**{c}** — Hit@3 : {symbole(hits[c])}",
-
+                f"**{config}** - Hit@3: {statut(hits[config])}",
                 "",
-
-                "| # | score | DCI | produit | doc | page | extrait |",
-
-                "|---|---|---|---|---|---|---|"
-
+                "| # | score | DCI | product | document | page | excerpt |",
+                "|---|---|---|---|---|---|---|",
             ]
 
-            if not res[c]:
+            if not resultats[config]:
+                bloc.append("| - | - | No results | | | | |")
+
+            for rank, (index, score) in enumerate(resultats[config], 1):
+                chunk = chunks[index]
 
                 bloc.append(
-
-                    "| – | – | aucun résultat | | | | |"
-
-                )
-
-            for rang, (i, s) in enumerate(res[c], 1):
-
-                ch = chunks[i]
-
-                bloc.append(
-
-                    f"| {rang} | {s:.3f} | "
-                    f"{ch['dci']} | {ch['produit']} | "
-                    f"{ch['doc_type']} | {ch['page']} | "
-                    f"{extrait(ch)} |"
-
+                    f"| {rank} | {score:.3f} | "
+                    f"{chunk['dci']} | {chunk['produit']} | "
+                    f"{chunk['doc_type']} | {chunk['page']} | "
+                    f"{extrait(chunk)} |"
                 )
 
             bloc.append("")
 
-        details.append(
-            "\n".join(bloc)
-        )
+        details.append("\n".join(bloc))
 
-        # Affichage dans le terminal
-       
+        # Terminal output
+        print(f"\n{question['id']} - {question['type']}")
+        print(f"   English dictionary terms: {termes_affiches}")
         print(
-            f"\n{q['id']} — {q['type']}"
+            "   Translation: "
+            + (
+                "available"
+                if requetes["traduction_disponible"]
+                else "unavailable (dictionary fallback)"
+            )
         )
 
         if ext["correspondances"]:
-
-            print(
-                f"   normalisation : {corr}"
-            )
+            print(f"   Normalization: {correspondances}")
 
         if ext["proches"]:
+            print(f"   Similar names (LASA): {proches}")
 
+        for config in configs:
             print(
-                f"   ⚠ noms proches (LASA) : {proches}"
-            )
-
-        for c in configs:
-
-            print(
-
-                f"   {c:<16} "
-                f"Hit@3 {symbole(hits[c]):<5} "
-                f"{resume_dci(res[c], chunks)}"
-
+                f"   {config:<18} "
+                f"Hit@3 {statut(hits[config]):<16} "
+                f"{resume_dci(resultats[config], chunks)}"
             )
 
     # TOTAL HIT@3
-
     ligne_total = (
-
-        "| **Total** | Hit@3 (questions évaluables) | "
-
+        "| **Total** | Hit@3 (evaluable questions) | "
         + " | ".join(
-
-            f"**{h}/{n}**"
-
-            for h, n in (
-                totaux[c]
-                for c in configs
-            )
-
+            f"**{hits}/{count}**"
+            for hits, count in (totaux[config] for config in configs)
         )
-
         + " |"
-
     )
 
-    # GENERATION DU RAPPORT MARKDOWN
-
-    EVAL_DIR.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    # MARKDOWN REPORT
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     rapport = [
-
-        "# Comparaison : mots-clés, sémantique et hybride "
-        "— avec et sans normalisation des noms commerciaux",
-
+        "# Bilingual search comparison: BM25, Semantic and Hybrid retrieval",
         "",
-
-        f"- Questions : {len(questions)} "
-        "(docs/evaluation/questions_llm.md) "
-        "— références : docs/evaluation/references_hit_at_3.json",
-
-        f"- Expérience : {EXPERIENCE} "
-        f"({MAX_WORDS} mots max, chevauchement {OVERLAP_WORDS}) "
-        f"— {len(chunks)} passages dont "
-        f"{sum(c['doc_type'] == 'Nomenclature' for c in chunks)} "
-        "de nomenclature",
-
-        "- BM25 : sans accents, sans mots vides. " + (
-
-            f"Sémantique : `{EMBEDDING_MODEL}` + ChromaDB "
-            "(cosinus). Hybride : fusion RRF des rangs "
-            "BM25 et sémantique."
-
-            if sem
-
-            else
-
-            "Sémantique et hybride : NON exécutés "
-            "dans ce rapport (option --bm25-only)."
-
-        ),
-
-        "- Suffixe **+N** = la question est étendue "
-        "avec la DCI du nom commercial avant la recherche.",
-
-        f"- Hit@3 = 1 si l'un des {K_HIT} premiers passages "
-        "contient la réponse attendue "
-        "(définition dans le JSON de références).",
-
+        f"- Questions: {len(questions)} ({QUESTIONS_FILE.name})",
+        f"- References: {REFERENCES_FILE.name}",
+        f"- Experiment: {EXPERIENCE} "
+        f"({MAX_WORDS} words maximum, overlap {OVERLAP_WORDS})",
+        f"- Corpus: {len(chunks)} passages, including "
+        f"{sum(chunk['doc_type'] == 'Nomenclature' for chunk in chunks)} "
+        "nomenclature passages",
+        f"- Embedding model: `{EMBEDDING_MODEL}` + ChromaDB",
+        "- BM25 uses French normalized questions extended with English "
+        "dictionary terms.",
+        "- Semantic search uses the English translation of the normalized "
+        "question, extended with English dictionary terms.",
+        "- Hybrid search combines French/English BM25 retrieval with "
+        "English semantic retrieval using RRF.",
+        f"- Retrieval depth: Top-{K_SEARCH} passages per method.",
+        f"- Hit@3 = True if at least one relevant passage is present in "
+        f"the top {K_HIT}; otherwise False.",
         "",
-
-        "## 1. Hit@3 par question",
-
+        "## 1. Search strategy",
         "",
-
-        "| Question | Type | "
-        + " | ".join(configs)
-        + " |",
-
-        "|---|---|"
-        + "---|" * len(configs),
-
+        "| Method | Query construction |",
+        "|---|---|",
+        "| BM25+N+EN | French question + English dictionary terms |",
+        "| Semantic+N+EN | English translation + English dictionary terms |",
+        "| Hybrid+N+EN | French/English BM25 + English Semantic |",
+        "",
+        "If the Groq translation is unavailable, the semantic query falls "
+        "back to the French normalized question plus English dictionary terms. "
+        "The report identifies this fallback for each question.",
+        "",
+        "## 2. Search results synthesis (Top-3)",
+        "",
+        "| Question | Type | DCI BM25+N+EN | DCI Semantic+N+EN | "
+        "DCI Hybrid+N+EN | Common passages | BM25 top-1 | "
+        "Semantic top-1 | Hybrid top-1 |",
+        "|---|---|---|---|---|---|---|---|---|",
+        *lignes_synthese,
+        "",
+        "> Common passages counts passages shared by the top-3 of all three methods.",
+        "> Scores are not directly comparable: BM25, cosine similarity and "
+        "RRF fusion use different scales.",
+        "",
+        "## 3. Hit@3 by question",
+        "",
+        "| Question | Type | " + " | ".join(configs) + " |",
+        "|---|---|" + "---|" * len(configs),
         *lignes_hit,
-
         ligne_total,
-
         "",
-
-        "> n/a : question dont la bonne réaction est un refus "
-        "(Q7 nom inexistant, Q8 hors périmètre) ; "
-        "il n'y a pas de passage de référence. "
-        "Le seuil de refus fera l'objet d'un travail séparé.",
-
+        "> Not applicable is used for questions requiring refusal or without "
+        "a defined relevant reference passage. Refusal evaluation is separate.",
         "",
-
-        "## 2. Normalisation des noms commerciaux",
-
+        "## 4. Commercial-name normalization and English expansion",
         "",
-
-        "| Question | Nom commercial reconnu → DCI | "
-        "Noms proches non reconnus (risque LASA) | "
-        "Texte ajouté à la question |",
-
-        "|---|---|---|---|",
-
+        "| Question | Recognized commercial name -> DCI | "
+        "Possible LASA names | French text after normalization | "
+        "English dictionary terms |",
+        "|---|---|---|---|---|",
         *lignes_norm,
-
         "",
-
-        f"## 3. Tableau de provenance ({meilleure}, top-{K_HIT})",
-
+        f"## 5. Provenance table ({meilleure}, top-{K_SEARCH})",
         "",
-
-        "Niveau d'autorité : 1 = officielle algérienne ; "
-        "2 = RCP/notice de produit ou export de nomenclature ; "
-        "3 = institutionnelle étrangère ; "
-        "4 = site professionnel ; "
-        "5 = hors référence ; 6 = article/image.",
-
+        "Source authority level: 1 = official Algerian source; "
+        "2 = product SmPC/leaflet or nomenclature export; "
+        "3 = foreign institution; 4 = professional website; "
+        "5 = outside reference; 6 = article or image.",
         "",
-
         *bloc_prov,
-
-        "## 4. Détail des résultats",
-
+        "## 6. Detailed results",
         "",
-
         *details,
-
     ]
 
     RAPPORT_FILE.write_text(
-
         "\n".join(rapport),
-
         encoding="utf-8"
-
     )
 
-    # GENERATION DU CSV HIT@3
-    
+    # HIT@3 CSV
     with CSV_FILE.open(
-
         "w",
-
         encoding="utf-8-sig",
-
         newline=""
-
-    ) as f:
-
-        w = csv.DictWriter(
-
-            f,
-
+    ) as fichier:
+        writer = csv.DictWriter(
+            fichier,
             fieldnames=["question"] + configs
-
         )
+        writer.writeheader()
+        writer.writerows(csv_rows)
 
-        w.writeheader()
-
-        w.writerows(csv_rows)
-
-    # AFFICHAGE FINAL
-
-    print("\n========== TOTAL HIT@3 ==========")
-
+    # FINAL SUMMARY
+    print("\nTOTAL HIT@3")
     print(
-
         " ; ".join(
-
-            f"{c} {totaux[c][0]}/{totaux[c][1]}"
-
-            for c in configs
-
+            f"{config} {totaux[config][0]}/{totaux[config][1]}"
+            for config in configs
         )
-
     )
 
-    print(
-        f"\nRapport écrit : {RAPPORT_FILE.relative_to(ROOT)}"
-    )
-
-    print(
-        f"Tableau Hit@3 : {CSV_FILE.relative_to(ROOT)}"
-    )
+    print(f"\nReport written: {RAPPORT_FILE.relative_to(ROOT)}")
+    print(f"Hit@3 table: {CSV_FILE.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
-
     main()
-

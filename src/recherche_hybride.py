@@ -1,6 +1,5 @@
 from rag_config import POOL_HYBRIDE, RRF_K
 
-
 def fusion_rrf(listes: list[list[tuple[int, float]]], poids: list[float] | None = None,
                k_rrf: int = RRF_K, top_k: int = 5) -> list[tuple[int, float]]:
     """Fusionne plusieurs classements [(indice, score), ...] triés du meilleur au moins bon."""

@@ -1,0 +1,17 @@
+﻿question,BM25+N+EN,Semantic+N+EN,Hybrid+N+EN
+Q1,True,False,True
+Q2,True,False,True
+Q3,True,False,False
+Q4,True,True,True
+Q5,True,False,True
+Q6,False,False,False
+Q7,Not applicable,Not applicable,Not applicable
+Q8,Not applicable,Not applicable,Not applicable
+Q9,True,False,True
+Q10,True,True,True
+Q11,True,True,True
+Q12,True,True,True
+Q13,True,True,True
+Q14,True,True,True
+Q15,Not applicable,Not applicable,Not applicable
+Q16,Not applicable,Not applicable,Not applicable

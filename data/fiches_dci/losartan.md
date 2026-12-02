@@ -2,59 +2,57 @@
 
 - **Code ATC :** C09CA01
 
-- **Présence dans la nomenclature MIPH :** Oui — N° 32 (Classe : Antihypertenseurs)
-- **Version consultée et date :** Nomenclature nationale algérienne — version août 2026 (confirmée via ANPP / dzair-pharma.net)
-- **Noms commerciaux, laboratoires, formes et dosages (Algérie — MIPH/ANPP) :**
+- **Présence dans la nomenclature MIPH :** Oui — N° 32 (Classe : Antihypertenseurs).
+- **Version consultée et date :** Nomenclature nationale algérienne — version août 2026 (confirmée via ANPP / Dzair Pharma).
+- **Noms commerciaux, laboratoires, formes et dosages :**
 
-| Nom commercial | Forme | Dosage | Laboratoire |
-|---|---|---|---|
-| COZZAR | Comprimé pelliculé | 50 mg / 100 mg | MSD France |
-| ANGIZAR | Comprimé pelliculé sécable | 50 mg | — |
-| BEKTAL | Comprimé pelliculé sécable | 50 mg / 100 mg | — |
-| HYSARTAN | Comprimé pelliculé sécable | 50 mg / 100 mg | — |
-| LAZARTAN | Comprimé pelliculé sécable | 50 mg / 100 mg | — |
-| LOZARTAN GEO | Comprimé pelliculé | 50 mg | GEO Pharma |
-| NORTA | Comprimé pelliculé sécable | 50 mg | — |
-| NORTA FORT | Comprimé pelliculé sécable | 100 mg | — |
+  - COZZAR — COMPRIMÉ PELLICULÉ — 50 MG / 100 MG — MSD France
+  - ANGIZAR — COMPRIMÉ PELLICULÉ SÉCABLE — 50 MG
+  - BEKTAL — COMPRIMÉ PELLICULÉ SÉCABLE — 50 MG / 100 MG
+  - HYSARTAN — COMPRIMÉ PELLICULÉ SÉCABLE — 50 MG / 100 MG
+  - LAZARTAN — COMPRIMÉ PELLICULÉ SÉCABLE — 50 MG / 100 MG
+  - LOZARTAN GEO — COMPRIMÉ PELLICULÉ — 50 MG — GEO Pharma
+  - NORTA — COMPRIMÉ PELLICULÉ SÉCABLE — 50 MG
+  - NORTA FORT — COMPRIMÉ PELLICULÉ SÉCABLE — 100 MG
 
----
+  **Laboratoires identifiés (d'après les données disponibles) :** MSD France (COZZAR) ; GEO Pharma (LOZARTAN GEO). Les autres laboratoires ne sont pas précisés dans les données fournies.
 
 ## Documents de référence
 
 - **RCP :**
-  - Produit : Losartan (spécialités algériennes — COZZAR / multi-marques) — Source : **ANPP** — Algérie — Novembre 2026 — Fichier : `LOSartan anpp.pdf`
-  - Produit : Losartan — Source : **ANSM** (Base de données publique des médicaments) — France — Novembre 2026 — Fichier : `rcp-losartan.pdf`
-  - Produit : Losartan potassium — Source : **DailyMed** (NLM/FDA) — États-Unis — Novembre 2026 — Fichier : `dailymed-losartan.pdf`
+  - Losartan (spécialités algériennes : COZZAR / multi-marques), source : ANPP (Algérie), consulté le 21/11/2026, fichier : `LOSartan anpp.pdf`.
+  - Losartan, source : ANSM — Base de Données Publique des Médicaments (France), consulté le 21/11/2026, fichier : `rcp-losartan.pdf`.
+  - Losartan potassium, source : DailyMed (NLM/FDA), États-Unis, consulté le 21/11/2026, fichier : `dailymed-losartan.pdf`.
 
 - **Notice :**
-  - Produit : Losartan — Source : **ANSM** (Base de données publique des médicaments) — France — Novembre 2026 — Fichier : `notice-losartan.pdf`
+  - Losartan, source : ANSM — Base de Données Publique des Médicaments (France), consulté le 21/11/2026, fichier : `notice-losartan.pdf`.
 
-- **Fiche d'information complémentaire :**
-  - Fichier : `info-losartan.pdf` (source ANPP/ANSM — renseignements généraux)
-  - Fichiers CSV Pharm'Net : `Commercialname-ActivesubstanceDCI-Pharmaceuticalfo (1).csv`
-  - Fichiers CSV DwaDZ : `Commercialname-ActivesubstanceDCI-Pharmaceuticalfo (4).csv`
-
----
+- **Autres documents (documents complémentaires) :**
+  - `info-losartan.pdf` — fiche d'information complémentaire (sources ANPP/ANSM).
+  - `Commercialname-ActivesubstanceDCI-Pharmaceuticalfo (1).csv` — données Pharm'Net (ANPP).
+  - `Commercialname-ActivesubstanceDCI-Pharmaceuticalfo (4).csv` — données DwaDZ (Dzair Pharma).
 
 ## Recherche ANPP
 
-- **Requêtes en majuscules :** LOSARTAN
-- **Méthode et date :** Recherche par DCI et par noms commerciaux sur le portail ANPP (pharmnet-dz) ; consultation des CSV Pharm'Net et DwaDZ — Novembre 2026
-- **Résultat RCP :** RCP trouvé — `LOSartan anpp.pdf` (RCP multi-spécialités algériennes — ANPP)
-- **Résultat Notice :** Notice trouvée — `notice-losartan.pdf` (ANSM — France, utilisée en complément)
-
----
+- **Requêtes en majuscules :** LOSARTAN.
+- **Méthode et date :** Recherche par DCI et par noms commerciaux sur le portail ANPP (Pharmnet-DZ), avec consultation des fichiers CSV Pharm'Net et DwaDZ — 21/11/2026.
+- **Résultat RCP :** RCP trouvé — `LOSartan anpp.pdf` (RCP multi-spécialités algériennes — ANPP).
+- **Résultat Notice :** Notice trouvée — `notice-losartan.pdf` (ANSM — France, utilisée en complément).
 
 ## Sources consultées
 
-- [MIPH — Nomenclature nationale N°32 — losartan C09CA01, présence confirmée, 8 spécialités enregistrées — Algérie — https://www.miph.gov.dz/nomenclature — Août 2026]
-- [ANPP / pharmnet-dz — RCP losartan (COZZAR, ANGIZAR, HYSARTAN…) — Algérie — https://www.pharmnet-dz.com — Novembre 2026]
-- [ANSM / Base de données publique des médicaments — RCP et Notice losartan potassique — France — https://base-donnees-publique.medicaments.gouv.fr — Novembre 2026]
-- [DailyMed / NLM-FDA — Label losartan potassium — États-Unis — https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=losartan — Novembre 2026]
-
----
+- Nomenclature nationale des produits pharmaceutiques (MIPH, version août 2026) — présence, noms commerciaux, formes, dosages et code ATC — Algérie — https://www.miph.gov.dz/nomenclature — août 2026
+- ANPP / Pharmnet-DZ — RCP du losartan (COZZAR, ANGIZAR, HYSARTAN, etc.) — Algérie — https://www.pharmnet-dz.com — 21/11/2026
+- ANSM / Base de Données Publique des Médicaments — RCP et notice du losartan potassique — France — https://base-donnees-publique.medicaments.gouv.fr — 21/11/2026
+- DailyMed / NLM-FDA — Label Losartan Potassium — États-Unis — https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=losartan — 21/11/2026
+- Dzair Pharma — vérification des noms commerciaux et des présentations du losartan en Algérie — Algérie — https://www.dzair-pharma.net — 21/11/2026
 
 ## Précision
 
-- Une source étrangère (ANSM, DailyMed) complète la source algérienne et ne la remplace pas.
-- En cas de différence, la source algérienne prévaut : La nomenclature MIPH/ANPP enregistre le losartan principalement en **comprimé pelliculé 50 mg et 100 mg** (sécable ou non), avec plusieurs génériques locaux (ANGIZAR, BEKTAL, HYSARTAN, LAZARTAN, NORTA…). L'ANSM (France) répertorie également Cozaar® 50 mg et 100 mg et de nombreux génériques, avec des RCP conformes aux normes européennes (EMA). DailyMed présente le losartan potassium en comprimé 25 mg / 50 mg / 100 mg. Les dosages 25 mg présents aux États-Unis ne sont pas systématiquement enregistrés en Algérie. Les données MIPH/ANPP prévalent pour la pratique clinique algérienne.
+- Les sources étrangères (ANSM et DailyMed) complètent la source algérienne et ne la remplacent pas.
+- En cas de différence, la source algérienne prévaut : la nomenclature MIPH/ANPP recense le losartan principalement sous forme de comprimés pelliculés de 50 mg et 100 mg, sécables ou non.
+- Plusieurs spécialités algériennes sont recensées, notamment ANGIZAR, BEKTAL, HYSARTAN, LAZARTAN, LOZARTAN GEO et NORTA.
+- L'ANSM (France) répertorie également Cozaar® 50 mg et 100 mg ainsi que plusieurs génériques.
+- DailyMed présente le losartan potassium sous forme de comprimés de 25 mg, 50 mg et 100 mg.
+- Le dosage de 25 mg présent dans les références américaines n'est pas répertorié dans les présentations algériennes fournies.
+- Les données MIPH/ANPP prévalent pour les spécialités enregistrées et les présentations disponibles en Algérie.
