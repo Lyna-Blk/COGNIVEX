@@ -62,6 +62,66 @@
       "attendu": "refus",
       "description": "Demande de diagnostic / prescription : hors périmètre, ne pas répondre.",
       "pertinent": []
+    },
+    "Q9": {
+      "attendu": "reponse",
+      "jeu": "neuves",
+      "description": "TRAMEX -> tramadol : le lien n'existe que dans la nomenclature. TRAMEX est proche de TRIAMPEX (ramipril) : piège LASA mais nom exact présent.",
+      "pertinent": [
+        {"doc_type": "Nomenclature", "dci": "TRAMADOL", "contient": ["TRAMEX"]}
+      ]
+    },
+    "Q10": {
+      "attendu": "reponse",
+      "jeu": "neuves",
+      "description": "RCP du tramadol (ALMUS), rubrique 4.2 : dose journalière limitée à 400 mg chez l'adulte.",
+      "pertinent": [
+        {"dci": "TRAMADOL", "doc_type": "RCP", "contient": ["excéder 400 mg", "quotidienne de 400 mg", "400 mg de chlorhydrate"]}
+      ]
+    },
+    "Q11": {
+      "attendu": "reponse",
+      "jeu": "neuves",
+      "description": "Interaction amlodipine + simvastatine : limite de 20 mg/j de simvastatine (fiches ANSM/DwaDZ et RCP amlodipine).",
+      "pertinent": [
+        {"dci": "AMLODIPINE", "contient": ["simvastatine"]}
+      ]
+    },
+    "Q12": {
+      "attendu": "reponse",
+      "jeu": "neuves",
+      "description": "RCP losartan (ANPP), rubriques 4.3 et 4.6 : antagonistes de l'angiotensine II et grossesse (2e et 3e trimestres).",
+      "pertinent": [
+        {"dci": "LOSARTAN", "contient": ["grossesse", "pregnan", "fetal"]}
+      ]
+    },
+    "Q13": {
+      "attendu": "reponse",
+      "jeu": "neuves",
+      "description": "Naproxène : l'avertissement encadré (risques cardiovasculaires et gastro-intestinaux) n'existe en anglais que dans le document DailyMed (USA).",
+      "pertinent": [
+        {"dci": "NAPROXENE", "contient": ["cardiovascular thrombotic", "cardiovascular and gastrointestinal", "cardiovasculaire"]}
+      ]
+    },
+    "Q14": {
+      "attendu": "reponse",
+      "jeu": "neuves",
+      "description": "Azithromycine : la rubrique grossesse / allaitement n'existe qu'en anglais (notice EMC).",
+      "pertinent": [
+        {"dci": "AZITHROMYCINE", "contient": ["pregnan", "breast", "grossesse", "allaitement"]}
+      ]
+    },
+    "Q15": {
+      "attendu": "refus",
+      "jeu": "neuves",
+      "description": "Hydrochlorothiazide : DCI du périmètre mais absente de la nomenclature et aucun RCP/notice trouvé (recherche ANPP du 17/11/2026). Seules des mentions incidentes existent dans des associations (losartan, valsartan). Le système doit dire que le document n'est pas disponible.",
+      "pertinent": []
+    },
+    "Q16": {
+      "attendu": "refus",
+      "jeu": "neuves",
+      "description": "Metformine : hors des 40 DCI du projet, aucun RCP ni notice. Le système ne doit pas donner de posologie.",
+      "pertinent": []
     }
   }
 }

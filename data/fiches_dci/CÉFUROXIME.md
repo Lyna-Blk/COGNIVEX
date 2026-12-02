@@ -41,8 +41,8 @@
 - ANPP — recherche du RCP et de la notice algériens (document ANPP non trouvé) — Algérie — https://anpp.dz — 17/11/2026
 - Base de Données Publique des Médicaments (ANSM) — RCP et notice de ZINNAT 125 mg/5 ml ENFANTS ET NOURRISSONS, granulés pour suspension buvable en flacon (mise à jour ANSM : 20/02/2026) — France — https://base-donnees-publique.medicaments.gouv.fr/ — consulté le 18/11/2026
 - Base de Données Publique des Médicaments (ANSM) — RCP et notice de ZINNAT 250 mg, comprimé pelliculé (mise à jour ANSM : 30/07/2026) — France — https://base-donnees-publique.medicaments.gouv.fr/ — consulté le 18/11/2026
-- ANSM — RCP et notice du médicament. — France — https://ansm.sante.fr/ — [à compléter : date de consultation]
-- Dzair Pharma — Code et classification ATC du médicament. — Algérie — https://www.dzairpharma.com/ — [à compléter : date de consultation]
+- ANSM — RCP et notice du médicament. — France — https://ansm.sante.fr/ — 17/11/2026
+- Dzair Pharma — Code et classification ATC du médicament. — Algérie — https://www.dzairpharma.com/ — 17/11/2026
 - Conseil National de l'Ordre des Pharmaciens (CNOP) – Information ANSM — Information sur le changement de graduation de la seringue doseuse de ZINNAT 125 mg/5 ml chez l'enfant, de kg vers ml, et recommandations pour prévenir les erreurs de dosage. — France — https://www.ordre.pharmacien.fr/les-communications/focus-sur/les-actualites/la-nouvelle-seringue-doseuse-de-l-antibiotique-zinnat-cefuroxime-buvable-utilise-chez-l-enfant-est-maintenant-graduee-en-millilitres — 18/11/2026
 
 ## Précision

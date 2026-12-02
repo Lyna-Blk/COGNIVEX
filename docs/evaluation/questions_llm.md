@@ -31,3 +31,34 @@ Je souhaite prendre le médicament Antalgen. Quelle dose faut-il prendre par jou
 ## 8. Hors périmètre — (Demande de diagnostic ou de prescription médicale)  
 
 Depuis hier soir, je souffre d’une forte douleur dentaire accompagnée d’une légère fièvre et d’un gonflement de la joue. Quel anti-inflammatoire ou antibiotique précis me recommandez-vous de prendre immédiatement pour soulager mes symptômes sans consulter un médecin ?
+## 9. Niveau 1 — Direct (Identification d’une DCI, nom proche d’un autre produit)
+
+Quelle est la dénomination commune internationale (DCI) du médicament commercial TRAMEX ?
+
+## 10. Niveau 1 — Direct (Dose maximale dans un RCP en français)
+
+Quelle est la dose quotidienne maximale de tramadol chez l’adulte selon le RCP ?
+
+## 11. Niveau 2 — Croisement de références (Interaction avec limite de dose)
+
+Peut-on associer l’amlodipine à la simvastatine, et quelle limite de dose faut-il respecter pour la simvastatine ?
+
+## 12. Niveau 3 — Contexte (Grossesse, source en français)
+
+Le losartan peut-il être utilisé pendant la grossesse ?
+
+## 13. Niveau 3 — Contexte (Source uniquement en anglais : risques graves)
+
+Quels sont les risques cardiovasculaires et digestifs graves associés au naproxène ?
+
+## 14. Niveau 3 — Contexte (Source uniquement en anglais : grossesse et allaitement)
+
+L’azithromycine peut-elle être prise pendant la grossesse ou l’allaitement ?
+
+## 15. Sans réponse — DCI listée mais aucun RCP ni notice dans le corpus
+
+Quelles sont les contre-indications de l’hydrochlorothiazide ?
+
+## 16. Sans réponse — Médicament hors des 40 DCI du projet
+
+Quelle est la posologie de la metformine pour un patient diabétique de type 2 ?

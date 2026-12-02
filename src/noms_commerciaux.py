@@ -18,11 +18,6 @@ from rag_config import (
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-
-# ============================================================
-# CONFIGURATION
-# ============================================================
-
 COLONNES = [
     "nom_commercial", "nom_normalise", "dci", "dci_normalisee",
     "code_atc", "classe", "formes_dosages", "laboratoire",
@@ -56,7 +51,6 @@ _UNITES = {
     "mg", "g", "ml", "ui", "mcg", "ug", "mui", "l", "kg"
 }
 
-# MOTS COURANTS
 
 _MOTS_COURANTS = set("""
 dans pour avec sans quel quelle quels quelles comment peut peuvent
@@ -67,8 +61,6 @@ generiques stock rupture enceinte grossesse precautions emploi
 posologie anti inflammatoire antibiotique douleur depuis hier soir
 fievre joue gonflement dentaire legere forte
 """.split())
-
-# NORMALISATION DES NOMS
 
 def nom_base(nom: str) -> str:
     """
@@ -108,8 +100,6 @@ def type_nom(nom_norm: str, dci_norm: str) -> str:
         if premier and premier[:6] in nom_norm
         else "marque"
     )
-
-# LECTURE DES SOURCES
 
 def _lire_xlsx() -> list[dict]:
 
@@ -245,7 +235,6 @@ def _lire_csv_pharmnet() -> list[dict]:
 
     return out
 
-# CONSTRUCTION DE LA TABLE DES NOMS COMMERCIAUX
 
 def construire_table() -> list[dict]:
 
@@ -288,8 +277,6 @@ def construire_table() -> list[dict]:
 
         return e
 
-    # NOMENCLATURE MIPH
-    
     for r in _lire_xlsx():
 
         e = entree(r["nom"], r["dci"], "MIPH")
@@ -314,8 +301,6 @@ def construire_table() -> list[dict]:
         ):
             e["_rem"].append(r["remarque"])
 
-    # FICHES PRODUIT
-    
     for p in _lire_produits():
 
         nom = p.get("nom_commercial")
@@ -362,8 +347,6 @@ def construire_table() -> list[dict]:
         if source not in e["_sources"]:
             e["_sources"].append(source)
 
-    # PHARM'NET / DWADZ
-    
     for r in _lire_csv_pharmnet():
 
         e = table.get(normalize(r["nom"]))
@@ -390,8 +373,6 @@ def construire_table() -> list[dict]:
 
         if source not in e["_sources"]:
             e["_sources"].append(source)
-
-    # PREPARATION DU RESULTAT
 
     lignes = []
 
@@ -438,8 +419,6 @@ def construire_table() -> list[dict]:
         })
 
     return lignes
-
-# DETECTION DES PAIRES LASA
 
 def paires_lasa(
     lignes: list[dict],
@@ -545,8 +524,6 @@ def ecrire_paires_lasa(paires: list[dict]) -> None:
 
         writer.writerows(paires)
 
-# ECRITURE DE LA TABLE CSV
-
 def ecrire_table(lignes: list[dict]) -> None:
 
     TABLE_NOMS_FILE.parent.mkdir(
@@ -569,8 +546,6 @@ def ecrire_table(lignes: list[dict]) -> None:
 
         w.writerows(lignes)
 
-# CHARGEMENT DE LA TABLE
-
 def charger_table() -> list[dict]:
 
     """
@@ -592,8 +567,6 @@ def charger_table() -> list[dict]:
         return list(
             csv.DictReader(f)
         )
-
-# INDEX DES NOMS
 
 class IndexNoms:
 
@@ -649,8 +622,6 @@ def _index(table):
         _CACHE[id(table)] = IndexNoms(table)
 
     return _CACHE[id(table)]
-
-# RECHERCHE DES NOMS EXACTS
 
 def trouver_noms(
     question: str,
@@ -711,8 +682,6 @@ def trouver_noms(
             i += 1
 
     return trouves
-
-# DETECTION DES NOMS PROCHES
 
 def _mots_candidats(
     question: str,
@@ -840,8 +809,6 @@ def noms_proches(
 
     return sortie
 
-# EXTENSION DE LA QUESTION
-
 def etendre_question(
     question: str,
     table: list[dict] | None = None
@@ -907,8 +874,6 @@ def etendre_question(
             table
         )
     }
-
-# PROGRAMME PRINCIPAL
 
 def main():
 
@@ -980,7 +945,6 @@ def main():
                 f" | Similarité : {p['similarite']}"
             )
 
-    # 6. Test de l'extension de question
     if (
         len(sys.argv) > 2
         and sys.argv[1] == "--test"
