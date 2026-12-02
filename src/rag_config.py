@@ -17,7 +17,6 @@ COLLECTION_NAME = "cognivex_chunks"
 EMBEDDING_MODEL = "intfloat/multilingual-e5-small"
 TOP_K = 5
 
-# Experience de decoupage
 EXPERIENCE = int(os.getenv("COGNIVEX_EXP", "2"))
 
 CHUNK_SETTINGS = {
@@ -47,7 +46,6 @@ REFERENCES_FILE = EVAL_DIR / "references_hit_at_3.json"
 NETTOYER_BRUIT = True
 MIN_CHUNK_CHARS = 30
 
-# Recherche hybride
 POOL_HYBRIDE = 30
 RRF_K = 60
 
@@ -63,8 +61,6 @@ def motif_ocr(expression: str) -> str:
 
 
 _DATE = r"\d{1,2}/\d{1,2}/\d{2,4},\s+\d{1,2}:\d{2}\s*[AP]M"
-
-# NETTOYAGE DU BRUIT OCR
 
 _BRUIT = [
     re.compile(
@@ -207,18 +203,14 @@ def canon_dci(nom: str) -> str:
     """Normalise le nom de la DCI."""
     return normalize(re.sub(r"\(.*?\)", " ", str(nom)))
 
-# FONCTION DE NETTOYAGE UTILISEE DANS BUILD_CHUNKS
-
 def nettoyer_texte(texte: str) -> str:
-    # Retire les marqueurs de texte barre parfois ajoutes par l'OCR.
+   
     texte = texte.replace("~~", "")
 
     for motif in _BRUIT:
         texte = motif.sub(" ", texte)
 
     return " ".join(texte.split())
-
-# CHARGEMENT DES CHUNKS
 
 def charger_chunks() -> list[dict]:
     if not CHUNKS_FILE.is_file():

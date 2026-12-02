@@ -88,12 +88,56 @@
 | Hybride | 240/40 | 7/12 | 9/12 | 12 |
 | Hybride | 500/75 | 8/12 | 10/12 | 12 |
 
+## Résultats des questions neuves (Q9–Q16)
+
+Les questions attendues en refus sont affichées comme N/A et ne sont pas incluses dans les taux Hit.
+
+
+### BM25
+
+| Question | Attendu | 120/20 | 240/40 | 500/75 |
+|---|---|---|---|---|
+| Q9 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q10 | reponse | ✗ rang 7 (H@1=0) | ✗ rang 4 (H@1=0) | ✗ rang 7 (H@1=0) |
+| Q11 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q12 | reponse | ✓ rang 2 (H@1=0) | ✓ rang 2 (H@1=0) | ✓ rang 2 (H@1=0) |
+| Q13 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q14 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q15 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+| Q16 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+
+### Sémantique
+
+| Question | Attendu | 120/20 | 240/40 | 500/75 |
+|---|---|---|---|---|
+| Q9 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q10 | reponse | ✓ rang 2 (H@1=0) | ✓ rang 2 (H@1=0) | ✓ rang 2 (H@1=0) |
+| Q11 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✗ rang 5 (H@1=0) |
+| Q12 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q13 | reponse | ✓ rang 2 (H@1=0) | ✗ rang 4 (H@1=0) | ✗ >10 (H@1=0) |
+| Q14 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q15 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+| Q16 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+
+### Hybride
+
+| Question | Attendu | 120/20 | 240/40 | 500/75 |
+|---|---|---|---|---|
+| Q9 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q10 | reponse | ✓ rang 2 (H@1=0) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q11 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q12 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q13 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 2 (H@1=0) | ✗ rang 4 (H@1=0) |
+| Q14 | reponse | ✓ rang 3 (H@1=0) | ✓ rang 3 (H@1=0) | ✓ rang 2 (H@1=0) |
+| Q15 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+| Q16 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+
 ## Paramètres et limites
 
 - Normalisation N activée avant l'expansion bilingue.
 - Expansion EN activée avec expansion_anglaise() depuis traduction_en_fr.py.
 - La question originale est conservée et les termes anglais sont ajoutés.
-- Les trois moteurs reçoivent la requête N+EN.
+- Les trois moteurs reçoivent la requête .
 - Le moteur hybride utilise Reciprocal Rank Fusion (RRF).
 - Chaque passage retrouvé est conservé individuellement dans les fichiers CSV.
 - La colonne question_recherchee permet de vérifier la requête réellement envoyée.

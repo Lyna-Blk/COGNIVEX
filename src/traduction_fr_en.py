@@ -195,7 +195,7 @@ def traduire_en(question: str) -> str:
             max_completion_tokens=300,
         )
         texte = (rep.choices[0].message.content or "").strip()
-    except Exception as erreur:  # réseau, limite de débit...
+    except Exception as erreur:  
         print(f"   traduction indisponible ({erreur}) : repli sur le lexique")
         return traduction_lexique(question)
 

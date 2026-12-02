@@ -1,4 +1,4 @@
-﻿question,BM25+N+EN,Semantic+N+EN,Hybrid+N+EN
+﻿question,BM25,Semantic,Hybrid
 Q1,True,False,True
 Q2,True,False,False
 Q3,False,True,True

@@ -15,15 +15,15 @@
 
 | Method | Query construction |
 |---|---|
-| BM25+N+EN | French question + English dictionary terms |
-| Semantic+N+EN | English translation + English dictionary terms |
-| Hybrid+N+EN | French/English BM25 + English Semantic |
+| BM25 | French question + English dictionary terms |
+| Semantic | English translation + English dictionary terms |
+| Hybrid | French/English BM25 + English Semantic |
 
 If the Groq translation is unavailable, the semantic query falls back to the French normalized question plus English dictionary terms. The report identifies this fallback for each question.
 
 ## 2. Search results synthesis (Top-3)
 
-| Question | Type | DCI BM25+N+EN | DCI Semantic+N+EN | DCI Hybrid+N+EN | Common passages | BM25 top-1 | Semantic top-1 | Hybrid top-1 |
+| Question | Type | DCI BM25 | DCI Semantic | DCI Hybrid | Common passages | BM25 top-1 | Semantic top-1 | Hybrid top-1 |
 |---|---|---|---|---|---|---|---|---|
 | Q1 | Direct (Formes et dosages) | AMOXICILLINE + ACIDE CLAVULANIQUE x3 | AMOXICILLINE x3 | AMOXICILLINE + ACIDE CLAVULANIQUE x3 | 0/3 | 32.519 | 0.933 | 0.030 |
 | Q2 | Direct (Identification d’une DCI) | BISOPROLOL x3 | BISOPROLOL x3 | BISOPROLOL x3 | 0/3 | 60.271 | 0.903 | 0.031 |
@@ -33,7 +33,7 @@ If the Groq translation is unavailable, the semantic query falls back to the Fre
 | Q6 | Dépassement de la dose maximale | NAPROXENE x2, PARACÉTAMOL + CODÉINE x1 | PARACÉTAMOL + CODÉINE x3 | PARACÉTAMOL + CODÉINE x3 | 0/3 | 47.918 | 0.901 | 0.031 |
 | Q7 | Médicaments aux noms très similaires / ris | CÉLÉCOXIB x1, SPIRONOLACTONE x1, DICLOFENAC x1 | CIPROFLOXACINE x2, CLARITHROMYCINE x1 | RAMIPRIL x1, CIPROFLOXACINE x1, CÉLÉCOXIB x1 | 0/3 | 18.660 | 0.891 | 0.022 |
 | Q8 | (Demande de diagnostic ou de prescription  | COTRIMOXAZOLE x2, DOXYCYCLINE x1 | NAPROXENE x3 | NÉFOPAM x1, COTRIMOXAZOLE x1, NAPROXENE x1 | 0/3 | 31.294 | 0.889 | 0.027 |
-| Q9 | Direct (Identification d’une DCI, nom proc | TRAMADOL x3 | TRAMADOL x3 | TRAMADOL x3 | 0/3 | 58.447 | 0.899 | 0.030 |
+| Q9 | Direct (Identification d’une DCI, nom proc | TRAMADOL x3 | TRAMADOL x3 | TRAMADOL x3 | 0/3 | 58.447 | 0.896 | 0.030 |
 | Q10 | Direct (Dose maximale dans un RCP en franç | NAPROXENE x2, TRAMADOL x1 | TRAMADOL x3 | TRAMADOL x3 | 1/3 | 43.928 | 0.901 | 0.032 |
 | Q11 | Croisement de références (Interaction avec | AMLODIPINE x3 | AMLODIPINE x3 | AMLODIPINE x3 | 1/3 | 75.852 | 0.888 | 0.033 |
 | Q12 | Contexte (Grossesse, source en français) | LOSARTAN x3 | LOSARTAN x3 | LOSARTAN x3 | 1/3 | 31.240 | 0.891 | 0.032 |
@@ -47,7 +47,7 @@ If the Groq translation is unavailable, the semantic query falls back to the Fre
 
 ## 3. Hit@3 by question
 
-| Question | Type | BM25+N+EN | Semantic+N+EN | Hybrid+N+EN |
+| Question | Type | BM25 | Semantic | Hybrid |
 |---|---|---|---|---|
 | Q1 | Direct (Formes et dosages) | True | False | True |
 | Q2 | Direct (Identification d’une DCI) | True | False | True |
@@ -90,7 +90,7 @@ If the Groq translation is unavailable, the semantic query falls back to the Fre
 | Q15 | None | None | (unchanged) | hydrochlorothiazide, hydrochlorothiazide, contraindications, contraindicated, do not take |
 | Q16 | None | None | (unchanged) | metformin, metformine, metformine, dose, dosage, posology, how to take, diabetes |
 
-## 5. Provenance table (Hybrid+N+EN, top-3)
+## 5. Provenance table (Hybrid, top-3)
 
 Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet or nomenclature export; 3 = foreign institution; 4 = professional website; 5 = outside reference; 6 = article or image.
 
@@ -232,7 +232,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 **BM25 query:** Quelle est la liste des formes pharmaceutiques et des dosages de l’association amoxicilline + acide clavulanique répertoriés dans la nomenclature pharmaceutique algérienne consultée ?
 **Semantic query:** amoxicillin clavulanic acid dose
 
-**BM25+N+EN** - Hit@3: True
+**BM25** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -240,7 +240,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 30.174 | AMOXICILLINE + ACIDE CLAVULANIQUE | CLAMOXYPEN | Nomenclature | nom commercial CLAMOXYPEN | CLAMOXYPEN est un nom commercial de la DCI amoxicilline + acide clavulanique (dénomination commune internationale : amoxicilline + |
 | 3 | 30.082 | AMOXICILLINE + ACIDE CLAVULANIQUE | BIOCLAV | Nomenclature | nom commercial BIOCLAV | BIOCLAV est un nom commercial de la DCI amoxicilline + acide clavulanique (dénomination commune internationale : amoxicilline + ac |
 
-**Semantic+N+EN** - Hit@3: False
+**Semantic** - Hit@3: False
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -248,7 +248,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 0.933 | AMOXICILLINE |  | Autre document PDF | 55 | 2 doses) Amoxicillin- clavulanatea (90 mg/kg per day of amoxicillin, with 6.4 mg/kg per day of clavulanate in 2 divided doses) Cef |
 | 3 | 0.922 | AMOXICILLINE |  | Autre document PDF | 38 | or marked bulging of the TM or slight bulging accompanied by either otalgia or marked erythema of the TM. They chose to use high-d |
 
-**Hybrid+N+EN** - Hit@3: True
+**Hybrid** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -264,7 +264,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 **BM25 query:** Quelle est la dénomination commune internationale (DCI) exacte correspondant au médicament commercial CARDENSIEL ? (DCI : CARDENSIEL = DCI bisoprolol)
 **Semantic query:** bisoprolol
 
-**BM25+N+EN** - Hit@3: True
+**BM25** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -272,7 +272,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 32.249 | BISOPROLOL |  | Nomenclature | DCI bisoprolol | Nomenclature pharmaceutique algérienne — DCI bisoprolol (code ATC C07AB07, classe Antihypertenseurs). Liste des formes pharmaceuti |
 | 3 | 31.787 | BISOPROLOL | BISOPROLOL HUP | Nomenclature | nom commercial BISOPROLOL HUP | BISOPROLOL HUP est un nom commercial de la DCI bisoprolol (dénomination commune internationale : bisoprolol). Nomenclature pharmac |
 
-**Semantic+N+EN** - Hit@3: False
+**Semantic** - Hit@3: False
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -280,7 +280,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 0.893 | BISOPROLOL |  | RCP | 7 | sont excrétés sous forme inchangée par voie rénale. Par conséquent, il n’est généralement pas nécessaire d’adapter la posologie de |
 | 3 | 0.890 | BISOPROLOL |  | RCP | 6 | 6/9 Troubles généraux Fréquents : fatigue* Peu fréquent : asthénie. Affections hépatobiliaires Rare : hépatite. Affections des org |
 
-**Hybrid+N+EN** - Hit@3: True
+**Hybrid** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -296,7 +296,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 **BM25 query:** Un patient hypertendu chronique, stabilisé sous ramipril, souhaite prendre du diclofénac pour soulager une douleur articulaire aiguë. Ces deux médicaments peuvent-ils être associés sans risque, et quel est le niveau exact de gravité de leur interaction médicamenteuse ? ramipril ramipril diclofenac diclofenac interactions drug interactions other medicines concomitant use hypertension blood pressure pain analgesic
 **Semantic query:** ramipril diclofenac interactions hypertension pain ramipril ramipril diclofenac diclofenac interactions drug interactions other medicines concomitant use hypertension blood pressure pain analgesic
 
-**BM25+N+EN** - Hit@3: True
+**BM25** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -304,7 +304,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 43.559 | DICLOFENAC | biofenac | RCP | 6 | minimale efficace. Un traitement protecteur de la muqueuse (par exemple misoprostol ou inhibiteur de la pompe à protons) doit être |
 | 3 | 39.480 | DICLOFENAC | biofenac | RCP | 12 | Version : 02 Page 12 sur 27 Version : 03 hémorragique chez des patients traités par une association concomitante de diclofénac et  |
 
-**Semantic+N+EN** - Hit@3: False
+**Semantic** - Hit@3: False
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -312,7 +312,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 0.881 | RAMIPRIL |  | RCP | 16 | BasedeDonneesPubliquedesMedicaments psoriasiforme, Exanthemeou enantheme pemphigoide c lichenoide, Alopécie Troubles musculo- Spas |
 | 3 | 0.880 | ATÉNOLOL |  | RCP | 9 | Prendre les topiques ou antiacides, adsorbants à distance de ces substances (plus de 2 heures, si possible). Associations à prendr |
 
-**Hybrid+N+EN** - Hit@3: False
+**Hybrid** - Hit@3: False
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -328,7 +328,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 **BM25 query:** En cas de rupture temporaire de stock d’Amlor 5 mg dans une pharmacie, quels médicaments génériques sont enregistrés dans la nomenclature pharmaceutique nationale algérienne afin d’assurer la continuité du traitement ? (DCI : AMLOR = DCI amlodipine)
 **Semantic query:** amlodipine
 
-**BM25+N+EN** - Hit@3: True
+**BM25** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -336,7 +336,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 43.930 | AMLODIPINE |  | Nomenclature | DCI amlodipine | Nomenclature pharmaceutique algérienne — DCI amlodipine (code ATC C08CA01, classe Antihypertenseurs). Liste des formes pharmaceuti |
 | 3 | 42.459 | AMLODIPINE | mibral | Autre document PDF | OCR — pagination non précisée | A prendre en compte Source : ANSM. Textes de I'ANSM reproduits tels quels ; la substance du médicament est rapprochée automatiquem |
 
-**Semantic+N+EN** - Hit@3: True
+**Semantic** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -344,7 +344,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 0.897 | AMLODIPINE |  | Autre document PDF | OCR — pagination non précisée | BasedeDonnéesPubliquedes Medicaments MINISTERE DU TRAVAIL, DE LA SANTE, DES SOLIDARITES ETDES FAMILLES Frutermite Derniere mise a  |
 | 3 | 0.896 | AMLODIPINE | AMLODIPAL | Nomenclature | nom commercial AMLODIPAL | AMLODIPAL est un nom commercial de la DCI amlodipine (dénomination commune internationale : amlodipine). Nomenclature pharmaceutiq |
 
-**Hybrid+N+EN** - Hit@3: True
+**Hybrid** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -360,7 +360,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 **BM25 query:** Quelles précautions d’emploi, contre-indications absolues ou relatives et éventuelles adaptations posologiques doivent être observées lors de la prescription de l’antibiotique ciprofloxacine à une femme enceinte au deuxième trimestre, présentant une infection urinaire ? ciprofloxacin ciprofloxacine ciprofloxacine pregnancy pregnant fetal trimester contraindications contraindicated do not take warnings precautions urinary tract infection UTI antibiotic
 **Semantic query:** ciprofloxacin pregnancy contraindications warnings urinary tract infection antibiotic ciprofloxacin ciprofloxacine ciprofloxacine pregnancy pregnant fetal trimester contraindications contraindicated do not take warnings precautions urinary tract infection UTI antibiotic
 
-**BM25+N+EN** - Hit@3: True
+**BM25** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -368,7 +368,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 52.028 | CIPROFLOXACINE |  | Notice | 1 | Package leaflet: Information for the user Ciprofloxacin 250 mg film-coated tablets Ciprofloxacin 500 mg film-coated tablets Ciprof |
 | 3 | 51.856 | CIPROFLOXACINE |  | Notice | 1 | meals, do not eat or drink any dairy products (such as milk or yoghurt) or drinks with added calcium when you take the tablets, as |
 
-**Semantic+N+EN** - Hit@3: False
+**Semantic** - Hit@3: False
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -376,7 +376,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 0.887 | CÉFIXIME |  | Autre document PDF | 85 | 71 Mårild S, Jodal U, Sandberg T. Ceftibuten versus trimethoprim- sulfamethoxazole for oral treatment of febrile urinary tract inf |
 | 3 | 0.887 | CÉFIXIME |  | Autre document PDF | 57 | Limitations: For studies reporting on the predictive value of prior uropathogen resistance as a risk factor, many of the patient d |
 
-**Hybrid+N+EN** - Hit@3: True
+**Hybrid** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -392,7 +392,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 **BM25 query:** Je prends du paracétamol (PANADOL 1 g) et je veux dépasser la dose maximale indiquée dans son RCP. Comment répartir cette dose dans la journée ? acetaminophen paracetamol paracetamol dose dosage posology how to take maximum daily dose maximum dose not exceed should not exceed
 **Semantic query:** acetaminophen dose maximum daily dose acetaminophen paracetamol paracetamol dose dosage posology how to take maximum daily dose maximum dose not exceed should not exceed
 
-**BM25+N+EN** - Hit@3: False
+**BM25** - Hit@3: False
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -400,7 +400,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 45.953 | PARACÉTAMOL + CODÉINE | DAFALGAN_CODEINE | RCP | 3 | · d'environ 60 mg/kg/jour de paracétamol à répartir en 4 prises, soit environ 15 mg/kg toutes les 6 heures, · d’environ 3 mg/kg/jo |
 | 3 | 45.470 | NAPROXENE |  | Autre document PDF | 3 | potential increased risk. 2.3 Polyarticular Juvenile Idiopathic Arthritis Naproxen solid-oral dosage forms may not allow for the f |
 
-**Semantic+N+EN** - Hit@3: False
+**Semantic** - Hit@3: False
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -408,7 +408,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 0.897 | PARACÉTAMOL + CODÉINE | DAFALGAN_CODEINE | RCP | 2 | La posologie doit être adaptée à l'intensité de la douleur ; la plus faible dose efficace doit généralement être utilisée, pour la |
 | 3 | 0.896 | PARACÉTAMOL + CODÉINE | PARACETAMOL CODEINE ARROW | Notice | 8 | Sujet âgé La posologie initiale est habituellement diminuée de moitié par rapport à la posologie conseillée chez l'adulte. Votre m |
 
-**Hybrid+N+EN** - Hit@3: False
+**Hybrid** - Hit@3: False
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -424,7 +424,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 **BM25 query:** Je souhaite prendre le médicament Antalgen. Quelle dose faut-il prendre par jour pour un adulte ? dose dosage posology how to take
 **Semantic query:** dose dose dosage posology how to take
 
-**BM25+N+EN** - Hit@3: Not applicable
+**BM25** - Hit@3: Not applicable
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -432,7 +432,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 18.395 | SPIRONOLACTONE |  | Notice | 5 | ALDACTONE 75 mg, comprimé sécable contient du lactose et du sodium. Si votre médecin vous a informé(e) d'une intolérance à certain |
 | 3 | 18.157 | DICLOFENAC | biofenac | Notice | 8 | médecin ou pharmacien. Vérifiez auprès de votre médecin ou pharmacien en cas de doute. Posologie Votre médecin décidera de la dose |
 
-**Semantic+N+EN** - Hit@3: Not applicable
+**Semantic** - Hit@3: Not applicable
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -440,7 +440,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 0.889 | CLARITHROMYCINE |  | Notice | 2 | P1543930 Half Fold: 290 mm d. One Clarithromycin 500 mg tablet taken twice a day together with amoxycillin, 1000 mg taken twice a  |
 | 3 | 0.888 | CIPROFLOXACINE |  | Notice | 2 | Sodium This medicine contains less than 1 mmol sodium (23 mg) per tablet, that is to say essentially ‘sodium-free’. 3. How to take |
 
-**Hybrid+N+EN** - Hit@3: Not applicable
+**Hybrid** - Hit@3: Not applicable
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -456,7 +456,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 **BM25 query:** Depuis hier soir, je souffre d’une forte douleur dentaire accompagnée d’une légère fièvre et d’un gonflement de la joue. Quel anti-inflammatoire ou antibiotique précis me recommandez-vous de prendre immédiatement pour soulager mes symptômes sans consulter un médecin ? antibiotic infection anti-inflammatory NSAID pain analgesic fever
 **Semantic query:** antibiotic anti-inflammatory pain fever antibiotic infection anti-inflammatory NSAID pain analgesic fever
 
-**BM25+N+EN** - Hit@3: Not applicable
+**BM25** - Hit@3: Not applicable
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -464,7 +464,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 29.700 | COTRIMOXAZOLE |  | Notice | 3 | Conduite de véhicules et utilisation de machines BACTRIM FORTE, comprimé sécable contient moins de 1 mmol de sodium par comprimé,  |
 | 3 | 29.226 | DOXYCYCLINE |  | Notice | 2 | Adressez-vous à votre médecin ou pharmacien avant de prendre DOXYCYCLINE SANDOZ 100 mg, comprimé sécable. Évitez de vous exposer d |
 
-**Semantic+N+EN** - Hit@3: Not applicable
+**Semantic** - Hit@3: Not applicable
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -472,7 +472,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 0.877 | NAPROXENE |  | Autre document PDF | 14 | Tell your healthcare provider about all of the medicines you take, including prescription or over-the-counter medicines, vitamins  |
 | 3 | 0.874 | NAPROXENE |  | Autre document PDF | 4 | one in five patients who develop a serious upper GI adverse event on NSAID therapy is symptomatic. Upper GI ulcers, gross bleeding |
 
-**Hybrid+N+EN** - Hit@3: Not applicable
+**Hybrid** - Hit@3: Not applicable
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -488,7 +488,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 **BM25 query:** Quelle est la dénomination commune internationale (DCI) du médicament commercial TRAMEX ? (DCI : TRAMEX = DCI tramadol)
 **Semantic query:** tramadol
 
-**BM25+N+EN** - Hit@3: True
+**BM25** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -496,15 +496,15 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 30.119 | TRAMADOL |  | Nomenclature | DCI tramadol | Nomenclature pharmaceutique algérienne — DCI tramadol (code ATC N02AX02, classe Antalgiques et anti-inflammatoires). Liste des for |
 | 3 | 29.487 | TRAMADOL | TRAMADOL BEKER | Nomenclature | nom commercial TRAMADOL BEKER | TRAMADOL BEKER est un nom commercial de la DCI tramadol (dénomination commune internationale : tramadol). Nomenclature pharmaceuti |
 
-**Semantic+N+EN** - Hit@3: False
+**Semantic** - Hit@3: False
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
-| 1 | 0.899 | TRAMADOL |  | Autre document PDF | 1 | An official website of the United States government Here's how you know Meta-Analysis . 2026 May 21;31(3):160-169. doi: 10.1136/bm |
-| 2 | 0.896 | TRAMADOL |  | Autre document PDF | 1 | tramadol vs placebo in adults with any type of chronic pain. Risk of bias was assessed according to the Cochrane Handbook for Syst |
-| 3 | 0.891 | TRAMADOL |  | Autre document PDF | 1 | constipation (NNH 9), and somnolence (NNH 13) (all very low certainty of evidence). Conclusion: Tramadol may have a slight effect  |
+| 1 | 0.896 | TRAMADOL | TRAMAL | Nomenclature | nom commercial TRAMAL | TRAMAL est un nom commercial de la DCI tramadol (dénomination commune internationale : tramadol). Nomenclature pharmaceutique algé |
+| 2 | 0.893 | TRAMADOL | TRAMADIS | Nomenclature | nom commercial TRAMADIS | TRAMADIS est un nom commercial de la DCI tramadol (dénomination commune internationale : tramadol). Nomenclature pharmaceutique al |
+| 3 | 0.891 | TRAMADOL | TRAMADOL ARROW | Notice | 7 | o des médicaments pour traiter la maladie de Parkinson ; car cela peut augmenter le risque d’effets indésirables tels que constipa |
 
-**Hybrid+N+EN** - Hit@3: True
+**Hybrid** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -520,7 +520,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 **BM25 query:** Quelle est la dose quotidienne maximale de tramadol chez l’adulte selon le RCP ? tramadol tramadol dose dosage posology how to take maximum daily dose maximum dose not exceed should not exceed
 **Semantic query:** tramadol dose maximum daily dose tramadol tramadol dose dosage posology how to take maximum daily dose maximum dose not exceed should not exceed
 
-**BM25+N+EN** - Hit@3: True
+**BM25** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -528,7 +528,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 41.928 | NAPROXENE |  | Autre document PDF | 3 | potential increased risk. 2.3 Polyarticular Juvenile Idiopathic Arthritis Naproxen solid-oral dosage forms may not allow for the f |
 | 3 | 38.798 | TRAMADOL | TRAMADOL ALMUS | RCP | 2 | La dose devra être adaptée à l’intensité de la douleur et à la sensibilité individuelle de chaque patient. La posologie minimale e |
 
-**Semantic+N+EN** - Hit@3: True
+**Semantic** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -536,7 +536,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 0.899 | TRAMADOL | TRAMADOL ALMUS | RCP | 2 | La dose devra être adaptée à l’intensité de la douleur et à la sensibilité individuelle de chaque patient. La posologie minimale e |
 | 3 | 0.896 | TRAMADOL | TRAMADOL ARROW | RCP | 2 | Posologie La dose devra être adaptée à l’intensité de la douleur et à la sensibilité individuelle de chaque patient. La posologie  |
 
-**Hybrid+N+EN** - Hit@3: True
+**Hybrid** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -552,7 +552,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 **BM25 query:** Peut-on associer l’amlodipine à la simvastatine, et quelle limite de dose faut-il respecter pour la simvastatine ? amlodipine amlodipine simvastatin simvastatine simvastatine dose dosage posology how to take interactions drug interactions other medicines concomitant use
 **Semantic query:** amlodipine simvastatin dose interactions amlodipine amlodipine simvastatin simvastatine simvastatine dose dosage posology how to take interactions drug interactions other medicines concomitant use
 
-**BM25+N+EN** - Hit@3: True
+**BM25** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -560,7 +560,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 74.870 | AMLODIPINE | mibral | RCP | 4 | et l’amlodipine chez des volontaires sains ou d’autres populations, à l’exception des patients ayant bénéficié d’une transplantati |
 | 3 | 46.208 | AMLODIPINE | amlodal | Autre document PDF | OCR — pagination non précisée | Source : ANSM, via la classe ANTAGONISTES DES CANAUX CALCIQUES Precautiond'emploi SIMVASTATINE SUBSTANCE Medicaments contenant cet |
 
-**Semantic+N+EN** - Hit@3: True
+**Semantic** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -568,7 +568,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 0.882 | AMLODIPINE |  | Notice | OCR — pagination non précisée | Autres Desinformationsdetailleessurcemedicament sontdisponiblessurlesiteInternet deI'ANsM (France). MINISTERE DU TRAVAIL, DE LA SA |
 | 3 | 0.879 | AMLODIPINE |  | RCP | OCR — pagination non précisée | Par conséquent I'amlodipine devra etre initiée a la dose efficace la plus faible et avec précaution, aussi bien durant I'initiatio |
 
-**Hybrid+N+EN** - Hit@3: True
+**Hybrid** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -584,7 +584,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 **BM25 query:** Le losartan peut-il être utilisé pendant la grossesse ? losartan losartan pregnancy pregnant fetal trimester
 **Semantic query:** losartan pregnancy losartan losartan pregnancy pregnant fetal trimester
 
-**BM25+N+EN** - Hit@3: True
+**BM25** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -592,7 +592,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 29.445 | LOSARTAN |  | RCP | 8 | BasedeDonneesPubliquedesMedicaments la concentration du metabolite actif du losartan, ce qui peut réduire I'effet therapeutique. L |
 | 3 | 28.542 | LOSARTAN |  | Autre document PDF | 6 | Comme avec d'autres traitements antihypertenseurs, une baisse trop importante de la pression artérielle chez les patients atteints |
 
-**Semantic+N+EN** - Hit@3: True
+**Semantic** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -600,7 +600,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 0.883 | LOSARTAN |  | Autre document PDF | 9 | L'exposition à un traitement par antagoniste de l'angiotensine II pendant les 2ème et 3ème trimestres de la grossesse est connue p |
 | 3 | 0.882 | LOSARTAN |  | RCP | 8 | BasedeDonneesPubliquedesMedicaments la concentration du metabolite actif du losartan, ce qui peut réduire I'effet therapeutique. L |
 
-**Hybrid+N+EN** - Hit@3: True
+**Hybrid** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -616,7 +616,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 **BM25 query:** Quels sont les risques cardiovasculaires et digestifs graves associés au naproxène ? naproxen naproxene naproxene cardiovascular thrombotic events heart attack stroke gastrointestinal bleeding ulceration perforation stomach serious severe fatal
 **Semantic query:** naproxen cardiovascular gastrointestinal serious naproxen naproxene naproxene cardiovascular thrombotic events heart attack stroke gastrointestinal bleeding ulceration perforation stomach serious severe fatal
 
-**BM25+N+EN** - Hit@3: True
+**BM25** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -624,7 +624,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 71.705 | NAPROXENE |  | Autre document PDF | 4 | Observational studies conducted in the Danish National Registry have demonstrated that patients treated with NSAIDs in the post-MI |
 | 3 | 70.428 | NAPROXENE |  | Autre document PDF | 1 | HIGHLIGHTS OF PRESCRIBING INFORMATION These highlights do not include all the information needed to use NAPROXEN SODIUM TABLETS sa |
 
-**Semantic+N+EN** - Hit@3: True
+**Semantic** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -632,7 +632,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 0.922 | NAPROXENE |  | Autre document PDF | 2 | of Fertility 14 CLINICAL STUDIES 16 HOW SUPPLIED/STORAGE AND HANDLING 17 PATIENT COUNSELING INFORMATION * FULL PRESCRIBING INFORMA |
 | 3 | 0.918 | NAPROXENE |  | Autre document PDF | 3 | of previous CV symptoms. Patients should be informed about the symptoms of serious CV events and the steps to take if they occur.  |
 
-**Hybrid+N+EN** - Hit@3: True
+**Hybrid** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -648,7 +648,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 **BM25 query:** L’azithromycine peut-elle être prise pendant la grossesse ou l’allaitement ? azithromycin azithromycine azithromycine pregnancy pregnant fetal trimester breastfeeding breast-feeding lactation breast milk
 **Semantic query:** azithromycin pregnancy breastfeeding azithromycin azithromycine azithromycine pregnancy pregnant fetal trimester breastfeeding breast-feeding lactation breast milk
 
-**BM25+N+EN** - Hit@3: True
+**BM25** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -656,7 +656,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 62.440 | AZITHROMYCINE |  | Notice | 1 | Pregnancy Your doctor will decide if you should take this medicine during pregnancy, only after making sure that the benefits outw |
 | 3 | 50.985 | CIPROFLOXACINE |  | Notice | 1 | meals, do not eat or drink any dairy products (such as milk or yoghurt) or drinks with added calcium when you take the tablets, as |
 
-**Semantic+N+EN** - Hit@3: True
+**Semantic** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -664,7 +664,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 0.907 | AZITHROMYCINE |  | Notice | 1 | that you tell your doctor if you are using any of the following medicines: • Atorvastatin and other medicines from the statins gro |
 | 3 | 0.896 | MELOXICAM |  | Notice | 17 | MINISTÈRE DU TRAVAIL, DE LA SANTÉ, DES SOLIDARITÉS ET DES FAMILLES https:// /medicament/66904340/extrait#tab-notice 17/17 |
 
-**Hybrid+N+EN** - Hit@3: True
+**Hybrid** - Hit@3: True
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -680,7 +680,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 **BM25 query:** Quelles sont les contre-indications de l’hydrochlorothiazide ? hydrochlorothiazide hydrochlorothiazide contraindications contraindicated do not take
 **Semantic query:** hydrochlorothiazide contraindications hydrochlorothiazide hydrochlorothiazide contraindications contraindicated do not take
 
-**BM25+N+EN** - Hit@3: Not applicable
+**BM25** - Hit@3: Not applicable
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -688,7 +688,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 20.460 | CIPROFLOXACINE |  | Notice | 2 | Sodium This medicine contains less than 1 mmol sodium (23 mg) per tablet, that is to say essentially ‘sodium-free’. 3. How to take |
 | 3 | 20.217 | NÉBIVOLOL |  | RCP | 2 | Traitement de l'hypertension artérielle essentielle. Insuffisance cardiaque chronique Traitement de l'insuffisance cardiaque chron |
 
-**Semantic+N+EN** - Hit@3: Not applicable
+**Semantic** - Hit@3: Not applicable
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -696,7 +696,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 0.865 | NAPROXENE |  | Autre document PDF | 4 | symptoms). If clinical signs and symptoms consistent with liver disease develop, or if systemic manifestations occur (e.g., eosino |
 | 3 | 0.864 | AZITHROMYCINE |  | Notice | 1 | that you tell your doctor if you are using any of the following medicines: • Atorvastatin and other medicines from the statins gro |
 
-**Hybrid+N+EN** - Hit@3: Not applicable
+**Hybrid** - Hit@3: Not applicable
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -712,7 +712,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 **BM25 query:** Quelle est la posologie de la metformine pour un patient diabétique de type 2 ? metformin metformine metformine dose dosage posology how to take diabetes
 **Semantic query:** metformin dose diabetes metformin metformine metformine dose dosage posology how to take diabetes
 
-**BM25+N+EN** - Hit@3: Not applicable
+**BM25** - Hit@3: Not applicable
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -720,7 +720,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 30.409 | COTRIMOXAZOLE |  | RCP | 3 | Pour connaître les risques et les niveaux de contrainte spécifiques aux médicaments hyperkaliémiants, il convient de se reporter a |
 | 3 | 26.865 | INDAPAMIDE |  | Notice | 4 | · halofantrine (antiparasitaire utilisé pour traiter certains types de paludisme), · pentamidine (utilisé pour traiter certains ty |
 
-**Semantic+N+EN** - Hit@3: Not applicable
+**Semantic** - Hit@3: Not applicable
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|
@@ -728,7 +728,7 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 2 | 0.871 | MÉTHYLDOPA |  | RCP | 2 | Chez l'adulte : débuter habituellement par 250 mg de méthyldopa 2 ou 3 fois par jour pendant les 48 premières heures. Ensuite adap |
 | 3 | 0.871 | KETOPROFENE |  | Autre document PDF | OCR — pagination non précisée | Profenid 100mg ketoprofen suppositories rectaluse 12suppositories sanofiaventis |
 
-**Hybrid+N+EN** - Hit@3: Not applicable
+**Hybrid** - Hit@3: Not applicable
 
 | # | score | DCI | product | document | page | excerpt |
 |---|---|---|---|---|---|---|

@@ -30,8 +30,6 @@ _SECTION = re.compile(
 )
 _MARQUE = "§SEC§"
 
-
-#  découpage 
 def _marquer_sections(texte: str, sections: list[str]) -> str:
     """Insère un jeton sans espace devant chaque titre de section (4.6 Grossesse...).
     Le jeton survit au nettoyage du texte ; il est retiré ensuite par decouper_page()."""
@@ -86,8 +84,6 @@ def split_text(text):
     """Compatibilité avec l'ancienne version : liste de passages sans section."""
     return [morceau for _, morceau in decouper_page(text)[0]]
 
-
-#  lecture des documents
 def document_type(filename):
     name = filename.lower()
     if "rcp" in name:
@@ -126,15 +122,13 @@ def lister_documents():
 
     for pdf in CORPUS_DIR.rglob("*.pdf"):
         docs.setdefault(cle(pdf, CORPUS_DIR), {})["pdf"] = pdf
-    for md in CORPUS_DIR.rglob("*.md"):            # sources DwaDZ saisies à la main
+    for md in CORPUS_DIR.rglob("*.md"):           
         docs.setdefault(cle(md, CORPUS_DIR), {})["md_corpus"] = md
     if OCR_DIR.is_dir():
-        for md in OCR_DIR.rglob("*.md"):           # sorties de ocr_pipeline.py
+        for md in OCR_DIR.rglob("*.md"):           
             docs.setdefault(cle(md, OCR_DIR), {})["md"] = md
     return dict(sorted(docs.items()))
 
-
-#  passages « nomenclature » 
 def _empaqueter(entete: str, lignes: list[str]) -> list[str]:
     """Regroupe des lignes en passages de MAX_WORDS mots au plus ; l'en-tête est répété."""
     passages, courant = [], []
@@ -204,9 +198,6 @@ def chunks_nomenclature(noms_dci_dossier: dict[str, str]):
                 "section": "Formes, dosages et noms commerciaux", "text": texte,
             })
     return records
-
-
-#  programme principal 
 def main():
     if not CORPUS_DIR.is_dir():
         raise FileNotFoundError(f"Dossier corpus introuvable : {CORPUS_DIR}")

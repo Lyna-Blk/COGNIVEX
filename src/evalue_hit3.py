@@ -1,4 +1,3 @@
-
 import csv
 import io
 import os
@@ -327,7 +326,6 @@ for exp, label in DECOUPAGES.items():
         if not ligne:
             continue
 
-        # Ignorer les messages hors CSV
         if ligne[0].strip() != exp:
             continue
 
@@ -393,11 +391,6 @@ for ligne in lignes:
     methode = ligne[6]
 
     groupes[(exp, methode)].append(ligne)
-
-
-# ============================================================
-# CSV GLOBAL
-# ============================================================
 
 with csv_global.open(
     "w",
@@ -699,7 +692,7 @@ md += [
 
     "- La question originale est conservée et les termes anglais sont ajoutés.",
 
-    "- Les trois moteurs reçoivent la requête N+EN.",
+    "- Les trois moteurs reçoivent la requête .",
 
     "- Le moteur hybride utilise Reciprocal Rank Fusion (RRF).",
 

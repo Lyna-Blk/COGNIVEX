@@ -19,8 +19,8 @@ def norm(s):
 
 
 ws = openpyxl.load_workbook(XLSX, read_only=True).active
-lignes = []  # (n° de ligne Excel, classe, dci, atc, nom, forme, dosage)
-dci_sans_produit = []  # DCI du projet absentes de la nomenclature (ex. hydrochlorothiazide)
+lignes = []  
+dci_sans_produit = []  
 for i, r in enumerate(ws.iter_rows(min_row=2, values_only=True), start=2):
     if r[2] and not r[6]:
         dci_sans_produit.append((i, r[1], str(r[2]).strip(), str(r[3] or "").strip()))
@@ -84,8 +84,6 @@ def etiq(n):
     d = g.nodes[n]
     return f"{d['label']} {d['forme'].lower()} {d['dosage'].lower()}".strip()
 
-
-# Requêtes d'exemple
 bis = [u for u, v, d in g.in_edges("dci:bisoprolol", data=True) if d["predicat"] == "aPourDCI"]
 amlor = prod("AMLOR", "5MG") or prod("AMLOR")
 equiv = []

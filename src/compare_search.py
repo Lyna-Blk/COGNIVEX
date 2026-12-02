@@ -33,20 +33,13 @@ from recherche_hybride import RechercheHybride
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-
-# CONFIGURATION
-
 K_HIT = 3
 K_SEARCH = 3
 
-# All outputs are saved in docs/evaluation/semaine2/
 OUTPUT_DIR = EVAL_DIR / "semaine2"
 
 RAPPORT_FILE = OUTPUT_DIR / f"comparaison_recherche_exp{EXPERIENCE}.md"
 CSV_FILE = OUTPUT_DIR / f"hit_at_3_exp{EXPERIENCE}.csv"
-
-
-# QUESTIONS
 
 def charger_questions(fichier=None) -> list[dict]:
     fichier = fichier or QUESTIONS_FILE
@@ -94,9 +87,6 @@ def charger_questions(fichier=None) -> list[dict]:
             })
 
     return questions
-
-
-# BM25 KEYWORD SEARCH
 
 STOPWORDS = set("""
 a au aux avec ce ces dans de des du elle en et il ils je la le les leur
@@ -185,9 +175,6 @@ class BM25:
             if scores[i] > 0
         ]
 
-
-# SEMANTIC SEARCH
-
 class RechercheSemantique:
     def __init__(self, chunks):
         import chromadb
@@ -257,9 +244,6 @@ class RechercheSemantique:
 
         return passages
 
-
-# ENGLISH QUERY CONSTRUCTION
-
 def construire_requetes(question_etendue: str, question_originale: str):
     """
     Build the three bilingual queries:
@@ -269,13 +253,7 @@ def construire_requetes(question_etendue: str, question_originale: str):
     """
 
     termes_anglais = expansion_anglaise(question_originale)
-
-    # Translate the extended question so recognized drug names/DCI
-    # are preserved in the semantic query.
     traduction = traduire_en(question_etendue)
-
-    # If Groq translation is unavailable, keep the French question
-    # and still use the English dictionary terms.
     base_semantique = traduction.strip() if traduction else question_etendue
 
     question_bm25 = " ".join(
@@ -293,9 +271,6 @@ def construire_requetes(question_etendue: str, question_originale: str):
         "traduction": traduction,
         "traduction_disponible": bool(traduction),
     }
-
-
-# HIT@3 EVALUATION
 
 def charger_references() -> dict:
     """Load Hit@3 references from references_hit_at_3.json."""
@@ -366,9 +341,6 @@ def hit_at_k(resultats, chunks, ref, k=K_HIT):
         )
     )
 
-
-# RESULT FORMATTING
-
 def extrait(chunk, n=130):
     return (
         " ".join(chunk["text"].split())[:n]
@@ -415,9 +387,6 @@ def chunks_communs(resultats, configs):
 
     return len(set.intersection(*ensembles))
 
-
-# THREE NEW SEARCH METHODS ONLY
-
 def lancer_nouvelles_methodes(
     question_bm25: str,
     question_semantique: str,
@@ -427,26 +396,23 @@ def lancer_nouvelles_methodes(
 ):
     """
     Run only the three bilingual methods:
-    BM25+N+EN, Semantic+N+EN, Hybrid+N+EN.
+    BM25, Semantic, Hybrid.
     """
 
     return {
-        "BM25+N+EN": bm25.search(question_bm25, K_SEARCH),
+        "BM25": bm25.search(question_bm25, K_SEARCH),
 
-        "Semantic+N+EN": sem.search(
+        "Semantic": sem.search(
             question_semantique,
             K_SEARCH
         ),
 
-        "Hybrid+N+EN": hybride.search(
+        "Hybrid": hybride.search(
             question_bm25,
             K_SEARCH,
             question_sem=question_semantique
         ),
     }
-
-
-# MAIN PROGRAM
 
 def main():
     try:
@@ -458,7 +424,6 @@ def main():
     table = charger_table()
     references = charger_references()
 
-    # Optional free question
     if "--question" in sys.argv:
         position = sys.argv.index("--question")
 
@@ -473,13 +438,10 @@ def main():
 
         references = {}
 
-    # Initialize BM25
     bm25 = BM25([
         texte_indexe(chunk)
         for chunk in chunks
     ])
-
-    # Initialize semantic and hybrid retrieval
     if not VECTOR_DB_DIR.exists():
         sys.exit(
             "Vector database not found. "
@@ -490,9 +452,9 @@ def main():
     hybride = RechercheHybride(bm25, sem)
 
     configs = [
-        "BM25+N+EN",
-        "Semantic+N+EN",
-        "Hybrid+N+EN",
+        "BM25",
+        "Semantic",
+        "Hybrid",
     ]
 
     lignes_hit = []
@@ -507,21 +469,18 @@ def main():
         for config in configs
     }
 
-    meilleure = "Hybrid+N+EN"
+    meilleure = "Hybrid"
 
-    # Process each question
     for question in questions:
-        # Commercial-name normalization
+      
         ext = etendre_question(question["texte"], table)
         question_fr = ext["question_etendue"]
 
-        # Build French/English queries
         requetes = construire_requetes(
             question_fr,
             question["texte"]
         )
 
-        # Run the three new methods only
         resultats = lancer_nouvelles_methodes(
             requetes["question_bm25"],
             requetes["question_semantique"],
@@ -530,7 +489,6 @@ def main():
             hybride,
         )
 
-        # Hit@3
         ref = references.get(question["id"])
 
         hits = {
@@ -547,7 +505,6 @@ def main():
                 totaux[config][0] += hits[config]
                 totaux[config][1] += 1
 
-        # Hit@3 table
         lignes_hit.append(
             f"| {question['id']} | "
             f"{question['type'].split('—')[-1].strip()[:42]} | "
@@ -563,20 +520,18 @@ def main():
             }
         })
 
-        # Top-3 synthesis
         lignes_synthese.append(
             f"| {question['id']} | "
             f"{question['type'].split('—')[-1].strip()[:42]} | "
-            f"{resume_dci(resultats['BM25+N+EN'], chunks)} | "
-            f"{resume_dci(resultats['Semantic+N+EN'], chunks)} | "
-            f"{resume_dci(resultats['Hybrid+N+EN'], chunks)} | "
+            f"{resume_dci(resultats['BM25'], chunks)} | "
+            f"{resume_dci(resultats['Semantic'], chunks)} | "
+            f"{resume_dci(resultats['Hybrid'], chunks)} | "
             f"{chunks_communs(resultats, configs)}/{K_SEARCH} | "
-            f"{score_top1(resultats['BM25+N+EN'])} | "
-            f"{score_top1(resultats['Semantic+N+EN'])} | "
-            f"{score_top1(resultats['Hybrid+N+EN'])} |"
+            f"{score_top1(resultats['BM25'])} | "
+            f"{score_top1(resultats['Semantic'])} | "
+            f"{score_top1(resultats['Hybrid'])} |"
         )
 
-        # Commercial-name normalization and LASA information
         correspondances = ", ".join(
             f"{item['nom']} -> {item['dci']}"
             for item in ext["correspondances"]
@@ -608,7 +563,6 @@ def main():
             f"{question_etendue_affichee} | {termes_affiches} |"
         )
 
-        # Provenance of the best method
         bloc_prov.append(
             f"**{question['id']}** - {question['texte'][:110]}"
             f"{'...' if len(question['texte']) > 110 else ''}"
@@ -652,7 +606,6 @@ def main():
 
         bloc_prov.append("")
 
-        # Detailed results for each question
         bloc = [
             f"### {question['id']} - {question['type']}",
             f"**Original question:** {question['texte']}",
@@ -689,7 +642,6 @@ def main():
 
         details.append("\n".join(bloc))
 
-        # Terminal output
         print(f"\n{question['id']} - {question['type']}")
         print(f"   English dictionary terms: {termes_affiches}")
         print(
@@ -714,7 +666,6 @@ def main():
                 f"{resume_dci(resultats[config], chunks)}"
             )
 
-    # TOTAL HIT@3
     ligne_total = (
         "| **Total** | Hit@3 (evaluable questions) | "
         + " | ".join(
@@ -724,7 +675,6 @@ def main():
         + " |"
     )
 
-    # MARKDOWN REPORT
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     rapport = [
@@ -752,9 +702,9 @@ def main():
         "",
         "| Method | Query construction |",
         "|---|---|",
-        "| BM25+N+EN | French question + English dictionary terms |",
-        "| Semantic+N+EN | English translation + English dictionary terms |",
-        "| Hybrid+N+EN | French/English BM25 + English Semantic |",
+        "| BM25 | French question + English dictionary terms |",
+        "| Semantic | English translation + English dictionary terms |",
+        "| Hybrid | French/English BM25 + English Semantic |",
         "",
         "If the Groq translation is unavailable, the semantic query falls "
         "back to the French normalized question plus English dictionary terms. "
@@ -762,8 +712,8 @@ def main():
         "",
         "## 2. Search results synthesis (Top-3)",
         "",
-        "| Question | Type | DCI BM25+N+EN | DCI Semantic+N+EN | "
-        "DCI Hybrid+N+EN | Common passages | BM25 top-1 | "
+        "| Question | Type | DCI BM25 | DCI Semantic | "
+        "DCI Hybrid | Common passages | BM25 top-1 | "
         "Semantic top-1 | Hybrid top-1 |",
         "|---|---|---|---|---|---|---|---|---|",
         *lignes_synthese,
@@ -808,7 +758,6 @@ def main():
         encoding="utf-8"
     )
 
-    # HIT@3 CSV
     with CSV_FILE.open(
         "w",
         encoding="utf-8-sig",
@@ -821,7 +770,6 @@ def main():
         writer.writeheader()
         writer.writerows(csv_rows)
 
-    # FINAL SUMMARY
     print("\nTOTAL HIT@3")
     print(
         " ; ".join(

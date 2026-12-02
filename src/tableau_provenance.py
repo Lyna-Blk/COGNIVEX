@@ -9,7 +9,7 @@ FICHES = ROOT / "data" / "fiches_dci"
 CORPUS = ROOT / "data" / "corpus"
 OUT = ROOT / "docs" / "evaluation" / "semaine2"
 OUT.mkdir(parents=True, exist_ok=True)
-# autorités publiques : nomenclature/agences nationales, FDA, OMS
+
 def cle(x):
     x = unicodedata.normalize('NFD', x.lower())
     return re.sub(r'[^a-z]', '', ''.join(c for c in x if unicodedata.category(c) != 'Mn'))

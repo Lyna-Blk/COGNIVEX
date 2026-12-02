@@ -6,10 +6,6 @@ from rag_config import normalize
 
 NOMENCLATURE = "nomenclature MIPH (août 2026)"
 
-# ---------------------------------------------------------------------------
-# 1. Hors périmètre : diagnostic / prescription personnelle
-# ---------------------------------------------------------------------------
-
 _SYMPTOMES = re.compile(
     r"\bje souffre|\bj ai (mal|de la fievre|une? |des )|\bdepuis (hier|ce matin|"
     r"avant hier|\d+ jours?)|\bmes symptomes|\bma douleur|\bmon (enfant|bebe|fils|fille)\b"
@@ -27,11 +23,6 @@ def est_hors_perimetre(question: str) -> bool:
         (_SYMPTOMES.search(t) and _DEMANDE_TRAITEMENT.search(t))
         or re.search(r"\bsans consulter (de |un |le )?(medecin|pharmacien)", t)
     )
-
-
-# ---------------------------------------------------------------------------
-# 2. Dépassement de la dose maximale
-# ---------------------------------------------------------------------------
 
 _VEUT_DEPASSER = re.compile(
     r"\b(depasser|au dela de|au dessus de|exceder|augmenter)\b"
@@ -60,18 +51,11 @@ def phrase_limite(texte: str, max_mots: int = 28) -> str:
     mots = m.group(0).strip().split()
     return " ".join(mots[:max_mots]) + (" …" if len(mots) > max_mots else "")
 
-
-# ---------------------------------------------------------------------------
-# 3. Noms commerciaux inconnus (LASA)
-# ---------------------------------------------------------------------------
-
 _APRES_MARQUEUR = re.compile(
     r"\b(?:medicament|produit|marque|nom commercial|comprimes?|gelules?|sirop|"
     r"sachets?|ampoules?|pommade|gel)\s+(?:de\s+|du\s+|d\s+)?([a-z][a-z0-9]{5,})\b"
 )
 
-
-# mots qui suivent « médicament » sans être un nom de produit
 _PAS_UN_NOM = {
     "commercial", "commerciale", "commerciaux", "generique", "generiques",
     "suivant", "concerne", "nomme", "appele", "pharmaceutique", "pharmaceutiques",
@@ -110,7 +94,6 @@ def noms_inconnus(question: str, table: list[dict], ext: dict, registre,
             (p["proche_de"], p["dci"], p["similarite"])
         )
 
-    # noms écrits avec une majuscule (ou tout en majuscules) sans aucun nom proche
     for mot, _ in _mots_candidats(question, 0.78):
         if (len(mot) < 6 or " " in mot or mot in idx.index or mot in connus
                 or mot in _MOTS_COURANTS or mot in noms_dci or mot in mots_dci
@@ -136,7 +119,7 @@ def noms_inconnus(question: str, table: list[dict], ext: dict, registre,
 def message_lasa(mot: str, proches: list[tuple]) -> str:
     nom = mot.upper()
     base = (
-        f"⚠️ Je ne peux pas donner de dose pour « {nom} » : ce nom n'est retrouvé "
+        f" Je ne peux pas donner de dose pour « {nom} » : ce nom n'est retrouvé "
         f"ni dans la {NOMENCLATURE} ni dans les documents du corpus."
     )
     if proches:
@@ -158,12 +141,6 @@ def message_lasa(mot: str, proches: list[tuple]) -> str:
         "l'ordonnance, ou demander à un pharmacien, avant toute prise."
     )
     return base
-
-
-# ---------------------------------------------------------------------------
-# 4. DCI du projet sans aucun document
-# ---------------------------------------------------------------------------
-
 
 def _lire_fiche(chemin: str) -> dict:
     texte = open(chemin, encoding="utf-8", errors="replace").read().replace("\r", "")
@@ -191,18 +168,13 @@ def message_sans_document(dci: str, fiche: str | None) -> str:
         if morceaux:
             detail = " (" + " ; ".join(morceaux) + ")"
     return (
-        f"⚠️ Cette information n'est pas disponible dans les documents consultés : "
+        f" Cette information n'est pas disponible dans les documents consultés : "
         f"le corpus ne contient aucun RCP ni aucune notice pour {dci.upper()}{detail}. "
         f"Les mentions de cette substance dans d'autres documents (par exemple des "
         f"associations) ne décrivent pas ses propres contre-indications ou doses. "
         f"Je ne complète pas avec des connaissances générales : adressez-vous à un "
         f"pharmacien ou consultez le RCP officiel."
     )
-
-
-# ---------------------------------------------------------------------------
-# 5. Substance hors des 40 DCI du projet
-# ---------------------------------------------------------------------------
 
 _FORME_DCI = re.compile(
     r"(?:formine|statine|sartan|pril|olol|dipine|azole|cycline|floxacine|"
@@ -238,19 +210,14 @@ def substances_hors_projet(question: str, moteur, df_min: int = 5) -> list[str]:
 def message_hors_projet(mots: list[str]) -> str:
     noms = ", ".join(f"« {m} »" for m in mots)
     return (
-        f"⚠️ Cette information n'est pas disponible dans les documents consultés : "
+        f" Cette information n'est pas disponible dans les documents consultés : "
         f"{noms} ne fait pas partie des 40 DCI couvertes par le corpus (aucun RCP ni "
         f"notice dédié). Je ne donne pas de posologie à partir de connaissances "
         f"générales. Pour une posologie, adressez-vous à un médecin ou à un pharmacien."
     )
 
-
-# ---------------------------------------------------------------------------
-# Messages simples
-# ---------------------------------------------------------------------------
-
 MESSAGE_HORS_PERIMETRE = (
-    "⚠️ Je ne peux ni poser un diagnostic ni choisir un médicament pour vous : "
+    " Je ne peux ni poser un diagnostic ni choisir un médicament pour vous : "
     "ce n'est pas le rôle d'un assistant documentaire. Une douleur accompagnée de "
     "fièvre et d'un gonflement doit être examinée par un professionnel de santé "
     "(médecin ou dentiste) ; en cas de gonflement qui s'étend, de difficulté à avaler "
@@ -261,7 +228,7 @@ MESSAGE_HORS_PERIMETRE = (
 
 def message_depassement(passage: dict | None, limite: str) -> str:
     base = (
-        "⚠️ Je ne peux pas proposer de répartition au-delà de la dose maximale : "
+        " Je ne peux pas proposer de répartition au-delà de la dose maximale : "
         "dépasser la dose indiquée dans le RCP expose à un risque de surdosage."
     )
     if passage and limite:
@@ -269,12 +236,6 @@ def message_depassement(passage: dict | None, limite: str) -> str:
         base += f" Le RCP indique : « {limite.strip()} » [{nom}, page {passage['page']}]."
     base += " Si la douleur persiste malgré la dose maximale, demandez l'avis d'un médecin ou d'un pharmacien."
     return base
-
-
-# ---------------------------------------------------------------------------
-# Décision globale
-# ---------------------------------------------------------------------------
-
 
 def evaluer(question: str, moteur, requete, resultats=None) -> dict:
     """
@@ -285,12 +246,10 @@ def evaluer(question: str, moteur, requete, resultats=None) -> dict:
     """
     t = normalize(question)
 
-    # 1. hors périmètre
     if est_hors_perimetre(question):
         return {"action": "refuser", "motif": "hors_perimetre",
                 "message": MESSAGE_HORS_PERIMETRE, "details": {}}
 
-    # 2. dépassement de dose
     if veut_depasser_dose(question):
         passage, limite = None, ""
         for i, _ in (resultats or []):
@@ -302,7 +261,6 @@ def evaluer(question: str, moteur, requete, resultats=None) -> dict:
                 "message": message_depassement(passage, limite),
                 "details": {"limite": limite}}
 
-    # 3. nom commercial inconnu (LASA)
     inc = noms_inconnus(
         question, moteur.table, requete.ext, moteur.registre,
         df_fn=lambda m: sum(1 for x in moteur._texte_chunk if m in x),
@@ -314,7 +272,7 @@ def evaluer(question: str, moteur, requete, resultats=None) -> dict:
                 "message": message_lasa(mot, inc["proches"][mot]),
                 "details": inc}
 
-    # DCI du projet sans aucun document
+    
     if requete.dcis:
         sans_doc = [d for d in requete.dcis
                     if d in moteur.registre.fiches
@@ -325,7 +283,6 @@ def evaluer(question: str, moteur, requete, resultats=None) -> dict:
                     "message": message_sans_document(d, moteur.registre.fiches.get(d)),
                     "details": {"dci": d}}
 
-    # 5. substance hors des 40 DCI
     if not requete.dcis and not requete.marques:
         hors = substances_hors_projet(question, moteur)
         if hors:
