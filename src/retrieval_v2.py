@@ -4,7 +4,8 @@ retrieval_v2.py
 Step 3 of Week 3: Updated search that uses normalization before retrieval.
 
 Changes vs retrieval.py:
-  1. normalize_query() called on user query → resolves DCI before search
+  1. extract_dci_from_text() scans the query word-by-word to find a drug name
+     even when the query is a long sentence (e.g. teacher questions).
   2. BM25 search expanded with DCI name when brand name typed
   3. ChromaDB uses enriched collection + optional DCI filter
   4. Results tagged with match_type (exact/fuzzy/alias)
@@ -22,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from normalize_names import normalize_query, _load_dict
+from fr_en_medical import expand_query_bilingual
 
 # ── Config ────────────────────────────────────────────────────────────────────
 CHUNKS_ENRICHED = ROOT / "data" / "processed" / "chunks_enriched.jsonl"
@@ -122,6 +124,38 @@ def _get_model():
 
 
 # ── Core search ───────────────────────────────────────────────────────────────
+def extract_dci_from_text(text: str, dci_dict: dict) -> dict:
+    """
+    Scan the query word-by-word (1-, 2-, 3-word windows) to find a drug name
+    embedded in a long sentence like a teacher question.
+
+    Strategy:
+      1. Try the full text first (fast path for short queries e.g. "DOLIPRANE").
+      2. If that fails or scores too low, slide 1/2/3-word windows over the
+         sentence and return the best match found.
+
+    Returns the same dict format as normalize_query().
+    """
+    # Fast path: short query or already a good match
+    result = normalize_query(text, dci_dict)
+    if result["found"] and result.get("score", 0) >= 0.80:
+        return result
+
+    words = text.split()
+    best = result
+    best_score = result.get("score", 0) or 0
+
+    for n in (1, 2, 3):
+        for i in range(len(words) - n + 1):
+            candidate = " ".join(words[i : i + n])
+            r = normalize_query(candidate, dci_dict)
+            if r["found"] and (r.get("score", 0) or 0) > best_score:
+                best = r
+                best_score = r.get("score", 0) or 0
+
+    return best
+
+
 def _expand_query(query: str, norm_result: dict) -> str:
     """
     If query is a brand name, expand it with the DCI name so BM25
@@ -142,13 +176,17 @@ def _expand_query(query: str, norm_result: dict) -> str:
     return query
 
 
-def search_bm25(query: str, top_k: int = 5, dci_filter: str = None) -> list[dict]:
+def search_bm25(query: str, top_k: int = 5, dci_filter: str = None) -> list:
     """BM25 keyword search, optionally filtered to one DCI."""
     import unicodedata, re
     def tokenize(text):
         nfkd = unicodedata.normalize("NFKD", str(text))
         ascii_ = nfkd.encode("ascii", "ignore").decode("ascii").lower()
         return re.findall(r"[a-z0-9]+", ascii_)
+
+    def strip_accents(s):
+        """Remove accents for comparison: paracétamol → paracetamol"""
+        return unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode("ascii").lower()
 
     bm25  = _get_bm25()
     chunks = _get_chunks()
@@ -157,11 +195,12 @@ def search_bm25(query: str, top_k: int = 5, dci_filter: str = None) -> list[dict
     scores = bm25.get_scores(tokens)
 
     # Build (score, chunk) pairs, applying DCI filter if needed
+    filter_norm = strip_accents(dci_filter) if dci_filter else None
     scored = []
     for i, (score, chunk) in enumerate(zip(scores, chunks)):
-        if dci_filter:
-            chunk_dci = (chunk.get("dci_normalized") or chunk.get("dci", "")).lower()
-            if dci_filter.lower() not in chunk_dci:
+        if filter_norm:
+            chunk_dci = strip_accents(chunk.get("dci_normalized") or chunk.get("dci", ""))
+            if filter_norm not in chunk_dci:
                 continue
         if score > 0:
             scored.append((score, chunk))
@@ -173,7 +212,7 @@ def search_bm25(query: str, top_k: int = 5, dci_filter: str = None) -> list[dict
     ]
 
 
-def search_semantic(query: str, top_k: int = 5, dci_filter: str = None) -> list[dict]:
+def search_semantic(query: str, top_k: int = 5, dci_filter: str = None) -> list:
     """Semantic search via ChromaDB."""
     chroma = _get_chroma()
     model  = _get_model()
@@ -217,13 +256,51 @@ def search_semantic(query: str, top_k: int = 5, dci_filter: str = None) -> list[
     return hits
 
 
+def merge_results_rrf(bm25_results: list, sem_results: list, top_k: int = 5, k: int = 60) -> list:
+    """
+    Reciprocal Rank Fusion (RRF) — merges BM25 and Semantic ranked lists
+    into one unified ranking.
+
+    Formula: RRF_score(doc) = 1/(k + rank_bm25) + 1/(k + rank_semantic)
+    k=60 is the standard constant that reduces the impact of very high ranks.
+
+    Why RRF?
+    - BM25 scores and semantic scores use different scales (can't just add them)
+    - RRF uses only the RANK position, not the raw score → scale-independent
+    - A document ranked #1 in both lists scores highest
+    """
+    scores = {}   # chunk_id → rrf_score
+    docs   = {}   # chunk_id → chunk dict
+
+    # Build a unique key for each chunk (use text hash as id)
+    def chunk_id(c):
+        return c.get("dci", "") + "|" + str(c.get("page", "")) + "|" + c.get("text", "")[:60]
+
+    for rank, chunk in enumerate(bm25_results, start=1):
+        cid = chunk_id(chunk)
+        scores[cid] = scores.get(cid, 0) + 1.0 / (k + rank)
+        docs[cid] = {**chunk, "method": "HYBRID"}
+
+    for rank, chunk in enumerate(sem_results, start=1):
+        cid = chunk_id(chunk)
+        scores[cid] = scores.get(cid, 0) + 1.0 / (k + rank)
+        if cid not in docs:
+            docs[cid] = {**chunk, "method": "HYBRID"}
+
+    ranked = sorted(scores.items(), key=lambda x: -x[1])
+    return [
+        {**docs[cid], "score_rrf": round(score, 6)}
+        for cid, score in ranked[:top_k]
+    ]
+
+
 def search(query: str, top_k: int = 5, method: str = "hybrid") -> dict:
     """
     Main search function with normalization.
 
     Parameters
     ----------
-    query  : user query (can be brand name, DCI, with typos, etc.)
+    query  : user query (can be brand name, DCI, with typos, long sentence, etc.)
     top_k  : number of results to return per method
     method : 'bm25' | 'semantic' | 'hybrid'
 
@@ -239,12 +316,17 @@ def search(query: str, top_k: int = 5, method: str = "hybrid") -> dict:
     """
     dci_dict = _get_dict()
 
-    # ── 1. Normalize query ───────────────────────────────────────────────────
-    norm_result = normalize_query(query, dci_dict)
-    dci_norm    = norm_result.get("dci_normalized") if norm_result["found"] else None
+    # ── 1. Normalize query (scan word-by-word to handle long teacher questions)
+    norm_result = extract_dci_from_text(query, dci_dict)
+    # normalize_query returns key "dci" (not "dci_normalized") — use it as filter
+    dci_norm    = norm_result.get("dci") if norm_result["found"] else None
+
+    # ── 1b. Bilingual expansion: add English equivalents of French terms
+    #        so BM25 can match English RCP/Notice documents too
+    bilingual_query = expand_query_bilingual(query)
 
     # Expand query with DCI name if brand was typed
-    expanded = _expand_query(query, norm_result)
+    expanded = _expand_query(bilingual_query, norm_result)
 
     # ── 2. BM25 ──────────────────────────────────────────────────────────────
     bm25_results = []
@@ -252,9 +334,14 @@ def search(query: str, top_k: int = 5, method: str = "hybrid") -> dict:
         bm25_results = search_bm25(expanded, top_k=top_k, dci_filter=dci_norm)
 
     # ── 3. Semantic ───────────────────────────────────────────────────────────
+    # For ChromaDB filter, use accent-stripped version for reliable matching
+    import unicodedata as _ud
+    dci_norm_ascii = _ud.normalize("NFKD", dci_norm).encode("ascii","ignore").decode("ascii").lower() if dci_norm else None
     sem_results = []
     if method in ("semantic", "hybrid"):
-        sem_results = search_semantic(expanded, top_k=top_k, dci_filter=dci_norm)
+        sem_results = search_semantic(expanded, top_k=top_k, dci_filter=dci_norm_ascii)
+
+    hybrid_results = merge_results_rrf(bm25_results, sem_results, top_k=top_k)
 
     return {
         "query_original":   query,
@@ -262,6 +349,7 @@ def search(query: str, top_k: int = 5, method: str = "hybrid") -> dict:
         "normalization":    norm_result,
         "results_bm25":     bm25_results,
         "results_semantic": sem_results,
+        "results_hybrid":   hybrid_results,
     }
 
 
