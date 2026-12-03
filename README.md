@@ -208,7 +208,7 @@ Les chiffres de référence de l'enseignant (757 nœuds, 4 210 relations) ne son
 
 Objectif : écrire des règles explicites, les combiner au raisonnement du LLM et réussir des chaînes multi-étapes sur le graphe. Les règles de sécurité sont dans `src/garde_fous.py`.
 
-**Extraction des interactions (personne 3)** — `src/extraire_interactions.py` lit `data/processed_corpus/` (Markdown avec `## Page N`) et fonctionne en deux étapes :
+**Extraction des interactions ** — `src/extraire_interactions.py` lit `data/processed_corpus/` (Markdown avec `## Page N`) et fonctionne en deux étapes :
 
 | Étape | Rôle |
 |---|---|
@@ -217,7 +217,6 @@ Objectif : écrire des règles explicites, les combiner au raisonnement du LLM e
 
 ```bash
 python src/extraire_interactions.py --tout        # tous les DCI
-python src/extraire_interactions.py               # DCI de la personne 3 (2e moitié alphabétique)
 python src/extraire_interactions.py --dci amlodipine losartan
 python src/extraire_interactions.py --llm --max 5 # test de l'étape B sur 5 passages
 ```
