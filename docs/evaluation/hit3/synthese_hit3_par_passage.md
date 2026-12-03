@@ -135,7 +135,7 @@ Les questions attendues en refus sont affichées comme N/A et ne sont pas inclus
 ## Paramètres et limites
 
 - Normalisation N activée avant l'expansion bilingue.
-- Expansion EN activée avec expansion_anglaise() depuis traduction_en_fr.py.
+- Expansion EN activée avec expansion_anglaise() depuis traduction_fr_en.py.
 - La question originale est conservée et les termes anglais sont ajoutés.
 - Les trois moteurs reçoivent la requête .
 - Le moteur hybride utilise Reciprocal Rank Fusion (RRF).

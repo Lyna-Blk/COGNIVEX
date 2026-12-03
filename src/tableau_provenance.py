@@ -23,6 +23,7 @@ for f in sorted(FICHES.glob("*.md")):
     dci = re.search(r"^#\s*DCI\s*:\s*(.+)$", t, re.M).group(1).strip()
     sec = t.split("## Sources consultées", 1)[-1].split("\n## ", 1)[0]
     sources = []
+    deja_vu = set()  
     for l in sec.splitlines():
         if not l.startswith("- ") or "http" not in l:
             continue
@@ -31,6 +32,14 @@ for f in sorted(FICHES.glob("*.md")):
         m = re.search(r"\d\d/\d\d/\d{4}|[a-zéû]+ \d{4}$", parts[-1]) if "compléter" not in parts[-1] else None
         date = m.group(0) if m else ""
         pays = parts[-3] if len(parts) >= 4 else ""
+
+        # clé de dédoublonnage : URL normalisée, sinon (org, date)
+        url_norm = url.strip().rstrip("/").lower().split("#")[0]
+        cle_src = url_norm if url_norm else (parts[0].lower(), date)
+        if cle_src in deja_vu:
+            continue  # source en double : on garde seulement la première
+        deja_vu.add(cle_src)
+
         sources.append({"org": parts[0], "url": url, "date": date, "pays": pays,
                         "officielle": bool(OFFICIELLES.search(parts[0]))})
     dossier = next((d for d in CORPUS.iterdir() if d.is_dir()
