@@ -52,6 +52,7 @@ Quand les documents le permettent, la réponse présente :
 - BM25 : recherche par mots-clés
 - RapidFuzz : correspondance approchée des noms commerciaux
 - NetworkX : graphe de connaissances (GraphML)
+- python-dotenv : lecture de la clé `GROQ_API_KEY` dans le fichier `.env`
 
 ## Installation
 
@@ -59,15 +60,18 @@ Depuis le dossier du projet, installez les dépendances :
 
 ```bash
 python -m pip install -r requirements.txt
-``` 
+```
+
+Pour les étapes qui appellent le LLM, créer à la racine un fichier `.env` (non versionné) contenant `GROQ_API_KEY=...`. 
 
 ## Avancement du projet
 
 | Semaine | Contenu | Statut |
 |---|---|---|
 | Semaine 1 | Collecte et préparation du corpus (audit, OCR, nettoyage, métadonnées) ; réponses du LLM seul, sans RAG | Terminée |
-| Semaine 2 | Chunks, embeddings, base vectorielle, comparaison mots-clés / sémantique / hybride, normalisation des noms commerciaux | Terminée |
-| Semaine 3 | Graphe de connaissances : ontologie minimale, extraction, peuplement | Terminée |
+| Semaine 2 | Chunks, embeddings, base vectorielle, comparaison mots-clés / sémantique / hybride (Hit@3 par passage), normalisation des noms commerciaux, tableau de provenance par DCI (40 DCI) | Terminée |
+| Semaine 3 | Graphe de connaissances : ontologie minimale (4 classes, 4 relations), construction depuis la nomenclature MIPH, 759 nœuds et 3 258 relations toutes sourcées, 3 requêtes d'exemple (1 et 2 sauts) | Terminée |
+| Semaine 4 | Raisonnement : règles explicites combinées au LLM ; chaînes multi-étapes sur le graphe ; extraction des interactions médicamenteuses avec leur source | Terminée |
 
 ### Semaine 1 — Préparation du corpus
 
@@ -151,7 +155,23 @@ Le graphe est construit par `src/build_kg.py` à partir de la nomenclature MIPH 
 python src/build_kg.py
 ```
 
-Sorties dans `data/kg/` : `kg_graph.graphml`, `relations_graph.csv` (sujet, prédicat, objet, source). Rapport : [`docs/evaluation/semaine 3/kg_graph.md`](docs/evaluation/semaine%203/kg_graph.md).
+Sorties dans `data/kg/` : `kg_graph.graphml`, `relations_graph.csv` (sujet, prédicat, objet, source). Rapport : [`docs/evaluation/semaine 3/kg_graph.md`](docs/evaluation/semaine%203/kg_graph.md), régénéré par `build_kg.py`.
+
+#### Ontologie minimale
+
+| Classe | Rôle | Identifiant |
+|---|---|---|
+| Produit | une présentation commerciale (nom, forme, dosage) | `prod:<ligne Excel>` |
+| DCI | substance active | `dci:<nom normalisé>` |
+| CodeATC | code ATC de la substance | `atc:<code>` |
+| ClasseTherapeutique | classe de la liste des 40 médicaments | `classe:<nom normalisé>` |
+
+| Relation | Domaine → Portée | Sens |
+|---|---|---|
+| aPourDCI | Produit → DCI | orientée |
+| aPourATC | DCI → CodeATC | orientée |
+| appartientAClasse | DCI → ClasseTherapeutique | orientée |
+| memeDCIMemeDosage | Produit ↔ Produit | symétrique |
 
 #### Résultats
 
@@ -174,13 +194,31 @@ Le graphe contient **759 nœuds** et **3 258 relations**, dont 0 sans source.
 
 Les équivalences sont stockées une seule fois par paire (relation symétrique). Même DCI et même dosage ne prouvent pas un générique officiel : à vérifier par un pharmacien.
 
+Les chiffres de référence de l'enseignant (757 nœuds, 4 210 relations) ne sont pas reproductibles avec le fichier Excel fourni : avec « même DCI + même dosage », on obtient 759 nœuds et 3 258 relations.
+
 **Requêtes d'exemple**
 
 | Requête | Sauts | Résultat |
 |---|---|---|
-| R1 — produits de la DCI bisoprolol | 1 | 26 présentations (BISOPROLOL BEKER, CARDENSIEL, BONACOR…) |
-| R2 — équivalents d'AMLOR 5 mg | 2 (équivalences) | 15 équivalents (AMLODAL, AMLODIPAL, AMLOMED…) |
+| R1 — produits de la DCI bisoprolol | 1 | 26 présentations, 17 noms distincts (BISOPROLOL BEKER, CARDENSIEL, BONACOR…) |
+| R2 — équivalents d'AMLOR 5 mg | 2 (équivalences) | 15 équivalents (AMLODAL figure deux fois : deux lignes Excel distinctes) |
 | R3 — code ATC et classe de CARDENSIEL | 2 (classification) | bisoprolol → C07AB07, Antihypertenseurs |
+
+### Semaine 4 — Raisonnement (en cours)
+
+Objectif : écrire des règles explicites, les combiner au raisonnement du LLM et réussir des chaînes multi-étapes sur le graphe. Les règles de sécurité sont dans `src/garde_fous.py`.
+
+**Extraction des interactions ** — `src/extraire_interactions.py` lit `data/processed_corpus/` (Markdown avec `## Page N`)
+
+| Étape | Rôle |
+|---|---|
+|  Règles (sans LLM) | Repère la section « Interactions » de chaque RCP ou notice, la découpe en passages **littéraux** et garde pour chacun : fichier, page, date de la version de la source, date de consultation, niveau cité par la source (jamais deviné : « non precise » sinon) et autorité de la source (officielle, officielle étrangère, secondaire). |
+
+```bash
+python src/extraire_interactions.py --tout        # tous les DCI
+python src/extraire_interactions.py --dci amlodipine losartan
+
+```
 
 ## Documentation
 
@@ -217,6 +255,10 @@ Les équivalences sont stockées une seule fois par paire (relation symétrique)
 - [Semaine 3 — Rapport du graphe : relations par type, sources, requêtes d'exemple](docs/evaluation/semaine%203/kg_graph.md)
 - [Semaine 3 — Relations avec leur source (CSV)](data/kg/relations_graph.csv)
 - [Semaine 3 — Graphe (GraphML)](data/kg/kg_graph.graphml)
+
+### 7. Raisonnement et interactions
+
+- [Semaine 4 — Passages candidats d'interactions (CSV)](docs/evaluation/semaine%204/interactions_tous.csv)
 
 ## Équipe
 - Lyna Anfel BELKHAIRI
