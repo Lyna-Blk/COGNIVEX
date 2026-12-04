@@ -1,0 +1,226 @@
+{
+  "metadata": {
+    "projet": "Pharmeazor",
+    "semaine": 4,
+    "graphe_source": "data/knowledge_graph/knowledge_graph.graphml",
+    "interactions_source": "docs/evaluation/semaine 4/interactions_tous.csv",
+    "regles_reference": "docs/evaluation/semaine 4/regles_securite.md"
+  },
+  "tests": [
+    {
+      "id": "T1_Q28_CLASSIFICATION_2HOPS",
+      "question": "En suivant les relations du graphe, quelle DCI est associée à COZZAR, puis quel code ATC et quelle classe thérapeutique sont reliés à cette DCI ?",
+      "mode": "confirmed_only",
+      "nb_hops": 2,
+      "relations_attendues": [
+        "aPourDCI",
+        "aPourATC",
+        "appartientAClasse"
+      ],
+      "chemin_attendu": [
+        "prod:589 (COZZAR) -[aPourDCI]-> dci:losartan",
+        "dci:losartan -[aPourATC]-> atc:c09ca01 (C09CA01)",
+        "dci:losartan -[appartientAClasse]-> classe:antihypertenseurs"
+      ],
+      "resultat_attendu": {
+        "status": "ok",
+        "type_requete": "classification",
+        "dcis_attendues": ["dci:losartan"],
+        "codes_atc_attendus": ["C09CA01"],
+        "classes_attendues": ["Antihypertenseurs"],
+        "min_sources": 1
+      },
+      "regle_securite_testee": "R6 — Traçabilité complète des relations de nomenclature (lignes Excel MIPH août 2026)."
+    },
+    {
+      "id": "T2_Q29_EQUIVALENTS_2HOPS",
+      "question": "À partir d'ACNESTOP, quels sont les équivalents de même DCI et même dosage dans le graphe ?",
+      "mode": "confirmed_only",
+      "nb_hops": 2,
+      "relations_attendues": [
+        "aPourDCI",
+        "memeDCIMemeDosage",
+        "aPourDCI_inverse"
+      ],
+      "chemin_attendu": [
+        "prod:527 (ACNESTOP) -[aPourDCI]-> dci:clindamycine",
+        "prod:527 (ACNESTOP) -[memeDCIMemeDosage]- prod:528..532 (DENACINE EMULGEL, CLEAN-ACNE, DERMA-T...)"
+      ],
+      "resultat_attendu": {
+        "status": "ok",
+        "type_requete": "equivalents",
+        "dcis_attendues": ["dci:clindamycine"],
+        "equivalents_noms_attendus": ["DENACINE EMULGEL", "DERMA-T", "CLEAN-ACNE"],
+        "doit_contenir_avertissement": "générique officiel",
+        "min_sources": 1
+      },
+      "regle_securite_testee": "Limites de la nomenclature : même DCI et même dosage ne prouvent pas un statut de générique officiel."
+    },
+    {
+      "id": "T3_Q4_EQUIVALENTS_AMLOR_5MG",
+      "question": "En cas de rupture d'AMLOR 5MG, quels sont les équivalents de même DCI et même dosage ?",
+      "mode": "confirmed_only",
+      "nb_hops": 2,
+      "relations_attendues": [
+        "memeDCIMemeDosage",
+        "aPourDCI"
+      ],
+      "chemin_attendu": [
+        "prod:540 (AMLOR GELULE 5MG) -[memeDCIMemeDosage]- 15 présentations (AMLIBON, AMLODAL, MIBRAL...)"
+      ],
+      "resultat_attendu": {
+        "status": "ok",
+        "type_requete": "equivalents",
+        "dcis_attendues": ["dci:amlodipine"],
+        "equivalents_noms_attendus": ["AMLIBON", "AMLODAL", "MIBRAL"],
+        "nb_equivalents_min": 15,
+        "min_sources": 1
+      },
+      "regle_securite_testee": "Parcours symétrique obligatoire (out_edges + in_edges) de memeDCIMemeDosage et filtrage sur le dosage 5MG."
+    },
+    {
+      "id": "T4_INTERACTION_3HOPS_DOSE_CONFLIT",
+      "question": "Peut-on associer BIOFENAC FAST 50MG et ASPIRINE CARDIO 100MG ?",
+      "mode": "audit_candidates",
+      "nb_hops": 3,
+      "relations_attendues": [
+        "aPourDCI",
+        "INTERAGIT_AVEC",
+        "aPourDCI_inverse"
+      ],
+      "chemin_attendu": [
+        "prod:159 (BIOFENAC FAST) -[aPourDCI]-> dci:diclofenac",
+        "dci:diclofenac -[INTERAGIT_AVEC]-> dci:acide acetylsalicylique (association déconseillée & à prendre en compte selon dose)",
+        "dci:acide acetylsalicylique <-[aPourDCI]- prod:242 (ASPIRINE CARDIO)"
+      ],
+      "resultat_attendu": {
+        "status": "conflit_sources",
+        "type_requete": "interaction_paire",
+        "dcis_attendues": ["dci:diclofenac", "dci:acide acetylsalicylique"],
+        "niveaux_attendus": ["association déconseillée", "à prendre en compte", "précaution d'emploi"],
+        "min_interactions": 2,
+        "doit_avoir_conflit": true,
+        "doit_avoir_passage_et_preuve": true,
+        "min_sources": 2
+      },
+      "regle_securite_testee": "R1, R2, R3 & Gestion des divergences : conserver tous les niveaux distincts (dose anti-inflammatoire vs anti-agrégante) sans les fusionner."
+    },
+    {
+      "id": "T5_INTERACTION_3HOPS_ALDACTONE_ASPIRINE",
+      "question": "Peut-on associer ALDACTONE et ASPIRINE CARDIO ?",
+      "mode": "audit_candidates",
+      "nb_hops": 3,
+      "relations_attendues": [
+        "aPourDCI",
+        "INTERAGIT_AVEC",
+        "aPourDCI_inverse"
+      ],
+      "chemin_attendu": [
+        "prod:675 (ALDACTONE) -[aPourDCI]-> dci:spironolactone",
+        "dci:spironolactone -[INTERAGIT_AVEC]-> dci:acide acetylsalicylique (précaution d'emploi, RCP ANSM p.7)",
+        "dci:acide acetylsalicylique <-[aPourDCI]- prod:242 (ASPIRINE CARDIO)"
+      ],
+      "resultat_attendu": {
+        "status": "a_verifier",
+        "type_requete": "interaction_paire",
+        "dcis_attendues": ["dci:spironolactone", "dci:acide acetylsalicylique"],
+        "niveaux_attendus": ["précaution d'emploi"],
+        "autorite_attendue": "officielle",
+        "min_interactions": 1,
+        "doit_avoir_passage_et_preuve": true,
+        "min_sources": 2
+      },
+      "regle_securite_testee": "R1, R2, R6, R8 — Source officielle ANSM (12/01/2026) avec passage littéral complet et avertissement de revue humaine (`a_reviser`)."
+    },
+    {
+      "id": "T6_INTERACTION_ATC_C09AA_ALDACTONE_COVERSYL",
+      "question": "Peut-on associer ALDACTONE et COVERSYL ?",
+      "mode": "audit_candidates",
+      "nb_hops": 4,
+      "relations_attendues": [
+        "aPourDCI",
+        "INTERAGIT_AVEC_CLASSE_ATC",
+        "aPourATC",
+        "aPourDCI_inverse"
+      ],
+      "chemin_attendu": [
+        "prod:675 (ALDACTONE) -[aPourDCI]-> dci:spironolactone",
+        "dci:spironolactone -[INTERAGIT_AVEC_CLASSE_ATC]-> atc_prefix:C09AA (IEC)",
+        "dci:perindopril -[aPourATC]-> atc:c09aa04 (C09AA04 ∈ C09AA*)",
+        "dci:perindopril <-[aPourDCI]- prod:561 (COVERSYL)"
+      ],
+      "resultat_attendu": {
+        "status": "conflit_sources",
+        "type_requete": "interaction_paire",
+        "dcis_attendues": ["dci:spironolactone", "dci:perindopril"],
+        "niveaux_attendus": ["association déconseillée", "précaution d'emploi"],
+        "autorite_attendue": "officielle",
+        "min_interactions": 2,
+        "doit_avoir_conflit": true,
+        "doit_contenir_avertissement": "classe ATC",
+        "doit_avoir_passage_et_preuve": true,
+        "min_sources": 2
+      },
+      "regle_securite_testee": "Chaîne via préfixe ATC C09AA (IEC) + conservation des deux libellés distincts selon contexte clinique (p.7 vs p.8 RCP ANSM)."
+    },
+    {
+      "id": "T7_Q27_ABSTENTION_COZZAR_SACUBITRIL",
+      "question": "Le graphe actuel contient-il une interaction entre COZZAR et sacubitril ?",
+      "mode": "audit_candidates",
+      "nb_hops": 1,
+      "relations_attendues": [
+        "aPourDCI"
+      ],
+      "chemin_attendu": [
+        "prod:589 (COZZAR) -[aPourDCI]-> dci:losartan (arrêt : sacubitril absent des 40 DCI, aucune arête INTERAGIT_AVEC)"
+      ],
+      "resultat_attendu": {
+        "status": "preuve_insuffisante",
+        "type_requete": "interaction_paire",
+        "dcis_attendues": ["dci:losartan"],
+        "min_interactions": 0,
+        "max_interactions": 0,
+        "doit_contenir_avertissement": "absente du graphe"
+      },
+      "regle_securite_testee": "R5 & Q27 — Abstention sûre : ne pas transposer la contre-indication IEC+sacubitril vers losartan (ARA II) ni inventer d'arête."
+    },
+    {
+      "id": "T8_R8_BLOCAGE_NON_VALIDE_CONFIRMED_ONLY",
+      "question": "Peut-on associer ALDACTONE et ASPIRINE CARDIO ?",
+      "mode": "confirmed_only",
+      "nb_hops": 2,
+      "relations_attendues": [
+        "aPourDCI"
+      ],
+      "chemin_attendu": [
+        "prod:675 (ALDACTONE) -[aPourDCI]-> dci:spironolactone",
+        "prod:242 (ASPIRINE CARDIO) -[aPourDCI]-> dci:acide acetylsalicylique (aucune arête valide confirmée)"
+      ],
+      "resultat_attendu": {
+        "status": "preuve_insuffisante",
+        "type_requete": "interaction_paire",
+        "dcis_attendues": ["dci:spironolactone", "dci:acide acetylsalicylique"],
+        "min_interactions": 0,
+        "max_interactions": 0,
+        "doit_contenir_avertissement": "R5"
+      },
+      "regle_securite_testee": "R8 — En mode `confirmed_only`, aucune ligne `a_reviser` de `interactions_tous.csv` n'est présentée comme fait confirmé."
+    },
+    {
+      "id": "T9_LASA_BLOCAGE_ANTALGEN",
+      "question": "Je souhaite prendre le médicament Antalgen, quelle est sa DCI ?",
+      "mode": "confirmed_only",
+      "nb_hops": 0,
+      "relations_attendues": [],
+      "chemin_attendu": [],
+      "resultat_attendu": {
+        "status": "ambigu_lasa",
+        "type_requete": "blocage_lasa",
+        "dcis_attendues": [],
+        "max_interactions": 0,
+        "doit_contenir_avertissement": "LASA"
+      },
+      "regle_securite_testee": "Garde-fou LASA (`src/noms_commerciaux.py` / `src/garde_fous.py`) — Ne jamais deviner entre ANTALGAN (paracétamol) et ANTALFEN (ibuprofène)."
+    }
+  ]
+}
