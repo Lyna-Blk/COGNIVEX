@@ -208,27 +208,17 @@ Les chiffres de référence de l'enseignant (757 nœuds, 4 210 relations) ne son
 
 Objectif : écrire des règles explicites, les combiner au raisonnement du LLM et réussir des chaînes multi-étapes sur le graphe. Les règles de sécurité sont dans `src/garde_fous.py`.
 
-**Extraction des interactions ** — `src/extraire_interactions.py` lit `data/processed_corpus/` (Markdown avec `## Page N`) et fonctionne en deux étapes :
+**Extraction des interactions ** — `src/extraire_interactions.py` lit `data/processed_corpus/` (Markdown avec `## Page N`)
 
 | Étape | Rôle |
 |---|---|
-| A. Règles (sans LLM) | Repère la section « Interactions » de chaque RCP ou notice, la découpe en passages **littéraux** et garde pour chacun : fichier, page, date de la version de la source, date de consultation, niveau cité par la source (jamais deviné : « non precise » sinon) et autorité de la source (officielle, officielle étrangère, secondaire). |
-| B. LLM (`--llm`) | Le LLM (`openai/gpt-oss-120b`) lit un passage et propose l'interactant et l'effet. La ligne n'est gardée que si l'interactant et la phrase citée existent mot pour mot dans le passage. |
+|  Règles (sans LLM) | Repère la section « Interactions » de chaque RCP ou notice, la découpe en passages **littéraux** et garde pour chacun : fichier, page, date de la version de la source, date de consultation, niveau cité par la source (jamais deviné : « non precise » sinon) et autorité de la source (officielle, officielle étrangère, secondaire). |
 
 ```bash
 python src/extraire_interactions.py --tout        # tous les DCI
 python src/extraire_interactions.py --dci amlodipine losartan
-python src/extraire_interactions.py --llm --max 5 # test de l'étape B sur 5 passages
+
 ```
-
-Sorties dans `docs/evaluation/semaine 4/` : `interactions_candidats_*.csv` (étape A) et `interactions_*.csv` (étape B, lignes vérifiées).
-
-Résultat provisoire de l'étape A sur tous les DCI : **380 passages candidats** (327 avec un mot-clé d'interaction, 53 marqués `mot_cle_interaction = non` à relire). Limites connues :
-
-- Aucune section d'interactions trouvée pour la lévofloxacine et la nifédipine ; le RCP du ramipril n'a pas de titre « Interactions » (à relire à la main).
-- Les RCP EMC de l'azithromycine, de la ciprofloxacine et de la clarithromycine sont des pages tronquées (titres d'onglets seulement) : à recollecter.
-- Les pages `secondaire` (capture OCR de dzair-pharma, par exemple perindopril) sont bruitées et doivent être relues.
-- L'étape B n'a pas encore été exécutée : les colonnes `interactant`, `effet` et `verifie_litteral` sont vides tant qu'elle n'a pas tourné.
 
 ## Documentation
 
@@ -268,7 +258,7 @@ Résultat provisoire de l'étape A sur tous les DCI : **380 passages candidats**
 
 ### 7. Raisonnement et interactions
 
-- [Semaine 4 — Passages candidats d'interactions (CSV)](docs/evaluation/semaine%204/interactions_candidats_tous.csv)
+- [Semaine 4 — Passages candidats d'interactions (CSV)](docs/evaluation/semaine%204/interactions_tous.csv)
 
 ## Équipe
 - Lyna Anfel BELKHAIRI
