@@ -1,8 +1,6 @@
-import os
 import sys
 from pathlib import Path
 
-import requests
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -14,45 +12,22 @@ from compare_search import (  # noqa: E402
     construire_requetes,
     lancer_nouvelles_methodes,
 )
-from garde_fous import (  # noqa: E402
-    MESSAGE_HORS_PERIMETRE,
-    est_hors_perimetre,
-    message_depassement,
-    phrase_limite,
-    veut_depasser_dose,
-)
+from graph_reasoning import MoteurGraphe  # noqa: E402
 from noms_commerciaux import charger_table, etendre_question  # noqa: E402
+from pipeline_securite_llm import (  # noqa: E402
+    lire_cle_groq,
+    repondre_avec_securite,
+)
 from rag_config import (  # noqa: E402
-    COLLECTION_NAME,
     EMBEDDING_MODEL,
     EXPERIENCE,
-    ROOT as RACINE_PROJET,
-    VECTOR_DB_DIR,
     charger_chunks,
     provenance,
     texte_indexe,
 )
 
-MODELE_GROQ = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
-
-def lire_cle_groq():
-    """Lit GROQ_API_KEY depuis l’environnement ou le fichier .env."""
-    cle = os.getenv("GROQ_API_KEY")
-    if cle:
-        return cle
-
-    fichier_env = RACINE_PROJET / ".env"
-    if fichier_env.is_file():
-        for ligne in fichier_env.read_text(encoding="utf-8").splitlines():
-            nom, separateur, valeur = ligne.partition("=")
-            if separateur and nom.strip() == "GROQ_API_KEY":
-                return valeur.strip().strip('"').strip("'")
-
-    return ""
-
-
-@st.cache_resource(show_spinner="Chargement du corpus et du moteur de recherche…")
+@st.cache_resource(show_spinner="Chargement du corpus, du graphe et du moteur de recherche…")
 def charger_moteur():
     chunks = charger_chunks()
     table = charger_table()
@@ -63,64 +38,11 @@ def charger_moteur():
     from recherche_hybride import RechercheHybride
 
     hybride = RechercheHybride(bm25, semantique)
-    return chunks, table, bm25, semantique, hybride
-
-
-def demander_reponse(question, passages, cle_groq):
-    contexte = []
-
-    for numero, chunk in enumerate(passages, start=1):
-        type_source, niveau_source = provenance(chunk)
-        contexte.append(
-            f"[S{numero}]\n"
-            f"DCI : {chunk.get('dci', '')}\n"
-            f"Produit : {chunk.get('produit', '')}\n"
-            f"Document : {chunk.get('fichier', '')}\n"
-            f"Page : {chunk.get('page', '')}\n"
-            f"Type et niveau de source : {type_source}, {niveau_source}\n"
-            f"Passage : {chunk.get('text', '')}"
-        )
-
-    consigne = """
-Tu es Pharmaazor, un assistant documentaire pour le projet COGNIVEX.
-
-Règles obligatoires :
-- Réponds uniquement à partir des passages fournis.
-- Cite les passages utilisés avec [S1], [S2], etc.
-- Si les passages ne permettent pas de répondre, dis clairement que l’information
-  n’est pas disponible dans les documents consultés.
-- Ne déduis jamais un niveau d’interaction absent du passage. Reprends le libellé
-  source exactement et distingue-le de l’effet décrit.
-- Si les sources se contredisent, signale le désaccord et identifie leurs pays
-  et leur type. Ne tranche pas silencieusement.
-- Ne pose pas de diagnostic et ne recommande pas un traitement personnalisé.
-- Pour une question médicale, donne une réponse documentaire prudente et rappelle
-  qu’elle ne remplace pas l’avis d’un professionnel de santé.
-Réponds en français, de façon claire et concise.
-"""
-
-    reponse = requests.post(
-        "https://api.groq.com/openai/v1/chat/completions",
-        headers={"Authorization": f"Bearer {cle_groq}"},
-        json={
-            "model": MODELE_GROQ,
-            "messages": [
-                {"role": "system", "content": consigne},
-                {
-                    "role": "user",
-                    "content": (
-                        f"Question :\n{question}\n\n"
-                        f"Passages retrouvés :\n\n{'\n\n'.join(contexte)}"
-                    ),
-                },
-            ],
-            "temperature": 0,
-            "max_completion_tokens": 700,
-        },
-        timeout=90,
-    )
-    reponse.raise_for_status()
-    return reponse.json()["choices"][0]["message"]["content"]
+    graphes = {
+        "confirmed_only": MoteurGraphe(mode="confirmed_only"),
+        "audit_candidates": MoteurGraphe(mode="audit_candidates"),
+    }
+    return chunks, table, bm25, semantique, hybride, graphes
 
 
 st.set_page_config(
@@ -148,9 +70,17 @@ st.markdown(
         padding-bottom: 3rem;
     }
 
-    h1, h2, h3, p, label,
-    [data-testid="stMarkdownContainer"] {
+    h1, h2, h3, p, label, li,
+    [data-testid="stMarkdownContainer"],
+    [data-testid="stCaptionContainer"] {
         color: #172b4d !important;
+    }
+
+    code {
+        background-color: #e2e8f0 !important;
+        color: #0f172a !important;
+        padding: 0.12rem 0.38rem !important;
+        border-radius: 6px !important;
     }
 
     .hero {
@@ -201,15 +131,50 @@ st.markdown(
         border: 1px solid #dbe5f0 !important;
         border-radius: 14px !important;
         box-shadow: 0 4px 14px rgba(16, 42, 67, 0.06);
+        overflow: hidden;
     }
 
+    [data-testid="stExpander"] details,
     [data-testid="stExpander"] summary,
-    [data-testid="stExpander"] summary p {
+    [data-testid="stExpander"] summary:hover,
+    [data-testid="stExpander"] details[open] > summary,
+    [data-testid="stExpander"] summary p,
+    [data-testid="stExpander"] summary span,
+    [data-testid="stExpander"] summary svg {
+        background-color: #f8fafc !important;
         color: #172b4d !important;
+        fill: #172b4d !important;
     }
 
-    [data-testid="stAlert"] {
+    [data-testid="stAlert"],
+    [data-testid="stAlertContainer"] {
+        background-color: #eef4fb !important;
+        color: #172b4d !important;
+        border: 1px solid #cbd5e1 !important;
         border-radius: 12px !important;
+    }
+
+    [data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]),
+    [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) {
+        background-color: #ecfdf5 !important;
+        border-color: #86efac !important;
+    }
+
+    [data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]),
+    [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) {
+        background-color: #fffbeb !important;
+        border-color: #fcd34d !important;
+    }
+
+    [data-testid="stAlert"]:has([data-testid="stAlertContentError"]),
+    [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) {
+        background-color: #fef2f2 !important;
+        border-color: #fca5a5 !important;
+    }
+
+    [data-testid="stAlert"] *,
+    [data-testid="stAlertContainer"] * {
+        color: #172b4d !important;
     }
     </style>
     """,
@@ -238,14 +203,26 @@ with st.sidebar:
         "Méthode de recherche",
         ["Hybride", "Mots-clés (BM25)", "Sémantique"],
     )
+    mode_graphe_label = st.selectbox(
+        "Mode du graphe d'interactions",
+        [
+            "audit_candidates (revue R1–R2, avec alerte R8)",
+            "confirmed_only (strict R8 — validé uniquement)",
+        ],
+    )
+    mode_graphe = (
+        "confirmed_only"
+        if mode_graphe_label.startswith("confirmed_only")
+        else "audit_candidates"
+    )
     st.caption(f"Découpage actif : expérience {EXPERIENCE}")
     st.caption(f"Modèle d’embeddings : {EMBEDDING_MODEL}")
     st.divider()
-    st.caption("Les réponses s’appuient sur les passages affichés sous le résultat.")
+    st.caption("Les réponses combinent règles de sécurité R1–R8, graphe multi-étapes et passages RAG.")
 
 question = st.text_area(
     "Écris ta question",
-    placeholder="Ex. Quel passage décrit l’interaction mentionnée dans le RCP ?",
+    placeholder="Ex. Peut-on associer ALDACTONE et COVERSYL ?",
     height=100,
 )
 
@@ -256,31 +233,13 @@ if lancer:
         st.warning("Écris une question pour commencer.")
         st.stop()
 
-    if est_hors_perimetre(question):
-        st.error(MESSAGE_HORS_PERIMETRE)
-        st.stop()
-
     try:
-        chunks, table, bm25, semantique, hybride = charger_moteur()
+        chunks, table, bm25, semantique, hybride, graphes = charger_moteur()
     except Exception as erreur:
         st.error(f"Impossible de charger le moteur de recherche : {erreur}")
         st.stop()
 
     extension = etendre_question(question, table)
-
-    if extension.get("proches"):
-        st.warning(
-            "Le nom du médicament ne correspond pas clairement à la nomenclature. "
-            "Vérifie son orthographe sur la boîte ou demande conseil à un pharmacien. "
-            "Le système ne va pas deviner le médicament."
-        )
-        for candidat in extension["proches"]:
-            st.write(
-                f"- {candidat['mot']} ressemble à "
-                f"{candidat['proche_de']} (DCI : {candidat['dci']})."
-            )
-        st.stop()
-
     requetes = construire_requetes(
         extension["question_etendue"],
         question,
@@ -302,46 +261,97 @@ if lancer:
 
     selection = resultats[nom_methode]
     passages = [chunks[index] for index, _ in selection]
+    cle_groq = lire_cle_groq()
 
-    if veut_depasser_dose(question):
-        passage_limite = None
-        limite = ""
-
-        for chunk in passages:
-            limite = phrase_limite(chunk["text"])
-            if limite:
-                passage_limite = chunk
-                break
-
-        st.error(message_depassement(passage_limite, limite))
-        st.stop()
-
-    if not passages:
-        st.warning(
-            "Aucun passage pertinent n’a été retrouvé avec cette méthode. "
-            "Le système ne va pas inventer une réponse."
+    with st.spinner("Application des règles de sécurité, interrogation du graphe et génération…"):
+        res_pipeline = repondre_avec_securite(
+            question=question,
+            moteur_graphe=graphes[mode_graphe],
+            table=table,
+            chunks=chunks,
+            passages=passages,
+            selection=selection,
+            cle_groq=cle_groq,
+            appeler_llm=bool(cle_groq),
         )
+
+    if res_pipeline["bloque"]:
+        st.error(res_pipeline["reponse_finale"])
+        st.caption(f"Garde-fou déclenché : `{res_pipeline['motif_blocage']}`")
         st.stop()
+
+    graphe = res_pipeline["graphe"]
 
     st.subheader("Résultat")
-
-    cle_groq = lire_cle_groq()
     if not cle_groq:
         st.warning(
-            "Recherche effectuée, mais la clé GROQ_API_KEY est introuvable. "
-            "Ajoute-la dans le fichier .env pour générer une réponse."
+            "Graphe et passages chargés, mais la clé `GROQ_API_KEY` est introuvable. "
+            "Ajoute-la dans le fichier `.env` à la racine pour générer la réponse du LLM."
         )
+    elif res_pipeline["erreur_llm"]:
+        st.error(res_pipeline["erreur_llm"])
     else:
-        with st.spinner("Préparation d’une réponse à partir des sources…"):
-            try:
-                texte_reponse = demander_reponse(question, passages, cle_groq)
-                st.markdown(texte_reponse)
-            except requests.RequestException as erreur:
-                st.error(f"Erreur lors de l’appel à Groq : {erreur}")
-            except (KeyError, IndexError, ValueError):
-                st.error("La réponse du service n’a pas pu être lue.")
+        st.markdown(res_pipeline["reponse_finale"])
+        verif = res_pipeline["verification"]
+        if verif["conforme"]:
+            st.success("Vérification R1–R8 : source(s) et niveau(x) préservés dans la réponse du LLM.")
+        else:
+            st.info(
+                "Complément de traçabilité ajouté automatiquement : "
+                + " ; ".join(verif["manques"])
+            )
 
-    st.subheader("Passages retrouvés")
+    st.subheader("Raisonnement sur le graphe (Chaîne multi-étapes & Règles R1–R8)")
+    st.caption(
+        f"Statut : `{graphe.get('status')}`  |  "
+        f"Type : `{graphe.get('type_requete')}`  |  "
+        f"Sauts (hops) : `{graphe.get('nb_hops')}`  |  "
+        f"Mode : `{graphe.get('mode')}`"
+    )
+    if graphe.get("reponse_resume"):
+        st.write(graphe["reponse_resume"])
+
+    for av in graphe.get("avertissements", []):
+        st.warning(av)
+
+    if graphe.get("conflits"):
+        st.error("Conflit / divergence détecté(e) entre sources — aucun niveau fusionné :")
+        for c in graphe["conflits"]:
+            st.write(
+                f"- **{c.get('paire')}** : niveaux {c.get('niveaux_distincts')} "
+                f"(sources : {', '.join(c.get('sources_concernees', []))})"
+            )
+
+    if graphe.get("chemin_etapes"):
+        with st.expander("Chemin parcouru sur le graphe", expanded=False):
+            for etape in graphe["chemin_etapes"]:
+                niv = f" [{etape['niveau']}]" if etape.get("niveau") else ""
+                st.write(
+                    f"- Étape {etape['etape']} : `{etape['sujet']}` —[`{etape['predicat']}`]→ "
+                    f"`{etape['objet']}`{niv} *(source : {etape.get('source', '')})*"
+                )
+
+    if graphe.get("interactions"):
+        with st.expander(f"Interactions du graphe ({len(graphe['interactions'])})", expanded=True):
+            for inter in graphe["interactions"]:
+                st.markdown(
+                    f"**{inter.get('dci_source_label')} ↔ {inter.get('interactant_texte')}** — "
+                    f"Niveau : `{inter.get('niveau_effectif')}` "
+                    f"(libellé source : « {inter.get('niveau_source') or 'absent'} »)"
+                )
+                st.caption(
+                    f"Autorité : {inter.get('autorite_source')} | "
+                    f"Fichier : {inter.get('fichier')} | "
+                    f"Page : {inter.get('page') or 'non précisée'} | "
+                    f"Date source : {inter.get('date_source') or 'non précisée'} | "
+                    f"Statut révision : {inter.get('statut_revision')}"
+                )
+                if inter.get("preuve"):
+                    st.write(f"Preuve littérale : « {inter['preuve']} »")
+
+    st.subheader("Passages retrouvés (RAG)")
+    if not passages:
+        st.info("Aucun passage RAG retrouvé pour cette requête.")
 
     for numero, ((index, score), chunk) in enumerate(
         zip(selection, passages),
