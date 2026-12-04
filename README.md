@@ -71,7 +71,7 @@ Pour les étapes qui appellent le LLM, créer à la racine un fichier `.env` (no
 | Semaine 1 | Collecte et préparation du corpus (audit, OCR, nettoyage, métadonnées) ; réponses du LLM seul, sans RAG | Terminée |
 | Semaine 2 | Chunks, embeddings, base vectorielle, comparaison mots-clés / sémantique / hybride (Hit@3 par passage), normalisation des noms commerciaux, tableau de provenance par DCI (40 DCI) | Terminée |
 | Semaine 3 | Graphe de connaissances : ontologie minimale (4 classes, 4 relations), construction depuis la nomenclature MIPH, 759 nœuds et 3 258 relations toutes sourcées, 3 requêtes d'exemple (1 et 2 sauts) | Terminée |
-| Semaine 4 | Raisonnement : règles de sécurité R1–R8 ; extraction des interactions médicamenteuses avec leur source (593 passages, 38 DCI) ; moteur de chaînes multi-étapes sur le graphe (7/9 tests) ; contrôle de la réponse du LLM (13/13 tests) | Terminée  |
+| Semaine 4 | Raisonnement : règles de sécurité R1–R8 ; extraction des interactions médicamenteuses avec leur source (593 passages, 39 DCI) ; moteur de chaînes multi-étapes sur le graphe (7/9 tests) ; contrôle de la réponse du LLM (13/13 tests) | Terminée  |
 
 ### Semaine 1 — Préparation du corpus
 
