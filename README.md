@@ -230,7 +230,7 @@ Pour chaque ligne du CSV : le passage, la ligne qui nomme l'interactant (`preuve
 
 | Indicateur | Valeur |
 |---|---|
-| Lignes extraites | 593 (98 fichiers sources, 38 DCI) |
+| Lignes extraites | 593 (98 fichiers sources, 39 DCI) |
 | Lignes avec interactant identifié | 309 (RCP : 218, notices : 52, autres documents : 39) |
 | Lignes à compléter à la main (`interactant_a_identifier_manuellement`) | 284 |
 | Lignes validées par un humain | 0 : les 593 lignes sont `a_reviser` |
