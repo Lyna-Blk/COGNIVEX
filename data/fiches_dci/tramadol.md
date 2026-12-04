@@ -43,8 +43,7 @@
 - ANPP — recherche du RCP et de la notice algériens (document ANPP non trouvé) — Algérie — https://anpp.dz — 17/11/2026
 - Base de Données Publique des Médicaments (ANSM) — RCP et notice de TRAMADOL ALMUS 50 mg, gélule (mise à jour ANSM : 19/03/2026) — France — https://base-donnees-publique.medicaments.gouv.fr/ — consulté le 18/11/2026
 - Base de Données Publique des Médicaments (ANSM) — RCP et notice de TRAMADOL ARROW 100 mg/2 mL, solution injectable/pour perfusion (mise à jour ANSM : 04/06/2026) — France — https://base-donnees-publique.medicaments.gouv.fr/ — consulté le 18/11/2026
-- ANSM — RCP et notice du médicament. — France — https://ansm.sante.fr/ — [à compléter : date de consultation]
-- Dzair Pharma — Code et classification ATC du médicament. — Algérie — https://www.dzairpharma.com/ — [à compléter : date de consultation]
+- Dzair Pharma — Code et classification ATC du médicament. — Algérie — https://www.dzairpharma.com/ — 17/11/2026
 - PubMed — Revue systématique comparant les traitements antibiotiques de première intention de l'otite moyenne aiguë chez l'enfant. — États-Unis — https://pubmed.ncbi.nlm.nih.gov/ — 18/11/2026
 
 ## Précision

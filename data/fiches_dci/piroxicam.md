@@ -43,7 +43,7 @@
 ## Sources consultées
 Au moins 3 sources distinctes, dont au moins une officielle.
 - ANPP — RCP de PAINOXAM — Algérie — https://rcp.anpp.dz/ — consulté le 12/11/2026
-- MIPH — noms commerciaux, formes et dosages — Algérie, nomenclature août 2026 — https://www.miph.gov.dz/fr/nomenclature-nationale-des-produits-pharmaceutiques/ — consultée le [date]
+- MIPH — noms commerciaux, formes et dosages — Algérie, nomenclature août 2026 — https://www.miph.gov.dz/fr/nomenclature-nationale-des-produits-pharmaceutiques/ — consultée le 12/11/2026
 - OMS, index ATC/DDD — code M01AC01 — source officielle internationale — https://atcddd.fhi.no/atc_ddd_index/?code=M01AC01 — consulté le 12/11/2026
 - ANMDMR — notice de PIROXICAM SINTOFARM — Roumanie — https://www.anm.ro/_/_PRO/pro_1491_16.03.09.pdf — consultée le 16/11/2026
 

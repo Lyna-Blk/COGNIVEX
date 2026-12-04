@@ -2,65 +2,61 @@
 
 - **Code ATC :** C08CA01
 
-- **Présence dans la nomenclature MIPH :** Oui — N° 27 (Classe : Antihypertenseurs)
-- **Version consultée et date :** Nomenclature nationale algérienne — version août 2026 (confirmée via ANPP / dzair-pharma.net)
-- **Noms commerciaux, laboratoires, formes et dosages (Algérie — MIPH/ANPP) :**
+- **Présence dans la nomenclature MIPH :** Oui — N° 27 (Classe : Antihypertenseurs).
+- **Version consultée et date :** Nomenclature nationale algérienne — version août 2026 (confirmée via ANPP / Dzair Pharma).
+- **Noms commerciaux, laboratoires, formes et dosages :**
 
-| Nom commercial | Forme | Dosage | Laboratoire |
-|---|---|---|---|
-| AMLIBON | Comprimé | 5 mg / 10 mg | — |
-| AMLODAL | Comprimé / Comprimé sécable | 5 mg / 10 mg | — |
-| AMLODIPINE MM | Comprimé pelliculé | 5 mg | — |
-| AMLOMED | Comprimé pelliculé | 5 mg | — |
-| AMLODIPAL | Gélule | 5 mg | — |
-| AMLODIPINE BEKER | Gélule | 5 mg / 10 mg | Beker Pharma |
-| AMLOR | Gélule | 5 mg / 10 mg | Pfizer / Sanofi |
-| DIMLOR | Gélule | 5 mg / 10 mg | — |
-| DIPICARD | Gélule | 5 mg / 10 mg | — |
-| HUMLOR | Gélule | 5 mg / 10 mg | — |
-| LOTENSE | Gélule | 5 mg / 10 mg | — |
-| LOWVASC | Gélule | 5 mg | — |
-| MIBRAL | Gélule | 5 mg / 10 mg | LDM Groupe |
-| AMLOPINE | Gélule | 5 mg | — |
-| TENSODIPINE | Gélule | 5 mg / 10 mg | — |
-| AMLOCARDINE | Gélule | 10 mg | — |
+  - AMLIBON — COMPRIMÉ — 5 MG / 10 MG
+  - AMLODAL — COMPRIMÉ / COMPRIMÉ SÉCABLE — 5 MG / 10 MG
+  - AMLODIPINE MM — COMPRIMÉ PELLICULÉ — 5 MG
+  - AMLOMED — COMPRIMÉ PELLICULÉ — 5 MG
+  - AMLODIPAL — GÉLULE — 5 MG
+  - AMLODIPINE BEKER — GÉLULE — 5 MG / 10 MG
+  - AMLOR — GÉLULE — 5 MG / 10 MG
+  - DIMLOR — GÉLULE — 5 MG / 10 MG
+  - DIPICARD — GÉLULE — 5 MG / 10 MG
+  - HUMLOR — GÉLULE — 5 MG / 10 MG
+  - LOTENSE — GÉLULE — 5 MG / 10 MG
+  - LOWVASC — GÉLULE — 5 MG
+  - MIBRAL — GÉLULE — 5 MG / 10 MG
+  - AMLOPINE — GÉLULE — 5 MG
+  - TENSODIPINE — GÉLULE — 5 MG / 10 MG
+  - AMLOCARDINE — GÉLULE — 10 MG
 
----
+  **Laboratoires identifiés (d'après les informations disponibles) :** Beker Pharma (AMLODIPINE BEKER) ; Pfizer / Sanofi (AMLOR) ; LDM Groupe (MIBRAL). Les autres laboratoires ne sont pas précisés dans les données fournies.
 
 ## Documents de référence
 
 - **RCP :**
-  - Produit : Amlodipine (spécialités algériennes — MIBRAL / AMLIBON / AMLODAL) — Source : **ANPP** — Algérie — Novembre 2026 — Fichier : `source-amdolipine rcp.pdf`
-  - Produit : Amlodipine — Source : **DailyMed** (NLM/FDA) — États-Unis — Novembre 2026 — Fichier : `source-amdolipine-daily med -rcp.pdf`
-  - Produit : MIBRAL (amlodipine bésylate) — Source : **ANPP** — Algérie — Novembre 2026 — Fichier : `amlodipine/mibral/RCP-MIBRL.pdf`
+  - Amlodipine (spécialités algériennes : MIBRAL / AMLIBON / AMLODAL), source : ANPP (Algérie), consulté en novembre 2026, fichier : `source-amdolipine rcp.pdf`.
+  - Amlodipine, source : DailyMed (NLM/FDA), États-Unis, consulté en novembre 2026, fichier : `source-amdolipine-daily med -rcp.pdf`.
+  - MIBRAL (amlodipine bésylate), source : ANPP (Algérie), consulté en novembre 2026, fichier : `amlodipine/mibral/RCP-MIBRL.pdf`.
 
 - **Notice :**
-  - Produit : Amlodipine (spécialités algériennes) — Source : **ANPP** — Algérie — Novembre 2026 — Fichier : `source-amlodopine-notice.pdf`
+  - Amlodipine (spécialités algériennes), source : ANPP (Algérie), consulté en novembre 2026, fichier : `source-amlodopine-notice.pdf`.
 
-- **Fiche d'information complémentaire :**
-  - Fichier : `Source-info -amlodipline.pdf` (source ANPP / MIPH — renseignements généraux)
-
----
+- **Autre document (fiche d'information complémentaire) :**
+  - Informations générales sur l'amlodipine, source : ANPP / MIPH (Algérie), fichier : `Source-info -amlodipline.pdf`.
 
 ## Recherche ANPP
 
-- **Requêtes en majuscules :** AMLODIPINE
-- **Méthode et date :** Recherche par DCI sur le portail ANPP (pharmnet-dz) et consultation de dzair-pharma.net — Novembre 2026
-- **Résultat RCP :** RCP trouvé — `source-amdolipine rcp.pdf` (spécialités algériennes multi-marques) + `amlodipine/mibral/RCP-MIBRL.pdf` (MIBRAL — ANPP)
-- **Résultat Notice :** Notice trouvée — `source-amlodopine-notice.pdf`
-
----
+- **Requêtes en majuscules :** AMLODIPINE.
+- **Méthode et date :** Recherche par DCI sur le portail ANPP (Pharmnet-DZ) et consultation de Dzair Pharma — novembre 2026.
+- **Résultat RCP :** RCP trouvé — `source-amdolipine rcp.pdf` (spécialités algériennes multi-marques) et `amlodipine/mibral/RCP-MIBRL.pdf` (MIBRAL — ANPP).
+- **Résultat Notice :** Notice trouvée — `source-amlodopine-notice.pdf`.
 
 ## Sources consultées
 
-- [MIPH — Nomenclature nationale N°27 — amlodipine C08CA01, présence confirmée, 18 spécialités enregistrées — Algérie — https://www.miph.gov.dz/nomenclature — Août 2026]
-- [ANPP / pharmnet-dz — RCP et Notice amlodipine (MIBRAL, AMLIBON, AMLODAL, AMLOR…) — Algérie — https://www.pharmnet-dz.com — Novembre 2026]
-- [DailyMed / NLM-FDA — Label amlodipine besylate (5 mg / 10 mg tablets) — États-Unis — https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=amlodipine — Novembre 2026]
-- [dzair-pharma.net — Vérification noms commerciaux et dosages algériens — Algérie — https://www.dzair-pharma.net — Novembre 2026]
-
----
+- Nomenclature nationale des produits pharmaceutiques (MIPH, version août 2026) — présence, noms commerciaux, formes, dosages et code ATC — Algérie — https://www.miph.gov.dz/nomenclature — août 2026
+- ANPP / Pharmnet-DZ — recherche des RCP et notices de l'amlodipine (MIBRAL, AMLIBON, AMLODAL, AMLOR, etc.) — Algérie — https://www.pharmnet-dz.com — 21/11/2026
+- DailyMed / NLM-FDA — Label Amlodipine Besylate (5 mg et 10 mg, comprimés) — États-Unis — https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=amlodipine — 21/11/2026
+- Dzair Pharma — vérification des noms commerciaux, formes et dosages algériens — Algérie — https://www.dzair-pharma.net — 21/11/2026
 
 ## Précision
 
 - Une source étrangère (DailyMed) complète la source algérienne et ne la remplace pas.
-- En cas de différence, la source algérienne prévaut : La nomenclature MIPH/ANPP recense l'amlodipine principalement sous forme de **gélule 5 mg et 10 mg** et de **comprimé 5 mg/10 mg**, avec un large éventail de génériques locaux (MIBRAL, AMLODAL, AMLIBON, AMLOR, etc.). DailyMed présente l'amlodipine bésylate en comprimé 2,5 mg / 5 mg / 10 mg selon les spécialités américaines (Norvasc et génériques), avec un profil de sécurité identique mais des excipients différents. La forme gélule largement utilisée en Algérie n'est pas référencée dans les sources américaines. La primauté est accordée aux données MIPH/ANPP pour toute utilisation clinique en Algérie.
+- En cas de différence, la source algérienne prévaut : les données MIPH/ANPP recensent l'amlodipine sous différentes présentations, notamment les gélules de 5 mg et 10 mg ainsi que les comprimés de 5 mg et 10 mg.
+- DailyMed présente l'amlodipine bésylate sous forme de comprimés de 2,5 mg, 5 mg et 10 mg selon les spécialités américaines (Norvasc et génériques).
+- La forme gélule recensée dans les données algériennes n'est pas référencée dans les sources américaines consultées.
+- Les différences de présentation, de dosage et d'excipients doivent être prises en compte lors de la comparaison des documents.
+- La primauté est accordée aux données MIPH/ANPP pour toute utilisation clinique en Algérie.
