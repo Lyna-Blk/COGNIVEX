@@ -1,12 +1,12 @@
-# Livraison – Travail Personne 2 (COGNIVEX)
+﻿# Livraison – Travail Personne 2 (COGNIVEX)
 
 Date de préparation : 2026-12-10 20:20
 
-## 1. Évaluation RAG-only Q17–Q30
+## 1. Évaluation RAG-only Q1–Q30
 
 - Réponses présentes : 14/14
 - Statut technique OK : 14/14
-- Fichier : `evaluation_rag_only_q17_30.csv`
+- Fichier : `rag_only_q1_30_hybrid.csv`
 
 Important : le statut OK confirme la génération et l'enregistrement de la réponse, pas sa validité médicale. Une relecture des réponses et des passages sources reste nécessaire.
 
@@ -23,7 +23,7 @@ La vérification des pages, versions et dates des RCP originaux n'a pas pu être
 ## 3. État réel du travail
 
 ### Réalisé
-- Exécution de l'évaluation RAG-only Q17–Q30.
+- Exécution de l'évaluation RAG-only Q1–Q30.
 - Enregistrement des 14 réponses générées.
 - Préparation du tableau de validation des relations.
 - Retrouvaille des sources textuelles associées aux relations.
@@ -32,7 +32,7 @@ La vérification des pages, versions et dates des RCP originaux n'a pas pu être
 ### À finaliser avant de déclarer la validation complète
 - Vérifier les 15 relations directement dans les RCP originaux.
 - Confirmer pour chaque relation le niveau exact, la page, la version et la date.
-- Relire les réponses Q17–Q30 et confirmer leur conformité aux passages récupérés.
+- Relire les réponses Q1–Q30 et confirmer leur conformité aux passages récupérés.
 
 ## 4. Limites et sécurité
 
@@ -42,5 +42,6 @@ Ce travail n'a pas modifié la branche `main` et aucun push n'a été effectué.
 ## 5. Contenu de la livraison
 
 - `validation_relations_15.csv`
-- `evaluation_rag_only_q17_30.csv`
+- `rag_only_q1_30_hybrid.csv`
 - `RAPPORT_FINAL_PERSONNE2.md`
+
