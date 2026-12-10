@@ -15,78 +15,72 @@
 
 | Question | Attendu | 120/20 (5615 passages) | 240/40 (3333 passages) | 500/75 (2282 passages) |
 |---|---|---|---|---|
-| Q1 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q2 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q3 | reponse | ✗ rang 5 (H@1=0) | ✗ rang 4 (H@1=0) | ✗ rang 4 (H@1=0) |
-| Q4 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q5 | reponse | ✓ rang 2 (H@1=0) | ✓ rang 3 (H@1=0) | ✓ rang 2 (H@1=0) |
-| Q6 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
-| Q7 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
-| Q8 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
-| Q9 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q10 | reponse | ✗ rang 7 (H@1=0) | ✗ rang 4 (H@1=0) | ✗ rang 7 (H@1=0) |
-| Q11 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q12 | reponse | ✓ rang 2 (H@1=0) | ✓ rang 2 (H@1=0) | ✓ rang 2 (H@1=0) |
-| Q13 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q14 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q15 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
-| Q16 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+| Q17 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✓ rang 3 (H@1=0) |
+| Q18 | reponse | ✓ rang 3 (H@1=0) | ✓ rang 3 (H@1=0) | ✓ rang 2 (H@1=0) |
+| Q19 | reponse | ✗ rang 4 (H@1=0) | ✓ rang 2 (H@1=0) | ✓ rang 2 (H@1=0) |
+| Q20 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q21 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q22 | reponse | ✗ rang 4 (H@1=0) | ✗ rang 4 (H@1=0) | ✗ rang 4 (H@1=0) |
+| Q23 | reponse | ✓ rang 2 (H@1=0) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q24 | reponse | ✗ rang 8 (H@1=0) | ✗ rang 9 (H@1=0) | ✗ rang 6 (H@1=0) |
+| Q25 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q26 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ rang 10 (H@1=0) |
+| Q27 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+| Q28 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q29 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q30 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
 
 ## Sémantique — activées
 
 | Question | Attendu | 120/20 (5615 passages) | 240/40 (3333 passages) | 500/75 (2282 passages) |
 |---|---|---|---|---|
-| Q1 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q2 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q3 | reponse | ✓ rang 3 (H@1=0) | ✓ rang 3 (H@1=0) | ✓ rang 1 (H@1=1) |
-| Q4 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q5 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
-| Q6 | reponse | ✓ rang 2 (H@1=0) | ✓ rang 2 (H@1=0) | ✗ rang 8 (H@1=0) |
-| Q7 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
-| Q8 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
-| Q9 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q10 | reponse | ✓ rang 2 (H@1=0) | ✓ rang 2 (H@1=0) | ✓ rang 2 (H@1=0) |
-| Q11 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✗ rang 5 (H@1=0) |
-| Q12 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q13 | reponse | ✓ rang 2 (H@1=0) | ✗ rang 4 (H@1=0) | ✗ >10 (H@1=0) |
-| Q14 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
-| Q15 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
-| Q16 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+| Q17 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q18 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q19 | reponse | ✗ rang 4 (H@1=0) | ✓ rang 3 (H@1=0) | ✗ rang 5 (H@1=0) |
+| Q20 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q21 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q22 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q23 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q24 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ rang 7 (H@1=0) |
+| Q25 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q26 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q27 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+| Q28 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q29 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q30 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
 
 ## Hybride — activées
 
 | Question | Attendu | 120/20 (5615 passages) | 240/40 (3333 passages) | 500/75 (2282 passages) |
 |---|---|---|---|---|
-| Q1 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q2 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q3 | reponse | ✓ rang 3 (H@1=0) | ✗ rang 5 (H@1=0) | ✓ rang 2 (H@1=0) |
-| Q4 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q5 | reponse | ✗ rang 4 (H@1=0) | ✗ rang 5 (H@1=0) | ✓ rang 1 (H@1=1) |
-| Q6 | reponse | ✗ rang 4 (H@1=0) | ✗ rang 6 (H@1=0) | ✗ rang 7 (H@1=0) |
-| Q7 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
-| Q8 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
-| Q9 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q10 | reponse | ✓ rang 2 (H@1=0) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q11 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q12 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q13 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 2 (H@1=0) | ✗ rang 4 (H@1=0) |
-| Q14 | reponse | ✓ rang 3 (H@1=0) | ✓ rang 3 (H@1=0) | ✓ rang 2 (H@1=0) |
-| Q15 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
-| Q16 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+| Q17 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ rang 9 (H@1=0) |
+| Q18 | reponse | ✗ rang 9 (H@1=0) | ✗ rang 4 (H@1=0) | ✗ rang 9 (H@1=0) |
+| Q19 | reponse | ✓ rang 3 (H@1=0) | ✓ rang 3 (H@1=0) | ✓ rang 3 (H@1=0) |
+| Q20 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q21 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q22 | reponse | ✗ rang 8 (H@1=0) | ✗ >10 (H@1=0) | ✗ rang 9 (H@1=0) |
+| Q23 | reponse | ✗ rang 6 (H@1=0) | ✓ rang 2 (H@1=0) | ✗ rang 4 (H@1=0) |
+| Q24 | reponse | ✗ rang 4 (H@1=0) | ✓ rang 3 (H@1=0) | ✓ rang 2 (H@1=0) |
+| Q25 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q26 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q27 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+| Q28 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q29 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q30 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
 
 ## Synthèse des résultats
 
 | Méthode | Découpage | Hit@1 | Hit@3 | Questions avec réponse |
 |---|---:|---:|---:|---:|
-| BM25 | 120/20 | 7/12 | 9/12 | 12 |
-| BM25 | 240/40 | 7/12 | 9/12 | 12 |
-| BM25 | 500/75 | 7/12 | 9/12 | 12 |
-| Sémantique | 120/20 | 6/12 | 10/12 | 12 |
-| Sémantique | 240/40 | 6/12 | 9/12 | 12 |
-| Sémantique | 500/75 | 6/12 | 7/12 | 12 |
-| Hybride | 120/20 | 7/12 | 10/12 | 12 |
-| Hybride | 240/40 | 7/12 | 9/12 | 12 |
-| Hybride | 500/75 | 8/12 | 10/12 | 12 |
+| BM25 | 120/20 | 2/12 | 4/12 | 12 |
+| BM25 | 240/40 | 3/12 | 5/12 | 12 |
+| BM25 | 500/75 | 3/12 | 6/12 | 12 |
+| Sémantique | 120/20 | 2/12 | 2/12 | 12 |
+| Sémantique | 240/40 | 2/12 | 3/12 | 12 |
+| Sémantique | 500/75 | 2/12 | 2/12 | 12 |
+| Hybride | 120/20 | 2/12 | 3/12 | 12 |
+| Hybride | 240/40 | 2/12 | 5/12 | 12 |
+| Hybride | 500/75 | 2/12 | 4/12 | 12 |
 
 ## Résultats des questions neuves (Q9–Q16)
 
@@ -97,40 +91,58 @@ Les questions attendues en refus sont affichées comme N/A et ne sont pas inclus
 
 | Question | Attendu | 120/20 | 240/40 | 500/75 |
 |---|---|---|---|---|
-| Q9 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q10 | reponse | ✗ rang 7 (H@1=0) | ✗ rang 4 (H@1=0) | ✗ rang 7 (H@1=0) |
-| Q11 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q12 | reponse | ✓ rang 2 (H@1=0) | ✓ rang 2 (H@1=0) | ✓ rang 2 (H@1=0) |
-| Q13 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q14 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q15 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
-| Q16 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+| Q17 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✓ rang 3 (H@1=0) |
+| Q18 | reponse | ✓ rang 3 (H@1=0) | ✓ rang 3 (H@1=0) | ✓ rang 2 (H@1=0) |
+| Q19 | reponse | ✗ rang 4 (H@1=0) | ✓ rang 2 (H@1=0) | ✓ rang 2 (H@1=0) |
+| Q20 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q21 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q22 | reponse | ✗ rang 4 (H@1=0) | ✗ rang 4 (H@1=0) | ✗ rang 4 (H@1=0) |
+| Q23 | reponse | ✓ rang 2 (H@1=0) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q24 | reponse | ✗ rang 8 (H@1=0) | ✗ rang 9 (H@1=0) | ✗ rang 6 (H@1=0) |
+| Q25 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q26 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ rang 10 (H@1=0) |
+| Q27 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+| Q28 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q29 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q30 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
 
 ### Sémantique
 
 | Question | Attendu | 120/20 | 240/40 | 500/75 |
 |---|---|---|---|---|
-| Q9 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q10 | reponse | ✓ rang 2 (H@1=0) | ✓ rang 2 (H@1=0) | ✓ rang 2 (H@1=0) |
-| Q11 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✗ rang 5 (H@1=0) |
-| Q12 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q13 | reponse | ✓ rang 2 (H@1=0) | ✗ rang 4 (H@1=0) | ✗ >10 (H@1=0) |
-| Q14 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
-| Q15 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
-| Q16 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+| Q17 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q18 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q19 | reponse | ✗ rang 4 (H@1=0) | ✓ rang 3 (H@1=0) | ✗ rang 5 (H@1=0) |
+| Q20 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q21 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q22 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q23 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q24 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ rang 7 (H@1=0) |
+| Q25 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q26 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q27 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+| Q28 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q29 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q30 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
 
 ### Hybride
 
 | Question | Attendu | 120/20 | 240/40 | 500/75 |
 |---|---|---|---|---|
-| Q9 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q10 | reponse | ✓ rang 2 (H@1=0) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q11 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q12 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
-| Q13 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 2 (H@1=0) | ✗ rang 4 (H@1=0) |
-| Q14 | reponse | ✓ rang 3 (H@1=0) | ✓ rang 3 (H@1=0) | ✓ rang 2 (H@1=0) |
-| Q15 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
-| Q16 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+| Q17 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ rang 9 (H@1=0) |
+| Q18 | reponse | ✗ rang 9 (H@1=0) | ✗ rang 4 (H@1=0) | ✗ rang 9 (H@1=0) |
+| Q19 | reponse | ✓ rang 3 (H@1=0) | ✓ rang 3 (H@1=0) | ✓ rang 3 (H@1=0) |
+| Q20 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q21 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q22 | reponse | ✗ rang 8 (H@1=0) | ✗ >10 (H@1=0) | ✗ rang 9 (H@1=0) |
+| Q23 | reponse | ✗ rang 6 (H@1=0) | ✓ rang 2 (H@1=0) | ✗ rang 4 (H@1=0) |
+| Q24 | reponse | ✗ rang 4 (H@1=0) | ✓ rang 3 (H@1=0) | ✓ rang 2 (H@1=0) |
+| Q25 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q26 | reponse | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) | ✗ >10 (H@1=0) |
+| Q27 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
+| Q28 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q29 | reponse | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) | ✓ rang 1 (H@1=1) |
+| Q30 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
 
 ## Paramètres et limites
 

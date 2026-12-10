@@ -34,7 +34,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 K_HIT = 3
-K_SEARCH = 3
+K_SEARCH = 5
 
 OUTPUT_DIR = EVAL_DIR / "semaine2"
 
@@ -56,6 +56,10 @@ def charger_questions(fichier=None) -> list[dict]:
         ligne = ligne.strip()
 
         titre = re.match(r"^##\s*(\d+)\s*\.\s*(.+?)\s*$", ligne)
+
+        # Questions de la semaine 4 : « ### Q17 — Interaction et niveau source »
+        if not titre:
+            titre = re.match(r"^###\s*Q(\d+)\s*[—–-]\s*(.+?)\s*$", ligne)
 
         if titre:
             courant = {
