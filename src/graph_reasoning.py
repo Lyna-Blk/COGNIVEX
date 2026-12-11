@@ -146,11 +146,38 @@ def _dedoublonner_sources(sources: list[dict[str, Any]]) -> list[dict[str, Any]]
             s.get("date_source", ""),
             s.get("autorite_source", ""),
             s.get("reference", ""),
+            s.get("statut_validation", ""),
         )
         if cle not in vues:
             vues.add(cle)
             sortie.append(s)
     return sortie
+
+
+def _statut_validation_interaction(statut_revision: str) -> str:
+    s = str(statut_revision or "").strip()
+    return "valide" if s == "valide" else (s or "a_reviser")
+
+
+def _source_miph(reference: str) -> dict[str, Any]:
+    return {
+        "type": "nomenclature_miph",
+        "reference": reference,
+        "date_source": "août 2026",
+        "autorite_source": "officielle",
+        "statut_validation": "valide_nomenclature",
+    }
+
+
+def _source_interaction(inter: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "type": inter["type_document"] or "document_corpus",
+        "fichier": inter["fichier"],
+        "page": inter["page"] or "non précisée",
+        "date_source": inter["date_source"] or "non précisée",
+        "autorite_source": inter["autorite_source"],
+        "statut_validation": _statut_validation_interaction(inter.get("statut_revision", "")),
+    }
 
 
 class MoteurGraphe:
@@ -439,6 +466,8 @@ class MoteurGraphe:
                             "predicat": "aPourDCI",
                             "objet": f"{dci_id} ({self._dci_nodes[dci_id].get('label', '')})",
                             "source": edge_attrs.get("source", ""),
+                            "date_source": "août 2026",
+                            "statut_validation": "valide_nomenclature",
                         }],
                     }
 
@@ -558,7 +587,7 @@ class MoteurGraphe:
         if res["produits"]:
             for e in res["etapes"]:
                 etapes.append({"etape": 1, **e})
-                sources.append({"type": "nomenclature_miph", "reference": e["source"], "autorite_source": "officielle"})
+                sources.append(_source_miph(e["source"]))
             produits_associes = res["produits"]
         else:
             for u, _, edge_attrs in self.g.in_edges(dci_id, data=True):
@@ -571,8 +600,10 @@ class MoteurGraphe:
                         "predicat": "aPourDCI",
                         "objet": f"{dci_id} ({res['dci_label']})",
                         "source": edge_attrs.get("source", ""),
+                        "date_source": "août 2026",
+                        "statut_validation": "valide_nomenclature",
                     })
-                    sources.append({"type": "nomenclature_miph", "reference": edge_attrs.get("source", ""), "autorite_source": "officielle"})
+                    sources.append(_source_miph(edge_attrs.get("source", "")))
 
         return {
             "status": "ok",
@@ -607,7 +638,7 @@ class MoteurGraphe:
         if res["etapes"]:
             e1 = res["etapes"][0]
             etapes.append({"etape": hop, **e1})
-            sources.append({"type": "nomenclature_miph", "reference": e1["source"], "autorite_source": "officielle"})
+            sources.append(_source_miph(e1["source"]))
             hop = 2
 
         atcs = self._atc_by_dci.get(dci_id, [])
@@ -620,8 +651,10 @@ class MoteurGraphe:
                 "predicat": "aPourATC",
                 "objet": f"{a['node_id']} ({a['code']})",
                 "source": a["source"],
+                "date_source": "août 2026",
+                "statut_validation": "valide_nomenclature",
             })
-            sources.append({"type": "nomenclature_miph", "reference": a["source"], "autorite_source": "officielle"})
+            sources.append(_source_miph(a["source"]))
 
         for c in classes:
             etapes.append({
@@ -630,8 +663,10 @@ class MoteurGraphe:
                 "predicat": "appartientAClasse",
                 "objet": f"{c['node_id']} ({c['label']})",
                 "source": c["source"],
+                "date_source": "août 2026",
+                "statut_validation": "valide_nomenclature",
             })
-            sources.append({"type": "nomenclature_miph", "reference": c["source"], "autorite_source": "officielle"})
+            sources.append(_source_miph(c["source"]))
 
         codes_txt = ", ".join(a["code"] for a in atcs) or "non précisé"
         classes_txt = ", ".join(c["label"] for c in classes) or "non précisée"
@@ -701,8 +736,10 @@ class MoteurGraphe:
                     "predicat": "memeDCIMemeDosage",
                     "objet": f"{v_id} ({v_info['etiquette']})",
                     "source": edge_attrs.get("source", ""),
+                    "date_source": "août 2026",
+                    "statut_validation": "valide_nomenclature",
                 })
-                sources.append({"type": "nomenclature_miph", "reference": edge_attrs.get("source", ""), "autorite_source": "officielle"})
+                sources.append(_source_miph(edge_attrs.get("source", "")))
 
             # 2) Chaîne explicite 2-hop via DCI : Produit -> aPourDCI -> DCI <- aPourDCI <- Produit B
             if dci_id:
@@ -716,7 +753,11 @@ class MoteurGraphe:
                     "predicat": "aPourDCI",
                     "objet": f"{dci_id} ({res_dci['dci_label']})",
                     "source": dci_edge.get("source", ""),
+                    "date_source": "août 2026",
+                    "statut_validation": "valide_nomenclature",
                 })
+                if dci_edge.get("source"):
+                    sources.append(_source_miph(dci_edge.get("source", "")))
                 for u, _, edge_attrs in self.g.in_edges(dci_id, data=True):
                     if edge_attrs.get("predicat") != "aPourDCI" or u == p_id:
                         continue
@@ -728,8 +769,10 @@ class MoteurGraphe:
                             "predicat": "aPourDCI_inverse",
                             "objet": f"{u} ({u_info['etiquette']})",
                             "source": edge_attrs.get("source", ""),
+                            "date_source": "août 2026",
+                            "statut_validation": "valide_nomenclature",
                         })
-                        sources.append({"type": "nomenclature_miph", "reference": edge_attrs.get("source", ""), "autorite_source": "officielle"})
+                        sources.append(_source_miph(edge_attrs.get("source", "")))
 
         avertissement = (
             "Attention pharmaceutique : le graphe relie des spécialités ayant la même DCI et le même dosage "
@@ -756,19 +799,40 @@ class MoteurGraphe:
             ),
         }
 
-    def _evaluer_conflits(self, matches: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    def _evaluer_conflits(
+        self,
+        matches: list[dict[str, Any]],
+        paire: str = "",
+    ) -> list[dict[str, Any]]:
         """
         Détecte les divergences entre niveaux de gravité (ex. selon la dose ou la source)
         ou entre autorités de sources, sans jamais effacer une source.
         """
         conflits: list[dict[str, Any]] = []
-        niveaux = {m["niveau_effectif"] for m in matches}
-        autorites = {m["autorite_source"] for m in matches}
+        niveaux = sorted({m["niveau_effectif"] for m in matches})
+        autorites = sorted({m["autorite_source"] for m in matches})
         if len(niveaux) > 1 or len(autorites) > 1:
+            paire_txt = paire or (
+                f"{matches[0].get('dci_source_label', '')} ↔ {matches[0].get('interactant_texte', '')}"
+                if matches else ""
+            )
+            sources_concernees: list[str] = []
+            for m in matches:
+                nom_fichier = Path(m["fichier"]).name if m.get("fichier") else "fichier inconnu"
+                etiquette_src = (
+                    f"{nom_fichier} p.{m['page'] or '?'} "
+                    f"[{m['autorite_source']}, {m['date_source'] or 'date non précisée'}]"
+                )
+                if etiquette_src not in sources_concernees:
+                    sources_concernees.append(etiquette_src)
+
             conflits.append({
                 "type": "divergence_niveaux_ou_sources",
-                "niveaux_observes": sorted(niveaux),
-                "autorites_observees": sorted(autorites),
+                "paire": paire_txt,
+                "niveaux_observes": niveaux,
+                "niveaux_distincts": niveaux,
+                "autorites_observees": autorites,
+                "sources_concernees": sources_concernees,
                 "details": [
                     {
                         "id": m["id"],
@@ -776,6 +840,8 @@ class MoteurGraphe:
                         "niveau_categorie": m["niveau_categorie"],
                         "interactant": m["interactant_texte"],
                         "autorite_source": m["autorite_source"],
+                        "date_source": m["date_source"] or "non précisée",
+                        "statut_validation": _statut_validation_interaction(m.get("statut_revision", "")),
                         "fichier": m["fichier"],
                         "page": m["page"],
                     }
@@ -804,6 +870,10 @@ class MoteurGraphe:
 
         if not res_a["dci_id"] or not res_b["dci_id"]:
             manquant = entite_a if not res_a["dci_id"] else entite_b
+            etapes_partielles = [{"etape": 1, **e} for e in (res_a["etapes"] + res_b["etapes"])]
+            sources_partielles = _dedoublonner_sources(
+                [_source_miph(e["source"]) for e in (res_a["etapes"] + res_b["etapes"]) if e.get("source")]
+            )
             return {
                 "status": "preuve_insuffisante",
                 "mode": self.mode,
@@ -811,12 +881,10 @@ class MoteurGraphe:
                 "nb_hops": 1 if (res_a["dci_id"] or res_b["dci_id"]) else 0,
                 "dcis_identifiees": dcis_identifiees,
                 "produits_identifies": res_a["produits"] + res_b["produits"],
-                "chemin_etapes": [
-                    {"etape": 1, **e} for e in (res_a["etapes"] + res_b["etapes"])
-                ],
+                "chemin_etapes": etapes_partielles,
                 "interactions": [],
                 "conflits": [],
-                "sources": [],
+                "sources": sources_partielles,
                 "avertissements": [
                     f"R5 : l'entité « {manquant} » est absente du graphe des 40 DCI ; "
                     f"aucune interaction ne peut être établie ou écartée."
@@ -855,6 +923,8 @@ class MoteurGraphe:
                 continue
 
             item = dict(inter)
+            statut_val = _statut_validation_interaction(item.get("statut_revision", ""))
+            date_inter = item["date_source"] or "non précisée"
             if match_direct_ab or match_direct_ba:
                 item["mode_appariement"] = "dci_directe"
                 cible_id = dci_b if match_direct_ab else dci_a
@@ -867,6 +937,8 @@ class MoteurGraphe:
                     "objet": f"{cible_id} ({cible_label})",
                     "niveau": item["niveau_effectif"],
                     "source": f"{item['fichier']} (p. {item['page'] or '?'})",
+                    "date_source": date_inter,
+                    "statut_validation": statut_val,
                 })
                 hop_courant = step_inter
             else:
@@ -878,6 +950,7 @@ class MoteurGraphe:
                 )
                 pref_match = next((p for p in prefixes if code_match.startswith(p)), prefixes[0] if prefixes else "")
                 dci_cible = dci_b if match_atc_ab else dci_a
+                atc_edge_src = (self._atc_by_dci.get(dci_cible) or [{}])[0].get("source", "")
                 etapes.append({
                     "etape": step_inter,
                     "sujet": f"{src} ({self._dci_nodes[src].get('label', '')})",
@@ -885,13 +958,17 @@ class MoteurGraphe:
                     "objet": f"atc_prefix:{pref_match} ({item['interactant_texte'][:60]})",
                     "niveau": item["niveau_effectif"],
                     "source": f"{item['fichier']} (p. {item['page'] or '?'})",
+                    "date_source": date_inter,
+                    "statut_validation": statut_val,
                 })
                 etapes.append({
                     "etape": step_inter + 1,
                     "sujet": f"{dci_cible} ({self._dci_nodes[dci_cible].get('label', '')})",
                     "predicat": "aPourATC",
                     "objet": f"atc:{code_match.lower()} ({code_match} ∈ {pref_match}*)",
-                    "source": (self._atc_by_dci.get(dci_cible) or [{}])[0].get("source", ""),
+                    "source": atc_edge_src,
+                    "date_source": "août 2026",
+                    "statut_validation": "valide_nomenclature",
                 })
                 hop_courant = step_inter + 1
 
@@ -907,10 +984,15 @@ class MoteurGraphe:
                     "predicat": "aPourDCI_inverse",
                     "objet": e["sujet"],
                     "source": e["source"],
+                    "date_source": "août 2026",
+                    "statut_validation": "valide_nomenclature",
                 })
             max_hop = hop_fin
 
         if not correspondances:
+            sources_miph = _dedoublonner_sources(
+                [_source_miph(e["source"]) for e in (res_a["etapes"] + res_b["etapes"]) if e.get("source")]
+            )
             return {
                 "status": "preuve_insuffisante",
                 "mode": self.mode,
@@ -921,7 +1003,7 @@ class MoteurGraphe:
                 "chemin_etapes": etapes,
                 "interactions": [],
                 "conflits": [],
-                "sources": [],
+                "sources": sources_miph,
                 "avertissements": [
                     f"R5 : aucune relation d'interaction validée/vérifiée trouvée dans le graphe (mode={self.mode}) "
                     f"entre {res_a['dci_label']} et {res_b['dci_label']}. L'absence de résultat ne prouve pas l'absence de risque."
@@ -935,7 +1017,10 @@ class MoteurGraphe:
         # Tri strict : priorité à la source officielle de rang 1, puis gravité décroissante
         correspondances.sort(key=lambda m: (m["rang_autorite"], rang_gravite(m["niveau_categorie"]), m["id"]))
 
-        conflits = self._evaluer_conflits(correspondances)
+        conflits = self._evaluer_conflits(
+            correspondances,
+            paire=f"{res_a['dci_label']} ↔ {res_b['dci_label']}",
+        )
         avertissements: list[str] = []
 
         if any(m["statut_revision"] != "valide" for m in correspondances):
@@ -954,18 +1039,10 @@ class MoteurGraphe:
                 "aucune valeur n'a été inventée."
             )
 
-        sources = [
-            {
-                "type": m["type_document"] or "document_corpus",
-                "fichier": m["fichier"],
-                "page": m["page"] or "non précisée",
-                "date_source": m["date_source"] or "non précisée",
-                "autorite_source": m["autorite_source"],
-            }
-            for m in correspondances
-        ]
-        for e in res_a["etapes"] + res_b["etapes"]:
-            sources.append({"type": "nomenclature_miph", "reference": e["source"], "autorite_source": "officielle"})
+        sources = [_source_interaction(m) for m in correspondances]
+        for e in etapes:
+            if e.get("statut_validation") == "valide_nomenclature" and e.get("source"):
+                sources.append(_source_miph(e["source"]))
 
         if conflits:
             statut = "conflit_sources"
@@ -1029,21 +1106,33 @@ class MoteurGraphe:
                 "objet": m["interactant_texte"],
                 "niveau": m["niveau_effectif"],
                 "source": f"{m['fichier']} (p. {m['page'] or '?'})",
+                "date_source": m["date_source"] or "non précisée",
+                "statut_validation": _statut_validation_interaction(m.get("statut_revision", "")),
             })
 
-        sources = [
-            {
-                "type": m["type_document"] or "document_corpus",
-                "fichier": m["fichier"],
-                "page": m["page"] or "non précisée",
-                "date_source": m["date_source"] or "non précisée",
-                "autorite_source": m["autorite_source"],
-            }
-            for m in trouvees
-        ]
+        groupes: dict[tuple[str, Any], list[dict[str, Any]]] = {}
+        for m in trouvees:
+            cle_cible = tuple(sorted(m["dcis_cibles"])) if m["dcis_cibles"] else norm(m["interactant_texte"])
+            groupes.setdefault((m["dci_source_id"], cle_cible), []).append(m)
+        conflits: list[dict[str, Any]] = []
+        for groupe in groupes.values():
+            if len(groupe) > 1:
+                conflits.extend(self._evaluer_conflits(groupe))
+
+        sources = [_source_interaction(m) for m in trouvees]
+        for e in res["etapes"]:
+            if e.get("source"):
+                sources.append(_source_miph(e["source"]))
+
+        if conflits:
+            statut = "conflit_sources"
+        elif any(m["statut_revision"] != "valide" for m in trouvees):
+            statut = "a_verifier"
+        else:
+            statut = "ok"
 
         return {
-            "status": "a_verifier" if any(m["statut_revision"] != "valide" for m in trouvees) else "ok",
+            "status": statut,
             "mode": self.mode,
             "type_requete": "interactions_dci",
             "nb_hops": hop_i,
@@ -1051,7 +1140,7 @@ class MoteurGraphe:
             "produits_identifies": res["produits"],
             "chemin_etapes": etapes,
             "interactions": trouvees,
-            "conflits": [],
+            "conflits": conflits,
             "sources": _dedoublonner_sources(sources),
             "avertissements": (
                 ["R8 : relations issues du CSV avec statut `a_reviser`."]

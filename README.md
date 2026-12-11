@@ -71,7 +71,8 @@ Pour les étapes qui appellent le LLM, créer à la racine un fichier `.env` (no
 | Semaine 1 | Collecte et préparation du corpus (audit, OCR, nettoyage, métadonnées) ; réponses du LLM seul, sans RAG | Terminée |
 | Semaine 2 | Chunks, embeddings, base vectorielle, comparaison mots-clés / sémantique / hybride (Hit@3 par passage), normalisation des noms commerciaux, tableau de provenance par DCI (40 DCI) | Terminée |
 | Semaine 3 | Graphe de connaissances : ontologie minimale (4 classes, 4 relations), construction depuis la nomenclature MIPH, 759 nœuds et 3 258 relations toutes sourcées, 3 requêtes d'exemple (1 et 2 sauts) | Terminée |
-| Semaine 4 | Raisonnement : règles de sécurité R1–R8 ; extraction des interactions médicamenteuses avec leur source (593 passages, 39 DCI) ; moteur de chaînes multi-étapes sur le graphe (7/9 tests) ; contrôle de la réponse du LLM (13/13 tests) | Terminée  |
+| Semaine 4 | Raisonnement : règles de sécurité R1–R8 ; extraction des interactions médicamenteuses avec leur source (782 passages, 39 DCI) ; moteur de chaînes multi-étapes sur le graphe (9/9 tests) ; contrôle de la réponse du LLM (13/13 tests) | Terminée  |
+| Semaine 5 | Traces structurées & explicabilité sur le graphe ([`traces_exemples.md`](docs/evaluation/semaine%205/traces_exemples.md)) ; évaluation Q1–Q30 configuration C ([`eval_q1_q30.md`](docs/evaluation/semaine%205/eval_q1_q30.md)) | En cours |
 
 ### Semaine 1 — Préparation du corpus
 
@@ -233,9 +234,11 @@ Pour chaque ligne du CSV : le passage, la ligne qui nomme l'interactant (`preuve
 | Indicateur | Valeur |
 |---|---|
 | Lignes extraites | 782 (91 fichiers sources, 39 DCI) |
-| Lignes avec interactant identifié | 714 (`verifie_litteral = oui` pour 709 lignes) |
-| Lignes sans interactant identifié | 68 |
-| Lignes validées dans `interactions_tous.csv` | 0 : les 782 lignes sont encore `a_reviser` (lots manuels dans `docs/evaluation/semaine 5/`) |
+| Lignes extraites | 782 (91 fichiers sources, 39 DCI) |
+| Lignes avec interactant identifié | 714 (68 sans interactant à compléter manuellement) |
+| Arêtes candidates vérifiées littéralement (`verifie_litteral = oui`) | 709 (RCP : 439, notices : 146, autres documents : 124) |
+| Lignes validées dans `interactions_tous.csv` | 0 : les 782 lignes sont `a_reviser` (lots manuels dans `docs/evaluation/semaine 5/`) |
+| Niveaux des 709 arêtes candidates | mentionnée 402, précaution d'emploi 114, à prendre en compte 89, association déconseillée 83, contre-indication 21 |
 
 #### Chaînes multi-étapes sur le graphe
 
@@ -245,8 +248,8 @@ Le graphe MIPH compte **759 nœuds** et **3 258 arêtes**. Couche interactions :
 |---|---|---|
 | T1 | COZZAR → losartan → C09CA01 → Antihypertenseurs (2 sauts) | PASS |
 | T2, T3 | Équivalents de même DCI et même dosage (ACNESTOP, AMLOR 5 mg) | PASS |
-| T4 | BIOFENAC FAST + ASPIRINE CARDIO (3/4 sauts, conflit de sources conservé) | PASS |
-| T5 | ALDACTONE + ASPIRINE CARDIO | PASS |
+| T4 | BIOFENAC FAST + ASPIRINE CARDIO (3–4 sauts, conflit conservé selon la dose) | PASS |
+| T5 | ALDACTONE + ASPIRINE CARDIO (3 sauts, `précaution d'emploi`, `a_verifier`) | PASS |
 | T6 | ALDACTONE + COVERSYL via le préfixe ATC C09AA (4 sauts, conflit de sources conservé) | PASS |
 | T7 | COZZAR + sacubitril : abstention (R5) | PASS |
 | T8 | ALDACTONE + ASPIRINE CARDIO en `confirmed_only` : aucune ligne `a_reviser` présentée comme fait (R8) | PASS |
@@ -255,14 +258,18 @@ Le graphe MIPH compte **759 nœuds** et **3 258 arêtes**. Couche interactions :
 #### Règles de sécurité, outil de vérification et LLM
 
 - [`llm_securite_report.md`](docs/evaluation/semaine%204/llm_securite_report.md) : garde-fous avant LLM 5/5, injection graphe + R1–R8 dans le prompt (Groq `openai/gpt-oss-120b`) 5/5, contrôle après génération (source, niveau, R5/R8) 3/3.
-- `src/interface_web.py` intègre désormais `src/pipeline_securite_llm.py` et `src/graph_reasoning.py` (mode `confirmed_only` / `audit_candidates`, graphe multi-étapes et garde-fous).
-- `src/verifier_interactions.py` (Semaine 5) : outil de vérification autonome interrogeant uniquement les relations confirmées (affiche `passage`, `page`, `niveau`, `date_source`, `fichier`, ou s'abstient en l'absence de preuve confirmée).
+- `src/interface_web.py` intègre `src/pipeline_securite_llm.py` et `src/graph_reasoning.py` (modes `confirmed_only` / `audit_candidates`, chaînes multi-étapes, conflits, sources, preuves littérales et garde-fous).
+- `src/verifier_interactions.py` (Semaine 5) : outil de vérification autonome interrogeant uniquement les relations confirmées (`statut_revision = valide`, `verifie_litteral = oui` ; affiche `passage`, `page`, `niveau`, `date_source`, `fichier`, ou s'abstient en l'absence de preuve confirmée).
+- [`traces_exemples.md`](docs/evaluation/semaine%205/traces_exemples.md) (Semaine 5) : format de trace structurée et 3 exemples réels exécutés sur `MoteurGraphe` avec sources, dates/versions et statuts de validation.
 
 #### Limites actuelles
 
-- **Interactant** : 68 lignes sur 782 ont encore un `interactant` vide.
-- **Validation humaine** : tant que les lots validés manuellement ne sont pas reportés en `statut_revision = valide` dans `interactions_tous.csv`, le mode strict `confirmed_only` renvoie 0 arête d'interaction (conformément à R8).
-- **Sources incomplètes** : sur 782 lignes, 140 n'ont pas de date de source, 212 pas d'URL et 213 pas de date de consultation.
+- **Interactant** : 68 lignes sur 782 ont encore un `interactant` vide ; 73 lignes au total sont écartées en mode `audit_candidates`.
+- **Validation humaine (R8)** : tant que les lots validés manuellement ne sont pas reportés en `statut_revision = valide` dans `interactions_tous.csv`, le mode strict `confirmed_only` renvoie 0 arête d'interaction.
+- **Vérification littérale** : `verifie_litteral = oui` signifie que la preuve est copiée du passage, pas qu'une personne l'a relue.
+- **Effet** : le champ `effet` regroupe les phrases du passage qui contiennent un mot d'effet ; quand un passage cite plusieurs médicaments, l'effet peut concerner un autre interactant. Il ne doit pas être lu comme un fait par médicament.
+- **Sources incomplètes (R6)** : sur 782 lignes, 140 n'ont pas de date de source, 212 pas d'URL et 213 pas de date de consultation (signalées « non précisée » conformément à R6).
+- **Niveau `mentionnée` (R4)** : attribué à 402 des 709 arêtes candidates, alors que R4 demande une validation humaine avant ce classement (`niveau_effectif = non précisé (mentionnée sans libellé explicite)` lorsque `niveau_source` est absent).
 - **Couverture** : `hydrochlorothiazide` n'a aucun RCP ni notice dans le corpus.
 
 ## Documentation
@@ -302,15 +309,22 @@ Le graphe MIPH compte **759 nœuds** et **3 258 arêtes**. Couche interactions :
 - [Semaine 3 — Relations avec leur source (CSV)](data/knowledge_graph/relations_graph.csv)
 - [Semaine 3 — Graphe (GraphML)](data/knowledge_graph/knowledge_graph.graphml)
 
-### 7. Raisonnement, interactions et Semaine 5
+### 7. Raisonnement et interactions (Semaine 4)
 
 - [Semaine 4 — Règles de sécurité R1–R8](docs/evaluation/semaine%204/regles_securite.md)
 - [Semaine 4 — Passages candidats d'interactions (CSV)](docs/evaluation/semaine%204/interactions_tous.csv)
 - [Semaine 4 — Cas de test des chaînes multi-étapes (JSON)](docs/evaluation/semaine%204/graph_queries_tests.json)
 - [Semaine 4 — Rapport des chaînes multi-étapes sur le graphe](docs/evaluation/semaine%204/graph_chains_report.md)
 - [Semaine 4 — Rapport règles de sécurité + graphe + LLM](docs/evaluation/semaine%204/llm_securite_report.md)
+
+### 8. Traces, explicabilité, vérification et évaluation finale (Semaine 5)
+
+- [Semaine 5 — Traces structurées et exemples de requêtes sur le graphe](docs/evaluation/semaine%205/traces_exemples.md)
 - [Semaine 5 — Rapport d'audit et de chiffres unifiés](docs/evaluation/semaine%205/rapport_chiffres_unifie.md)
 - [Semaine 5 — Exemples de l'outil de vérification confirmée](docs/evaluation/semaine%205/outil_verification_exemples.md)
+- [Semaine 5 — Relations confirmées d'exemple (CSV)](docs/evaluation/semaine%205/exemples_relations_confirmees.csv)
+- [Semaine 5 — Évaluation Q1–Q30 configuration C](docs/evaluation/semaine%205/eval_q1_q30.md)
+- [Semaine 5 — Validation lot 2](docs/evaluation/semaine%205/validation_lot2.csv)
 
 ## Équipe
 - Lyna Anfel BELKHAIRI
