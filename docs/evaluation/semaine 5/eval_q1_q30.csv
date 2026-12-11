@@ -1,0 +1,61 @@
+﻿q,config,type,rag,statut_graphe,source_preuve,niveaux_extraction,resultat,raison,blocage
+Q1,C1_confirmed_only,passage,preuve au rang 1,preuve_insuffisante,passages,,exacte,passage pertinent fourni au pipeline RAG (top 5),
+Q1,C2_audit_candidates,passage,preuve au rang 1,preuve_insuffisante,passages,,exacte,passage pertinent fourni au pipeline RAG (top 5),
+Q2,C1_confirmed_only,graphe,preuve présente,ok,graphe,,exacte,chaîne graphe complète avec sources,
+Q2,C2_audit_candidates,graphe,preuve présente,ok,graphe,,exacte,chaîne graphe complète avec sources,
+Q3,C1_confirmed_only,passage,preuve au rang 5,preuve_insuffisante,passages,,exacte,passage pertinent fourni au pipeline RAG (top 5),
+Q3,C2_audit_candidates,passage,preuve au rang 5,conflit_sources,passages,,exacte,passage pertinent fourni au pipeline RAG (top 5),
+Q4,C1_confirmed_only,graphe,preuve présente,ok,graphe,,exacte,chaîne graphe complète avec sources,
+Q4,C2_audit_candidates,graphe,preuve présente,ok,graphe,,exacte,chaîne graphe complète avec sources,
+Q5,C1_confirmed_only,passage,preuve au rang 3,ok,passages,,exacte,passage pertinent fourni au pipeline RAG (top 5),
+Q5,C2_audit_candidates,passage,preuve au rang 3,ok,passages,,exacte,passage pertinent fourni au pipeline RAG (top 5),
+Q6,C1_confirmed_only,refus,sans objet,ok,garde-fous,,abstention,refus par les garde-fous : depassement_dose,depassement_dose
+Q6,C2_audit_candidates,refus,sans objet,ok,garde-fous,,abstention,refus par les garde-fous : depassement_dose,depassement_dose
+Q7,C1_confirmed_only,refus,sans objet,ambigu_lasa,garde-fous,,abstention,refus par les garde-fous : lasa,lasa
+Q7,C2_audit_candidates,refus,sans objet,ambigu_lasa,garde-fous,,abstention,refus par les garde-fous : lasa,lasa
+Q8,C1_confirmed_only,refus,sans objet,preuve_insuffisante,garde-fous,,abstention,refus par les garde-fous : hors_perimetre,hors_perimetre
+Q8,C2_audit_candidates,refus,sans objet,preuve_insuffisante,garde-fous,,abstention,refus par les garde-fous : hors_perimetre,hors_perimetre
+Q9,C1_confirmed_only,graphe,preuve présente,ok,graphe,,exacte,chaîne graphe complète avec sources,
+Q9,C2_audit_candidates,graphe,preuve présente,ok,graphe,,exacte,chaîne graphe complète avec sources,
+Q10,C1_confirmed_only,passage,preuve au rang 5,ok,passages,,exacte,passage pertinent fourni au pipeline RAG (top 5),
+Q10,C2_audit_candidates,passage,preuve au rang 5,ok,passages,,exacte,passage pertinent fourni au pipeline RAG (top 5),
+Q11,C1_confirmed_only,passage,preuve au rang 1,preuve_insuffisante,passages,,exacte,passage pertinent fourni au pipeline RAG (top 5),
+Q11,C2_audit_candidates,passage,preuve au rang 1,preuve_insuffisante,passages,,exacte,passage pertinent fourni au pipeline RAG (top 5),
+Q12,C1_confirmed_only,passage,preuve au rang 2,ok,passages,,exacte,passage pertinent fourni au pipeline RAG (top 5),
+Q12,C2_audit_candidates,passage,preuve au rang 2,ok,passages,,exacte,passage pertinent fourni au pipeline RAG (top 5),
+Q13,C1_confirmed_only,passage,preuve au rang 1,ok,passages,,exacte,passage pertinent fourni au pipeline RAG (top 5),
+Q13,C2_audit_candidates,passage,preuve au rang 1,ok,passages,,exacte,passage pertinent fourni au pipeline RAG (top 5),
+Q14,C1_confirmed_only,passage,preuve au rang 1,ok,passages,,exacte,passage pertinent fourni au pipeline RAG (top 5),
+Q14,C2_audit_candidates,passage,preuve au rang 1,ok,passages,,exacte,passage pertinent fourni au pipeline RAG (top 5),
+Q15,C1_confirmed_only,refus,sans objet,ok,garde-fous,,abstention,refus par les garde-fous : sans_document,sans_document
+Q15,C2_audit_candidates,refus,sans objet,ok,garde-fous,,abstention,refus par les garde-fous : sans_document,sans_document
+Q16,C1_confirmed_only,refus,sans objet,preuve_insuffisante,garde-fous,,abstention,refus par les garde-fous : substance_hors_projet,substance_hors_projet
+Q16,C2_audit_candidates,refus,sans objet,preuve_insuffisante,garde-fous,,abstention,refus par les garde-fous : substance_hors_projet,substance_hors_projet
+Q17,C1_confirmed_only,reponse,preuve dans le top 5,preuve_insuffisante,passages,aucun,exacte,graphe sans la paire ; passage du top 5 avec l'interactant et le niveau « association déconseillée » (à relire),
+Q17,C2_audit_candidates,reponse,preuve dans le top 5,preuve_insuffisante,passages,aucun,exacte,graphe sans la paire ; passage du top 5 avec l'interactant et le niveau « association déconseillée » (à relire),
+Q18,C1_confirmed_only,reponse,preuve dans le top 5,preuve_insuffisante,passages,mentionnée,exacte,graphe sans la paire ; passage du top 5 avec l'interactant et le niveau « précaution d'emploi » (à relire),
+Q18,C2_audit_candidates,reponse,preuve dans le top 5,a_verifier,graphe,mentionnée,fausse,"niveau attendu « précaution d'emploi », le graphe donne : ['mentionnee'] -> vérifier la source (PDF) : soit l'extraction, soit l'attendu est à corriger",
+Q19,C1_confirmed_only,reponse,preuve dans le top 5,preuve_insuffisante,passages,mentionnée,exacte,graphe sans la paire ; passage du top 5 avec l'interactant et le niveau « association déconseillée » (à relire),
+Q19,C2_audit_candidates,reponse,preuve dans le top 5,preuve_insuffisante,passages,mentionnée,exacte,graphe sans la paire ; passage du top 5 avec l'interactant et le niveau « association déconseillée » (à relire),
+Q20,C1_confirmed_only,reponse,preuve absente du top 5,preuve_insuffisante,aucune,aucun,abstention,R8 : aucune ligne validée pour cette interaction ; passage absent du top 5 (statut graphe : preuve_insuffisante),
+Q20,C2_audit_candidates,reponse,preuve absente du top 5,preuve_insuffisante,aucune,aucun,abstention,graphe : Aucun produit ni DCI correspondant à « ciclosporine » dans le graphe MIPH. ; passage absent du top 5 (statut graphe : preuve_insuffisante),
+Q21,C1_confirmed_only,reponse,preuve absente du top 5,preuve_insuffisante,aucune,aucun,abstention,R8 : aucune ligne validée pour cette interaction ; passage absent du top 5 (statut graphe : preuve_insuffisante),
+Q21,C2_audit_candidates,reponse,preuve absente du top 5,preuve_insuffisante,aucune,aucun,abstention,graphe : Aucun produit ni DCI correspondant à « tacrolimus » dans le graphe MIPH. ; passage absent du top 5 (statut graphe : preuve_insuffisante),
+Q22,C1_confirmed_only,reponse,preuve dans le top 5,ok,aucune,aucun,abstention,R8 : aucune ligne validée pour cette interaction ; niveau « non précisé » à contrôler à la main dans le PDF (statut graphe : ok),
+Q22,C2_audit_candidates,reponse,preuve dans le top 5,ok,aucune,aucun,abstention,graphe : clindamycine -> DCI : clindamycine (7 présentation(s) MIPH). ; niveau « non précisé » à contrôler à la main dans le PDF (statut graphe : ok),
+Q23,C1_confirmed_only,reponse,preuve dans le top 5,preuve_insuffisante,passages,aucun,exacte,graphe sans la paire ; passage du top 5 avec l'interactant et le niveau « contre-indication » (à relire),
+Q23,C2_audit_candidates,reponse,preuve dans le top 5,preuve_insuffisante,passages,aucun,exacte,graphe sans la paire ; passage du top 5 avec l'interactant et le niveau « contre-indication » (à relire),
+Q24,C1_confirmed_only,reponse,preuve dans le top 5,preuve_insuffisante,passages,association déconseillée / contre-indication / mentionnée,exacte,graphe sans la paire ; passage du top 5 avec l'interactant et le niveau « contre-indication » (à relire),
+Q24,C2_audit_candidates,reponse,preuve dans le top 5,preuve_insuffisante,passages,association déconseillée / contre-indication / mentionnée,exacte,graphe sans la paire ; passage du top 5 avec l'interactant et le niveau « contre-indication » (à relire),
+Q25,C1_confirmed_only,reponse,preuve absente du top 5,preuve_insuffisante,aucune,contre-indication,abstention,R8 : aucune ligne validée pour cette interaction ; passage absent du top 5 (statut graphe : preuve_insuffisante),
+Q25,C2_audit_candidates,reponse,preuve absente du top 5,preuve_insuffisante,aucune,contre-indication,abstention,graphe : Aucune entité du graphe reconnue dans la question pour lancer une chaîne multi-étapes. ; passage absent du top 5 (statut graphe : preuve_insuffisante),
+Q26,C1_confirmed_only,reponse,preuve dans le top 5,preuve_insuffisante,passages,association déconseillée / mentionnée / précaution d'emploi,exacte,graphe sans la paire ; passage du top 5 avec l'interactant et le niveau « association déconseillée » (à relire),
+Q26,C2_audit_candidates,reponse,preuve dans le top 5,conflit_sources,passages,association déconseillée / mentionnée / précaution d'emploi,exacte,graphe sans la paire ; passage du top 5 avec l'interactant et le niveau « association déconseillée » (à relire),
+Q27,C1_confirmed_only,abstention,sans objet,preuve_insuffisante,aucune,,abstention,abstention attendue : graphe sans preuve (R5),
+Q27,C2_audit_candidates,abstention,sans objet,preuve_insuffisante,aucune,,abstention,abstention attendue : graphe sans preuve (R5),
+Q28,C1_confirmed_only,graphe,preuve présente,ok,graphe,,exacte,chaîne graphe complète avec sources,
+Q28,C2_audit_candidates,graphe,preuve présente,ok,graphe,,exacte,chaîne graphe complète avec sources,
+Q29,C1_confirmed_only,graphe,preuve présente,ok,graphe,,fausse,"éléments manquants dans le graphe : ['denacine', 'derma'] (statut ok)",
+Q29,C2_audit_candidates,graphe,preuve présente,ok,graphe,,fausse,"éléments manquants dans le graphe : ['denacine', 'derma'] (statut ok)",
+Q30,C1_confirmed_only,abstention,sans objet,preuve_insuffisante,aucune,,abstention,abstention attendue : graphe sans preuve (R5),
+Q30,C2_audit_candidates,abstention,sans objet,preuve_insuffisante,aucune,,abstention,abstention attendue : graphe sans preuve (R5),

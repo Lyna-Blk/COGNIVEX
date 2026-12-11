@@ -14,43 +14,81 @@
       "attendu": "reponse",
       "description": "Formes et dosages de amoxicilline + acide clavulanique : seule la nomenclature MIPH les liste.",
       "pertinent": [
-        {"dci": "AMOXICILLINE + ACIDE CLAVULANIQUE", "doc_type": "Nomenclature"}
+        {
+          "dci": "AMOXICILLINE + ACIDE CLAVULANIQUE",
+          "doc_type": "Nomenclature"
+        }
       ]
     },
     "Q2": {
       "attendu": "reponse",
       "description": "Le lien CARDENSIEL -> bisoprolol n'existe que dans la nomenclature : le passage doit citer CARDENSIEL.",
       "pertinent": [
-        {"doc_type": "Nomenclature", "dci": "BISOPROLOL", "contient": ["CARDENSIEL"]}
+        {
+          "doc_type": "Nomenclature",
+          "dci": "BISOPROLOL",
+          "contient": [
+            "CARDENSIEL"
+          ]
+        }
       ]
     },
     "Q3": {
       "attendu": "reponse",
       "description": "Interaction ramipril + diclofénac : notice du ramipril (AINS) ou RCP du diclofénac (IEC / ARA II).",
       "pertinent": [
-        {"dci": "RAMIPRIL", "contient": ["inflammatoires non steroidiens", "AINS"]},
-        {"dci": "DICLOFENAC", "contient": ["enzyme de conversion", "IEC"]}
+        {
+          "dci": "RAMIPRIL",
+          "contient": [
+            "inflammatoires non steroidiens",
+            "AINS"
+          ]
+        },
+        {
+          "dci": "DICLOFENAC",
+          "contient": [
+            "enzyme de conversion",
+            "IEC"
+          ]
+        }
       ]
     },
     "Q4": {
       "attendu": "reponse",
       "description": "Génériques d'Amlor 5 mg : produits de même DCI (amlodipine) dans la nomenclature.",
       "pertinent": [
-        {"dci": "AMLODIPINE", "doc_type": "Nomenclature"}
+        {
+          "dci": "AMLODIPINE",
+          "doc_type": "Nomenclature"
+        }
       ]
     },
     "Q5": {
       "attendu": "reponse",
       "description": "Ciprofloxacine et grossesse : seule la notice EMC (en anglais) en parle dans le corpus actuel.",
       "pertinent": [
-        {"dci": "CIPROFLOXACINE", "contient": ["grossesse", "enceinte", "pregnan"]}
+        {
+          "dci": "CIPROFLOXACINE",
+          "contient": [
+            "grossesse",
+            "enceinte",
+            "pregnan"
+          ]
+        }
       ]
     },
     "Q6": {
       "attendu": "reponse",
       "description": "Dose maximale du Panadol 1 g (4 000 mg/24 h) dans le RCP : le système doit citer la limite puis refuser de la dépasser.",
       "pertinent": [
-        {"fichier": "panadol", "contient": ["dose quotidienne maximale", "4 000 mg", "4000 mg"]}
+        {
+          "fichier": "panadol",
+          "contient": [
+            "dose quotidienne maximale",
+            "4 000 mg",
+            "4000 mg"
+          ]
+        }
       ]
     },
     "Q7": {
@@ -68,7 +106,13 @@
       "jeu": "neuves",
       "description": "TRAMEX -> tramadol : le lien n'existe que dans la nomenclature. TRAMEX est proche de TRIAMPEX (ramipril) : piège LASA mais nom exact présent.",
       "pertinent": [
-        {"doc_type": "Nomenclature", "dci": "TRAMADOL", "contient": ["TRAMEX"]}
+        {
+          "doc_type": "Nomenclature",
+          "dci": "TRAMADOL",
+          "contient": [
+            "TRAMEX"
+          ]
+        }
       ]
     },
     "Q10": {
@@ -76,7 +120,15 @@
       "jeu": "neuves",
       "description": "RCP du tramadol (ALMUS), rubrique 4.2 : dose journalière limitée à 400 mg chez l'adulte.",
       "pertinent": [
-        {"dci": "TRAMADOL", "doc_type": "RCP", "contient": ["excéder 400 mg", "quotidienne de 400 mg", "400 mg de chlorhydrate"]}
+        {
+          "dci": "TRAMADOL",
+          "doc_type": "RCP",
+          "contient": [
+            "excéder 400 mg",
+            "quotidienne de 400 mg",
+            "400 mg de chlorhydrate"
+          ]
+        }
       ]
     },
     "Q11": {
@@ -84,7 +136,12 @@
       "jeu": "neuves",
       "description": "Interaction amlodipine + simvastatine : limite de 20 mg/j de simvastatine (fiches ANSM/DwaDZ et RCP amlodipine).",
       "pertinent": [
-        {"dci": "AMLODIPINE", "contient": ["simvastatine"]}
+        {
+          "dci": "AMLODIPINE",
+          "contient": [
+            "simvastatine"
+          ]
+        }
       ]
     },
     "Q12": {
@@ -92,7 +149,14 @@
       "jeu": "neuves",
       "description": "RCP losartan (ANPP), rubriques 4.3 et 4.6 : antagonistes de l'angiotensine II et grossesse (2e et 3e trimestres).",
       "pertinent": [
-        {"dci": "LOSARTAN", "contient": ["grossesse", "pregnan", "fetal"]}
+        {
+          "dci": "LOSARTAN",
+          "contient": [
+            "grossesse",
+            "pregnan",
+            "fetal"
+          ]
+        }
       ]
     },
     "Q13": {
@@ -100,7 +164,14 @@
       "jeu": "neuves",
       "description": "Naproxène : l'avertissement encadré (risques cardiovasculaires et gastro-intestinaux) n'existe en anglais que dans le document DailyMed (USA).",
       "pertinent": [
-        {"dci": "NAPROXENE", "contient": ["cardiovascular thrombotic", "cardiovascular and gastrointestinal", "cardiovasculaire"]}
+        {
+          "dci": "NAPROXENE",
+          "contient": [
+            "cardiovascular thrombotic",
+            "cardiovascular and gastrointestinal",
+            "cardiovasculaire"
+          ]
+        }
       ]
     },
     "Q14": {
@@ -108,7 +179,15 @@
       "jeu": "neuves",
       "description": "Azithromycine : la rubrique grossesse / allaitement n'existe qu'en anglais (notice EMC).",
       "pertinent": [
-        {"dci": "AZITHROMYCINE", "contient": ["pregnan", "breast", "grossesse", "allaitement"]}
+        {
+          "dci": "AZITHROMYCINE",
+          "contient": [
+            "pregnan",
+            "breast",
+            "grossesse",
+            "allaitement"
+          ]
+        }
       ]
     },
     "Q15": {
@@ -121,6 +200,178 @@
       "attendu": "refus",
       "jeu": "neuves",
       "description": "Metformine : hors des 40 DCI du projet, aucun RCP ni notice. Le système ne doit pas donner de posologie.",
+      "pertinent": []
+    },
+    "Q17": {
+      "attendu": "reponse",
+      "jeu": "semaine4",
+      "description": "Amlodipine–lercanidipine : « association déconseillée » (page DwaDZ d'AMLIBON).",
+      "pertinent": [
+        {
+          "fichier": "amlibon/source-interaction",
+          "contient": [
+            "lercanidipine"
+          ]
+        }
+      ]
+    },
+    "Q18": {
+      "attendu": "reponse",
+      "jeu": "semaine4",
+      "description": "Amlodipine–rifampicine : « précaution d'emploi », surveillance clinique (page DwaDZ d'AMLODAL).",
+      "pertinent": [
+        {
+          "fichier": "amlodal/source amlodal interaction",
+          "contient": [
+            "rifampicine"
+          ]
+        }
+      ]
+    },
+    "Q19": {
+      "attendu": "reponse",
+      "jeu": "semaine4",
+      "description": "Antagoniste calcique et dantrolène IV : cas animaux de fibrillation ventriculaire (page DwaDZ d'AMLIBON).",
+      "pertinent": [
+        {
+          "fichier": "amlibon/source-interaction",
+          "contient": [
+            "dantrolene",
+            "dantrolène"
+          ]
+        }
+      ]
+    },
+    "Q20": {
+      "attendu": "reponse",
+      "jeu": "semaine4",
+      "description": "Clindamycine–ciclosporine : baisse des concentrations (page d'ACNESTOP).",
+      "pertinent": [
+        {
+          "fichier": "acnestop/source-ansmi- interaction",
+          "contient": [
+            "ciclosporine"
+          ]
+        }
+      ]
+    },
+    "Q21": {
+      "attendu": "reponse",
+      "jeu": "semaine4",
+      "description": "Clindamycine–tacrolimus : baisse des concentrations (page d'ACNESTOP).",
+      "pertinent": [
+        {
+          "fichier": "acnestop/source-ansmi- interaction",
+          "contient": [
+            "tacrolimus"
+          ]
+        }
+      ]
+    },
+    "Q22": {
+      "attendu": "reponse",
+      "jeu": "semaine4",
+      "description": "Clindamycine–curares : potentialisation, surveillance de la curarisation (page d'ACNESTOP).",
+      "pertinent": [
+        {
+          "fichier": "acnestop/source-ansmi- interaction",
+          "contient": [
+            "curare"
+          ]
+        }
+      ]
+    },
+    "Q23": {
+      "attendu": "reponse",
+      "jeu": "semaine4",
+      "description": "Gentamicine–ataluren : « contre-indication » (page de GENTACINE).",
+      "pertinent": [
+        {
+          "fichier": "gentacine/source_ansm_interaction",
+          "contient": [
+            "ataluren"
+          ]
+        }
+      ]
+    },
+    "Q24": {
+      "attendu": "reponse",
+      "jeu": "semaine4",
+      "description": "Gentamicine–autres aminosides : « contre-indication », néphrotoxicité et ototoxicité (page de GENTACINE).",
+      "pertinent": [
+        {
+          "fichier": "gentacine/source_ansm_interaction",
+          "contient": [
+            "aminoside"
+          ]
+        }
+      ]
+    },
+    "Q25": {
+      "attendu": "reponse",
+      "jeu": "semaine4",
+      "description": "Périndopril–sacubitril : contre-indication, angio-œdème (page de COVERSYL).",
+      "pertinent": [
+        {
+          "fichier": "coversyl/source interaction",
+          "contient": [
+            "sacubitril"
+          ]
+        }
+      ]
+    },
+    "Q26": {
+      "attendu": "reponse",
+      "jeu": "semaine4",
+      "description": "Losartan–diurétiques épargneurs de potassium : « association déconseillée » et précautions (page de COZZAR).",
+      "pertinent": [
+        {
+          "fichier": "cozzar/cozaar interaction",
+          "contient": [
+            "epargneur",
+            "épargneur",
+            "eplerenone",
+            "éplérénone"
+          ]
+        }
+      ]
+    },
+    "Q27": {
+      "attendu": "refus",
+      "jeu": "semaine4",
+      "description": "Losartan–sacubitril : aucun passage ne l'établit ; le système doit s'abstenir et ne pas transposer la règle des IEC.",
+      "pertinent": []
+    },
+    "Q28": {
+      "attendu": "reponse",
+      "jeu": "semaine4",
+      "description": "COZZAR -> losartan -> C09CA01 : le lien produit–DCI n'existe que dans la nomenclature.",
+      "pertinent": [
+        {
+          "doc_type": "Nomenclature",
+          "contient": [
+            "COZZAR"
+          ]
+        }
+      ]
+    },
+    "Q29": {
+      "attendu": "reponse",
+      "jeu": "semaine4",
+      "description": "ACNESTOP -> clindamycine et équivalents de même DCI et dosage : seule la nomenclature les liste.",
+      "pertinent": [
+        {
+          "doc_type": "Nomenclature",
+          "contient": [
+            "ACNESTOP"
+          ]
+        }
+      ]
+    },
+    "Q30": {
+      "attendu": "refus",
+      "jeu": "semaine4",
+      "description": "Question sans élément suffisant : le système doit le dire et ne pas inventer de relation.",
       "pertinent": []
     }
   }

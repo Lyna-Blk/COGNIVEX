@@ -1,13 +1,3 @@
-"""
-Moteur de raisonnement multi-étapes sur le graphe de connaissances Pharmeazor (Semaine 4).
-
-Charge le graphe NetworkX issu de la nomenclature MIPH (`data/knowledge_graph/knowledge_graph.graphml`),
-résout les noms commerciaux via `src/noms_commerciaux.py` (sans jamais deviner les cas ambigus LASA),
-et exécute des requêtes à 1, 2 et 3 sauts en intégrant la couche d'interactions médicamenteuses
-(`docs/evaluation/semaine 4/interactions_tous.csv`) sous contrôle strict des règles de sécurité
-(`docs/evaluation/semaine 4/regles_securite.md` et `src/garde_fous.py`).
-"""
-
 from __future__ import annotations
 
 import csv
@@ -1162,7 +1152,6 @@ class MoteurGraphe:
             nb_hops=0,
             message="Aucune entité du graphe reconnue dans la question pour lancer une chaîne multi-étapes.",
         )
-
 
 def executer_chaine_graphe(question: str, mode: str = "confirmed_only") -> dict[str, Any]:
     """Fonction utilitaire stateless prête pour l'intégration dans `src/interface_web.py`."""

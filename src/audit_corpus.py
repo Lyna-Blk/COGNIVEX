@@ -1,20 +1,3 @@
-"""
-audit_corpus.py
----------------
-Audits every file inside data/corpus/ for RAG-ingestion quality:
-
-1. PDF extractability  - real text vs. scanned image-only PDF
-2. Character count     - flags empty / near-empty documents
-3. Corruption check    - catches unreadable / malformed PDFs
-4. Duplicate detection - SHA-256 hash + size across all folders
-5. Noise artifacts     - detects repeated headers/footers, very short pages
-
-Outputs
-- Live progress to stdout
-- data/processed/corpus_audit_report.json   (machine-readable)
-- data/processed/corpus_audit_report.txt    (human-readable summary)
-"""
-
 import os
 import sys
 import json
