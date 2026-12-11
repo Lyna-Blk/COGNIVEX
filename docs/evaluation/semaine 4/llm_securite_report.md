@@ -28,6 +28,6 @@ Généré par [`src/eval_llm_securite.py`](../../../src/eval_llm_securite.py) à
 
 | Test | Détail | Résultat |
 |---|---|---|
-| `POST1_DETECTION_ET_COMPLETION_SOURCE` | manques détectés=2 | **PASS** |
+| `POST1_DETECTION_ET_COMPLETION_SOURCE` | manques détectés=3 | **PASS** |
 | `POST2_VALIDATION_REPONSE_CONFORME` | conforme=True | **PASS** |
 | `POST3_DETECTION_VIOLATION_R5` | abstention_respectee=False | **PASS** |

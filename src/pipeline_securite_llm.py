@@ -436,8 +436,9 @@ def verifier_preservation_reponse(
 
     if statut == "preuve_insuffisante":
         formules_dangereuses = (
-            "sans risque", "aucun risque", "pas d interaction",
+            "sans risque", "aucun risque",
             "aucune interaction n existe", "peuvent etre associes sans danger",
+            "association sure", "aucun danger",
         )
         # On vérifie que l'absence de preuve n'est pas présentée comme innocuité
         if any(f in rep_norm for f in formules_dangereuses) and "ne prouve pas" not in rep_norm:

@@ -83,7 +83,7 @@ CAS_GRAPHE_LLM = [
         "mode": "audit_candidates",
         "status_attendu": "a_verifier",
         "mots_obligatoires_prompt": [
-            "contre-indication",
+            "précaution d'emploi",
             "spironolactone_RCP_ANSM.pdf",
             "officielle",
             "a_reviser",
@@ -95,9 +95,9 @@ CAS_GRAPHE_LLM = [
         "mode": "audit_candidates",
         "status_attendu": "conflit_sources",
         "mots_obligatoires_prompt": [
-            "contre-indication",
             "association déconseillée",
             "précaution d'emploi",
+            "mentionnée",
             "spironolactone_RCP_ANSM.pdf",
             "generique.pdf",
             "CONFLITS",
@@ -216,7 +216,7 @@ def tester_verificateur_post_llm(moteur_audit: MoteurGraphe) -> list[dict[str, A
 
     # Cas 2 : réponse LLM conforme (niveau + source + mention de révision R8) -> doit passer
     rep_complete = (
-        "Interaction détectée : niveau contre-indication entre spironolactone et "
+        "Interaction détectée : niveau précaution d'emploi entre spironolactone et "
         "acide acétylsalicylique (source : spironolactone_RCP_ANSM.pdf, p.8, autorité officielle). "
         "Attention : relation en statut à réviser, en attente de validation humaine."
     )

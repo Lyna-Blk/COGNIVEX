@@ -241,16 +241,16 @@ if lancer:
 
     extension = etendre_question(question, table)
     if extension.get("proches"):
-       st.warning(
-        "Le nom du médicament est ambigu. Vérifie son orthographe "
-        "sur la boîte ou demande conseil à un pharmacien."
-    )
-    for candidat in extension["proches"]:
-        st.write(
-            f"- {candidat['mot']} ressemble à {candidat['proche_de']} "
-            f"(DCI : {candidat['dci']})."
+        st.warning(
+            "Le nom du médicament est ambigu. Vérifie son orthographe "
+            "sur la boîte ou demande conseil à un pharmacien."
         )
-    st.stop()
+        for candidat in extension["proches"]:
+            st.write(
+                f"- {candidat['mot']} ressemble à {candidat['proche_de']} "
+                f"(DCI : {candidat['dci']})."
+            )
+        st.stop()
 
     requetes = construire_requetes(
         extension["question_etendue"],

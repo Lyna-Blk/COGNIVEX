@@ -107,19 +107,21 @@ python src/tableau_provenance.py
 
 #### Résultats — comparaison des trois découpages
 
-Chiffres recalculés à partir des fichiers `data/processed/chunks_exp*.jsonl`. Pour chaque découpage, le nombre d'embeddings et le nombre de vecteurs ChromaDB sont égaux au nombre de chunks.
+Chiffres recalculés à partir des fichiers finaux `data/processed/chunks_exp*.jsonl` (via `rag_config.charger_chunks()`) et `data/processed/embeddings/embeddings_exp*.npy`. Pour chaque découpage, le nombre d'embeddings est égal au nombre de chunks.
 
-| Expérience | Taille / chevauchement | Chunks | Embeddings | Vecteurs ChromaDB | Longueur moyenne (mots) | Min–max (mots) |
-|---|---|---:|---:|---:|---:|---:|
-| 1 | 120 / 20 | 5 615 | 5 615 | 5 615 | 98,5 | 2–120 |
-| 2 | 240 / 40 | 3 333 | 3 333 | 3 333 | 159,5 | 2–240 |
-| 3 | 500 / 75 | 2 282 | 2 282 | 2 282 | 216,7 | 2–500 |
+| Expérience | Taille / chevauchement | Chunks | Embeddings | Longueur moyenne (mots) | Min–max (mots) |
+|---|---|---:|---:|---:|---:|
+| 1 | 120 / 20 | 5 286 | 5 286 | 98,3 | 2–120 |
+| 2 | 240 / 40 | 3 159 | 3 159 | 158,3 | 2–240 |
+| 3 | 500 / 75 | 2 171 | 2 171 | 214,5 | 2–500 |
 
-Les chunks couvrent 40 DCI et 152 fichiers sources.
+Les chunks couvrent 40 DCI et 153 fichiers sources.
 
 #### Résultats — Hit@3 par passage
 
-Le critère est le **passage de référence** (et non la DCI) : un passage est pertinent s'il correspond à une entrée de `references_hit_at_3.json`. Les 16 questions comprennent les 8 questions initiales (Q1–Q8) et 8 questions neuves (Q9–Q16). Les 4 questions attendues en refus (Q7, Q8, Q15, Q16) sont notées N/A et ne comptent pas dans les taux : il reste **12 questions avec réponse** (Q1–Q6, Q9–Q14). Normalisation et expansion anglaise activées pour les trois méthodes. Détail par question : [`synthese_hit3_par_passage.md`](docs/evaluation/hit3/synthese_hit3_par_passage.md).
+Le critère est le **passage de référence** (et non la DCI) : un passage est pertinent s'il correspond à une entrée de `references_hit_at_3.json`. Les 16 premières questions comprennent Q1–Q16 (dont 4 refus N/A → **12 questions avec réponse**) ; l'évaluation complète Q1–Q30 couvre **24 questions avec réponse** et 6 refus N/A. Détail par question et réconciliation complète : [`hit_par_question.md`](docs/evaluation/hit3/hit_par_question.md) et [`rapport_chiffres_unifie.md`](docs/evaluation/semaine%205/rapport_chiffres_unifie.md).
+
+Sur Q1–Q16 (12 questions avec réponse, via `evalue_hit3.py`) :
 
 | Méthode | 120/20 — Hit@1 / Hit@3 | 240/40 — Hit@1 / Hit@3 | 500/75 — Hit@1 / Hit@3 |
 |---|---|---|---|
@@ -127,19 +129,19 @@ Le critère est le **passage de référence** (et non la DCI) : un passage est p
 | Sémantique | 6/12 · 10/12 | 6/12 · 9/12 | 6/12 · 7/12 |
 | Hybride | 7/12 · 10/12 | 7/12 · 9/12 | 8/12 · 10/12 |
 
-Hit@3 sur les 6 questions neuves avec réponse (Q9–Q14) :
+Sur Q1–Q30 (24 questions avec réponse, `hit_par_question.md`) :
 
-| Méthode | 120/20 | 240/40 | 500/75 |
+| Méthode | 120/20 — Hit@3 | 240/40 — Hit@3 | 500/75 — Hit@3 |
 |---|---:|---:|---:|
-| BM25 | 5/6 | 5/6 | 5/6 |
-| Sémantique | 5/6 | 4/6 | 3/6 |
-| Hybride | 6/6 | 6/6 | 5/6 |
+| BM25 | 13/24 | 14/24 | 15/24 |
+| Sémantique | 12/24 | 12/24 | 9/24 |
+| Hybride | 13/24 | 14/24 | 15/24 |
 
 Observations :
 
-- L'écart entre les découpages est faible (une question sur 12 au plus pour BM25 et l'hybride). Le découpage 500/75 garde le meilleur Hit@1 en hybride (8/12) et reste à 10/12 en Hit@3 ; la recherche sémantique seule y est la moins bonne (7/12).
-- Q6 (dose maximale de paracétamol) n'est retrouvée par aucune méthode hybride ni BM25 dans le Top 10 ; Q14 (azithromycine, source en anglais) échoue en sémantique seule.
-- L'ancien score « 8/8 » mesurait la bonne DCI en tête. Il est remplacé par ces résultats au niveau du passage.
+- Pour BM25 et l'hybride, l'écart entre découpages est faible sur Q1–Q16 (1 question sur 12 au plus : 9/12 à 10/12). En revanche, **pour la recherche sémantique, l'écart entre `120/20` (10/12) et `500/75` (7/12) est de 3 questions sur 12** (et de 3 questions sur 24 sur Q1–Q30 : 12/24 vs 9/24) : les grands passages 500/75 dégradent nettement la recherche sémantique seule.
+- Q6 (dose maximale de paracétamol) n'est pas retrouvée dans le Top 3 en BM25 ni en hybride ; Q14 (azithromycine, source en anglais) échoue en sémantique seule.
+- Les différences entre `hit_at_3_exp*.csv` (`compare_search.py`) et `hit_par_question.md` (`evalue_hit3.py`) sont expliquées dans [`rapport_chiffres_unifie.md`](docs/evaluation/semaine%205/rapport_chiffres_unifie.md).
 
 #### Tableau de provenance
 
@@ -230,44 +232,38 @@ Pour chaque ligne du CSV : le passage, la ligne qui nomme l'interactant (`preuve
 
 | Indicateur | Valeur |
 |---|---|
-| Lignes extraites | 593 (98 fichiers sources, 39 DCI) |
-| Lignes avec interactant identifié | 309 (RCP : 218, notices : 52, autres documents : 39) |
-| Lignes à compléter à la main (`interactant_a_identifier_manuellement`) | 284 |
-| Lignes validées par un humain | 0 : les 593 lignes sont `a_reviser` |
-| Niveaux des 309 lignes | contre-indication 146, mentionnée 120, association déconseillée 24, précaution d'emploi 15, à prendre en compte 4 |
-| Lignes avec `niveaux_divergents_entre_sources` | 10 |
+| Lignes extraites | 782 (91 fichiers sources, 39 DCI) |
+| Lignes avec interactant identifié | 714 (`verifie_litteral = oui` pour 709 lignes) |
+| Lignes sans interactant identifié | 68 |
+| Lignes validées dans `interactions_tous.csv` | 0 : les 782 lignes sont encore `a_reviser` (lots manuels dans `docs/evaluation/semaine 5/`) |
 
 #### Chaînes multi-étapes sur le graphe
 
-Le graphe MIPH compte 759 nœuds et 3 258 arêtes. Couche interactions : **0** arête confirmée (mode `confirmed_only`) et **309** arêtes candidates (mode `audit_candidates`). Résultat : **7 tests sur 9** réussis ([rapport](docs/evaluation/semaine%204/graph_chains_report.md)).
+Le graphe MIPH compte **759 nœuds** et **3 258 arêtes**. Couche interactions : **0** arête confirmée (mode `confirmed_only`) et **709** arêtes candidates (mode `audit_candidates`). Résultat : **9 tests sur 9** réussis ([rapport](docs/evaluation/semaine%204/graph_chains_report.md)).
 
 | Test | Ce qui est vérifié | Résultat |
 |---|---|---|
 | T1 | COZZAR → losartan → C09CA01 → Antihypertenseurs (2 sauts) | PASS |
 | T2, T3 | Équivalents de même DCI et même dosage (ACNESTOP, AMLOR 5 mg) | PASS |
-| T4 | BIOFENAC FAST + ASPIRINE CARDIO (3 sauts, niveaux divergents selon la dose) | FAIL : seul « contre-indication » est retrouvé, les niveaux attendus (déconseillée, à prendre en compte) sont absents |
-| T5 | ALDACTONE + ASPIRINE CARDIO | FAIL : « précaution d'emploi » attendu, « contre-indication » obtenu |
+| T4 | BIOFENAC FAST + ASPIRINE CARDIO (3/4 sauts, conflit de sources conservé) | PASS |
+| T5 | ALDACTONE + ASPIRINE CARDIO | PASS |
 | T6 | ALDACTONE + COVERSYL via le préfixe ATC C09AA (4 sauts, conflit de sources conservé) | PASS |
 | T7 | COZZAR + sacubitril : abstention (R5) | PASS |
 | T8 | ALDACTONE + ASPIRINE CARDIO en `confirmed_only` : aucune ligne `a_reviser` présentée comme fait (R8) | PASS |
 | T9 | Antalgen : blocage LASA (ANTALGAN / ANTALFEN) | PASS |
 
-Les deux échecs viennent de niveaux attendus dans le fichier de tests qui ne correspondent pas à ce que le CSV d'extraction contient aujourd'hui ; ils sont à examiner (corriger l'extraction ou les attentes du test) et non à masquer.
+#### Règles de sécurité, outil de vérification et LLM
 
-#### Règles de sécurité et LLM
-
-[`llm_securite_report.md`](docs/evaluation/semaine%204/llm_securite_report.md) : garde-fous avant LLM 5/5, injection graphe + R1–R8 dans le prompt 5/5, contrôle après génération (source, niveau, R5/R8) 3/3, avec appels Groq réels.
+- [`llm_securite_report.md`](docs/evaluation/semaine%204/llm_securite_report.md) : garde-fous avant LLM 5/5, injection graphe + R1–R8 dans le prompt (Groq `openai/gpt-oss-120b`) 5/5, contrôle après génération (source, niveau, R5/R8) 3/3.
+- `src/interface_web.py` intègre désormais `src/pipeline_securite_llm.py` et `src/graph_reasoning.py` (mode `confirmed_only` / `audit_candidates`, graphe multi-étapes et garde-fous).
+- `src/verifier_interactions.py` (Semaine 5) : outil de vérification autonome interrogeant uniquement les relations confirmées (affiche `passage`, `page`, `niveau`, `date_source`, `fichier`, ou s'abstient en l'absence de preuve confirmée).
 
 #### Limites actuelles
 
-- **Interactant** : le nom du médicament interagissant n'est identifié que pour 309 lignes sur 593 ; les 284 autres sont à compléter manuellement.
-- **Effet** : le champ `effet` regroupe les phrases du passage qui contiennent un mot d'effet ; quand un passage cite plusieurs médicaments, l'effet peut concerner un autre interactant. Il ne doit pas être lu comme un fait par médicament.
-- **Vérification littérale** : `verifie_litteral = oui` signifie que la preuve est copiée du passage, pas qu'une personne l'a relue.
-- **Sources incomplètes** : sur 593 lignes, 539 n'ont pas de date de source, 258 pas d'URL et 416 pas de date de consultation.
-- **Niveau `mentionnée`** : attribué à 120 des 309 lignes avec interactant, alors que R4 demande une validation humaine avant ce classement. L'écart entre `regles_securite.md` et le script reste à fermer.
-- **Couverture** : `hydrochlorothiazide` n'a aucun document dans le corpus ; `doxycycline` n'apparaît plus dans le dernier CSV.
-- **Graphe** : aucune arête d'interaction n'est confirmée tant que les lignes ne sont pas relues et passées en `statut_revision = valide`.
-- **Interface** : `src/interface_web.py` n'appelle pas encore `graph_reasoning` ni le pipeline de sécurité du LLM ; l'intégration reste à faire.
+- **Interactant** : 68 lignes sur 782 ont encore un `interactant` vide.
+- **Validation humaine** : tant que les lots validés manuellement ne sont pas reportés en `statut_revision = valide` dans `interactions_tous.csv`, le mode strict `confirmed_only` renvoie 0 arête d'interaction (conformément à R8).
+- **Sources incomplètes** : sur 782 lignes, 140 n'ont pas de date de source, 212 pas d'URL et 213 pas de date de consultation.
+- **Couverture** : `hydrochlorothiazide` n'a aucun RCP ni notice dans le corpus.
 
 ## Documentation
 
@@ -277,20 +273,21 @@ Les deux échecs viennent de niveaux attendus dans le fichier de tests qui ne co
 
 ### 2. Questions de test
 
-- [Questions posées au LLM](docs/evaluation/questions_llm.md)
+- [Questions posées au LLM](docs/evaluation/semaine%201/questions_llm.md)
 
 ### 3. Évaluation du LLM
-- [Semaine 1 — Réponses du LLM seul (sans RAG)](docs/evaluation/reponses_sans_RAG.md)
+- [Semaine 1 — Réponses du LLM seul (sans RAG)](docs/evaluation/semaine%201/reponses_sans_RAG.md)
 
-- [Semaine 1 — Analyse du réponses du LLM sans RAG ](docs/evaluation/analyse_reponses_sans_RAG.md)
+- [Semaine 1 — Analyse des réponses du LLM sans RAG](docs/evaluation/semaine%201/analyse_reponses_sans_RAG(1-8).md)
 
 ### 4. Recherche
 
-- [Semaine 2 — Hit@3 par passage : 16 questions × 3 méthodes × 3 découpages](docs/evaluation/hit3/synthese_hit3_par_passage.md)
+- [Semaine 2/5 — Hit@k par question et par découpage (Q1–Q30)](docs/evaluation/hit3/hit_par_question.md)
+- [Semaine 2 — Synthèse Hit@3 par passage](docs/evaluation/hit3/synthese_hit3_par_passage.md)
 - [Semaine 2 — Comparaison BM25 / sémantique / hybride — expérience 1 (120/20)](docs/evaluation/semaine2/comparaison_recherche_exp1.md)
 - [Semaine 2 — Comparaison BM25 / sémantique / hybride — expérience 2 (240/40)](docs/evaluation/semaine2/comparaison_recherche_exp2.md)
 - [Semaine 2 — Comparaison BM25 / sémantique / hybride — expérience 3 (500/75)](docs/evaluation/semaine2/comparaison_recherche_exp3.md)
-- [Semaine 2 — Synthèse de la comparaison des tailles de chunks](docs/evaluation/comparaison_tailles_chunks.md)
+- [Semaine 2 — Synthèse de la comparaison des tailles de chunks](docs/evaluation/semaine2/comparaison_tailles_chunks.md)
 - [Semaine 2 — Références Hit@3](docs/evaluation/references_hit_at_3.json)
 - [Semaine 2 — Notebook : embeddings et base vectorielle](notebooks/recherche.ipynb)
 
@@ -301,17 +298,19 @@ Les deux échecs viennent de niveaux attendus dans le fichier de tests qui ne co
 
 ### 6. Graphe de connaissances
 
-- [Semaine 3 — Rapport du graphe : relations par type, sources, requêtes d'exemple](docs/evaluation/semaine%203/kg_graph.md)
-- [Semaine 3 — Relations avec leur source (CSV)](data/kg/relations_graph.csv)
-- [Semaine 3 — Graphe (GraphML)](data/kg/kg_graph.graphml)
+- [Semaine 3 — Rapport du graphe : relations par type, sources, requêtes d'exemple](docs/evaluation/semaine%203/knowledge_graph.md)
+- [Semaine 3 — Relations avec leur source (CSV)](data/knowledge_graph/relations_graph.csv)
+- [Semaine 3 — Graphe (GraphML)](data/knowledge_graph/knowledge_graph.graphml)
 
-### 7. Raisonnement et interactions
+### 7. Raisonnement, interactions et Semaine 5
 
 - [Semaine 4 — Règles de sécurité R1–R8](docs/evaluation/semaine%204/regles_securite.md)
 - [Semaine 4 — Passages candidats d'interactions (CSV)](docs/evaluation/semaine%204/interactions_tous.csv)
 - [Semaine 4 — Cas de test des chaînes multi-étapes (JSON)](docs/evaluation/semaine%204/graph_queries_tests.json)
 - [Semaine 4 — Rapport des chaînes multi-étapes sur le graphe](docs/evaluation/semaine%204/graph_chains_report.md)
 - [Semaine 4 — Rapport règles de sécurité + graphe + LLM](docs/evaluation/semaine%204/llm_securite_report.md)
+- [Semaine 5 — Rapport d'audit et de chiffres unifiés](docs/evaluation/semaine%205/rapport_chiffres_unifie.md)
+- [Semaine 5 — Exemples de l'outil de vérification confirmée](docs/evaluation/semaine%205/outil_verification_exemples.md)
 
 ## Équipe
 - Lyna Anfel BELKHAIRI
