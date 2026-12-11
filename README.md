@@ -72,7 +72,7 @@ Pour les étapes qui appellent le LLM, créer à la racine un fichier `.env` (no
 | Semaine 2 | Chunks, embeddings, base vectorielle, comparaison mots-clés / sémantique / hybride (Hit@3 par passage), normalisation des noms commerciaux, tableau de provenance par DCI (40 DCI) | Terminée |
 | Semaine 3 | Graphe de connaissances : ontologie minimale (4 classes, 4 relations), construction depuis la nomenclature MIPH, 759 nœuds et 3 258 relations toutes sourcées, 3 requêtes d'exemple (1 et 2 sauts) | Terminée |
 | Semaine 4 | Raisonnement : règles de sécurité R1–R8 ; extraction des interactions médicamenteuses avec leur source (782 passages, 39 DCI) ; moteur de chaînes multi-étapes sur le graphe (9/9 tests) ; contrôle de la réponse du LLM (13/13 tests) | Terminée  |
-| Semaine 5 | Traces structurées & explicabilité sur le graphe ([`traces_exemples.md`](docs/evaluation/semaine%205/traces_exemples.md)) ; évaluation Q1–Q30 configuration C ([`eval_q1_q30.md`](docs/evaluation/semaine%205/eval_q1_q30.md)) | En cours |
+| Semaine 5 | Traces structurées et explicabilité sur le graphe ; outil de vérification des relations confirmées ; évaluation Q1–Q30 (LLM seul, RAG seul, configuration C : RAG BM25 + graphe + règles R1–R8) ; validation documentaire de 30 relations d'interaction (lot 2 + 15 relations) ; audit et réconciliation des chiffres | Terminée |
 
 ### Semaine 1 — Préparation du corpus
 
@@ -234,7 +234,6 @@ Pour chaque ligne du CSV : le passage, la ligne qui nomme l'interactant (`preuve
 | Indicateur | Valeur |
 |---|---|
 | Lignes extraites | 782 (91 fichiers sources, 39 DCI) |
-| Lignes extraites | 782 (91 fichiers sources, 39 DCI) |
 | Lignes avec interactant identifié | 714 (68 sans interactant à compléter manuellement) |
 | Arêtes candidates vérifiées littéralement (`verifie_litteral = oui`) | 709 (RCP : 439, notices : 146, autres documents : 124) |
 | Lignes validées dans `interactions_tous.csv` | 0 : les 782 lignes sont `a_reviser` (lots manuels dans `docs/evaluation/semaine 5/`) |
@@ -271,6 +270,63 @@ Le graphe MIPH compte **759 nœuds** et **3 258 arêtes**. Couche interactions :
 - **Sources incomplètes (R6)** : sur 782 lignes, 140 n'ont pas de date de source, 212 pas d'URL et 213 pas de date de consultation (signalées « non précisée » conformément à R6).
 - **Niveau `mentionnée` (R4)** : attribué à 402 des 709 arêtes candidates, alors que R4 demande une validation humaine avant ce classement (`niveau_effectif = non précisé (mentionnée sans libellé explicite)` lorsque `niveau_source` est absent).
 - **Couverture** : `hydrochlorothiazide` n'a aucun RCP ni notice dans le corpus.
+
+### Semaine 5 — Évaluation finale, traces et vérification
+
+Objectif : rendre le raisonnement explicable (traces), vérifier les relations d'interaction contre les documents d'origine, et comparer les configurations sur les 30 questions de test. Les détails sont dans `docs/evaluation/semaine 5/`.
+
+| Livrable | Fichiers | Contenu |
+|---|---|---|
+| Traces et explicabilité | [`traces_exemples.md`](docs/evaluation/semaine%205/traces_exemples.md) | Format de trace structurée de `MoteurGraphe` et 3 exemples réels : classification à 2 sauts (COZZAR), interaction à 4 sauts avec conflit de sources (ALDACTONE + COVERSYL), abstention R5 (COZZAR + sacubitril). |
+| Outil de vérification | `src/verifier_interactions.py`, [`outil_verification_exemples.md`](docs/evaluation/semaine%205/outil_verification_exemples.md), [`exemples_relations_confirmees.csv`](docs/evaluation/semaine%205/exemples_relations_confirmees.csv) | Interroge uniquement les relations `valide` + `verifie_litteral = oui` (R8). 6 exemples d'exécution : 3 abstentions sur la base réelle (R8, R5, LASA) et 3 réponses confirmées sur 5 relations de démonstration. |
+| Audit des chiffres | [`rapport_chiffres_unifie.md`](docs/evaluation/semaine%205/rapport_chiffres_unifie.md) | Chiffres officiels recalculés sur les fichiers finaux (chunks, graphe, interactions), Hit@3 par question, explication des écarts entre rapports. |
+| Évaluation Q1–Q30 | [`eval_q1_q30.md`](docs/evaluation/semaine%205/eval_q1_q30.md), `eval_q1_q30.csv`, `evaluation_llm_seul_q1_q30.csv`, `evaluation_rag_only_q1_30.csv`, `rag_only_q1_30_hybrid.csv` | Trois configurations comparées (voir ci-dessous). |
+| Validation des relations | `validation_lot2.csv`, `validation_relations_15.csv`, [`evaluation_30_relations.md`](docs/evaluation/semaine%205/evaluation_30_relations.md) | Relecture de 30 relations contre les PDF d'origine. |
+| Synthèse Personne 2 | [`RAPPORT_FINAL_PERSONNE2.md`](docs/evaluation/semaine%205/RAPPORT_FINAL_PERSONNE2.md) | RAG seul Q1–Q30 et examen des 15 relations. |
+
+#### Évaluation Q1–Q30 : trois configurations
+
+| Configuration | Exacte | Fausse | Abstention |
+|---|---:|---:|---:|
+| A — LLM seul, sans RAG (Groq `openai/gpt-oss-120b`) | 2/30 | 19/30 | 9/30 |
+| B — RAG seul (hybride, top 5, même LLM) | non chiffré : 30/30 réponses générées, relecture humaine terminée | | |
+| C1 — RAG BM25 (240/40, top 5) + graphe + R1–R8, `confirmed_only` | 18/30 | 1/30 | 11/30 |
+| C2 — même configuration, `audit_candidates` | 17/30 | 2/30 | 11/30 |
+
+- **A** : classement par rapport au corrigé (`corrige_questions1-30.md`). Seules Q9 et Q30 sont exactes ; la plupart des réponses sont fausses ou ajoutent des informations non vérifiées dans les sources.
+- **B** : les 30 réponses sont générées (statut technique OK) et relues par une personne. La colonne `attention_niveau` signale 14 questions (Q17–Q30) où le niveau d'interaction ou l'abstention doivent être revérifiés. Le statut OK ne garantit pas l'exactitude médicale.
+- **C** : le LLM n'est pas appelé. Pour Q17–Q26, une réponse est *exacte* si l'interactant et le niveau attendus figurent dans la preuve fournie (graphe, sinon passages du top 5), *fausse* si le graphe donne un autre niveau, *abstention* s'il n'y a aucune preuve exploitable. C mesure donc la preuve disponible, pas un texte généré : la comparaison directe avec A doit être nuancée.
+- **Abstentions de C (11)** : 6 sont attendues (Q7, Q8, Q15, Q16, Q27, Q30) ; Q6 est bloquée par le garde-fou de dépassement de dose ; les 4 autres (Q20, Q21, Q22, Q25) viennent de la règle R8 (aucune ligne validée) ou d'une preuve absente du top 5.
+- **Erreurs de C** : Q29 (éléments `denacine` et `derma` absents du graphe) dans les deux variantes ; Q18 en C2 (le graphe donne `mentionnée` au lieu de « précaution d'emploi » : l'extraction ou l'attendu est à corriger).
+
+#### Validation documentaire de 30 relations
+
+Les 30 relations (lot 2 et 15 relations) sont relues contre les PDF d'origine. Les fichiers `validation_lot2.csv` et `validation_relations_15.csv` ont la même structure.
+
+| Résultat | Nombre | Part |
+|---|---:|---:|
+| Validé (niveau et interactant à contrôler) | 14 | 46,7 % |
+| Rejeté : interactant invalide (faux positif ou fragment) | 4 | 13,3 % |
+| Rejeté : non confirmé dans le RCP original | 12 | 40 % |
+| **Total** | **30** | 100 % |
+
+| Lot | Validé | Faux positif | Non confirmé |
+|---|---:|---:|---:|
+| Lot 2 | 11 | 4 | 0 |
+| 15 relations | 3 | 0 | 12 |
+
+- Sur les relations vérifiables (hors 12 sans RCP original), **14/18 = 77,8 %** sont validées.
+- Le niveau `mentionnée` est le plus fragile : 4 relations sur 5 sont des faux positifs, issues surtout de notices (ex. `naproxene / bottleof60tablets`, `losartan / losartan`).
+- Les 10 relations du périndopril sont toutes non confirmées : aucun RCP original exploitable n'a été identifié.
+- `source_texte`, `sujet_dans_source` et `niveau_dans_source` valent 30/30 et `objet_dans_source` 26/30. Ces valeurs viennent du vérificateur automatique, qui s'est trompé au moins une fois (atenolol / ozanimod) : à lire avec prudence.
+- « Validé » signifie que le passage est retrouvé dans le PDF ; le niveau exact reste à contrôler.
+
+#### Limites de la semaine 5
+
+- Les lignes validées de ces deux lots ne sont pas encore reportées en `statut_revision = valide` dans `interactions_tous.csv` ; le mode `confirmed_only` renvoie donc 0 arête (R8).
+- Les 15 relations contiennent 12 cas non confirmés faute de RCP original ; ce n'est pas la preuve que ces interactions n'existent pas.
+- La configuration B n'a pas de décompte exacte/fausse : seule la relecture humaine est consignée.
+- Les chiffres A et C reposent sur des règles de notation différentes (réponse générée contre preuve fournie).
 
 ## Documentation
 
@@ -325,6 +381,13 @@ Le graphe MIPH compte **759 nœuds** et **3 258 arêtes**. Couche interactions :
 - [Semaine 5 — Relations confirmées d'exemple (CSV)](docs/evaluation/semaine%205/exemples_relations_confirmees.csv)
 - [Semaine 5 — Évaluation Q1–Q30 configuration C](docs/evaluation/semaine%205/eval_q1_q30.md)
 - [Semaine 5 — Validation lot 2](docs/evaluation/semaine%205/validation_lot2.csv)
+- [Semaine 5 — Validation de 15 relations](docs/evaluation/semaine%205/validation_relations_15.csv)
+- [Semaine 5 — Évaluation de la précision des 30 relations](docs/evaluation/semaine%205/evaluation_30_relations.md)
+- [Semaine 5 — Évaluation Q1–Q30 configuration C (CSV)](docs/evaluation/semaine%205/eval_q1_q30.csv)
+- [Semaine 5 — Évaluation du LLM seul Q1–Q30 (CSV)](docs/evaluation/semaine%205/evaluation_llm_seul_q1_q30.csv)
+- [Semaine 5 — Réponses du RAG seul Q1–Q30 (CSV)](docs/evaluation/semaine%205/rag_only_q1_30_hybrid.csv)
+- [Semaine 5 — Évaluation et relecture du RAG seul Q1–Q30 (CSV)](docs/evaluation/semaine%205/evaluation_rag_only_q1_30.csv)
+- [Semaine 5 — Rapport final Personne 2](docs/evaluation/semaine%205/RAPPORT_FINAL_PERSONNE2.md)
 
 ## Équipe
 - Lyna Anfel BELKHAIRI
