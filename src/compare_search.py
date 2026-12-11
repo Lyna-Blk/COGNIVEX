@@ -57,7 +57,6 @@ def charger_questions(fichier=None) -> list[dict]:
 
         titre = re.match(r"^##\s*(\d+)\s*\.\s*(.+?)\s*$", ligne)
 
-        # Questions de la semaine 4 : « ### Q17 — Interaction et niveau source »
         if not titre:
             titre = re.match(r"^###\s*Q(\d+)\s*[—–-]\s*(.+?)\s*$", ligne)
 

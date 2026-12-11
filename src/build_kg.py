@@ -2,7 +2,6 @@ import collections
 import csv
 import re
 import unicodedata
-
 import networkx as nx
 import openpyxl
 

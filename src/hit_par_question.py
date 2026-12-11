@@ -1,14 +1,3 @@
-"""
-Hit@1 / Hit@3 / Hit@5 PAR QUESTION et par découpage, à partir des fichiers
-docs/evaluation/hit3/hit3_par_passage/<découpage>/<méthode>.csv écrits par evalue_hit3.py
-(Top 10 de chaque méthode). Aucun modèle n'est nécessaire.
-
-Sorties : docs/evaluation/hit3/hit_par_question.csv et .md
-
-Lecture : le nombre est le RANG du premier passage de référence dans le Top 10 ;
-« — » = non retrouvé dans le Top 10 ; « N/A » = question attendue en refus.
-Hit@k = rang <= k.
-"""
 import csv
 from pathlib import Path
 
