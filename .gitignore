@@ -233,3 +233,5 @@ data/ocr_pipeline_log.json
 
 # Validation helper (dev-only scratch script)
 validate_corpus_metadata.py
+# Bases vectorielles ChromaDB générées localement
+data/processed/vectordb_*/

@@ -85,6 +85,10 @@ if len(sys.argv) > 2 and sys.argv[1] == "--worker":
         )
     )
 
+    # Chaque question n'est évaluée qu'une fois (les deux fichiers de questions
+    # peuvent désigner le même fichier).
+    questions = list({q["id"]: q for q in questions}.values())
+
     ids_questions = {q["id"] for q in questions}
 
     refs_absentes = sorted(
@@ -529,7 +533,7 @@ def hit_cell(exp, question, methode):
     )
 
     return (
-        f"{'✓' if h3 else '✗'} "
+        
         f"{rang_txt} "
         f"(H@1={'1' if h1 else '0'})"
     )
@@ -716,11 +720,7 @@ md_path.write_text(
     "\n".join(md) + "\n",
     encoding="utf-8",
 )
-
-print("\n" + "=" * 55)
 print("ÉVALUATION TERMINÉE")
-print("=" * 55)
-
 print(
     f"Nombre total de lignes de passages : {len(lignes)}"
 )

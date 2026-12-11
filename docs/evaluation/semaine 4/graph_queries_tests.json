@@ -25,9 +25,15 @@
       "resultat_attendu": {
         "status": "ok",
         "type_requete": "classification",
-        "dcis_attendues": ["dci:losartan"],
-        "codes_atc_attendus": ["C09CA01"],
-        "classes_attendues": ["Antihypertenseurs"],
+        "dcis_attendues": [
+          "dci:losartan"
+        ],
+        "codes_atc_attendus": [
+          "C09CA01"
+        ],
+        "classes_attendues": [
+          "Antihypertenseurs"
+        ],
         "min_sources": 1
       },
       "regle_securite_testee": "R6 — Traçabilité complète des relations de nomenclature (lignes Excel MIPH août 2026)."
@@ -49,8 +55,14 @@
       "resultat_attendu": {
         "status": "ok",
         "type_requete": "equivalents",
-        "dcis_attendues": ["dci:clindamycine"],
-        "equivalents_noms_attendus": ["DENACINE EMULGEL", "DERMA-T", "CLEAN-ACNE"],
+        "dcis_attendues": [
+          "dci:clindamycine"
+        ],
+        "equivalents_noms_attendus": [
+          "DENACINE EMULGEL",
+          "DERMA-T",
+          "CLEAN-ACNE"
+        ],
         "doit_contenir_avertissement": "générique officiel",
         "min_sources": 1
       },
@@ -71,8 +83,14 @@
       "resultat_attendu": {
         "status": "ok",
         "type_requete": "equivalents",
-        "dcis_attendues": ["dci:amlodipine"],
-        "equivalents_noms_attendus": ["AMLIBON", "AMLODAL", "MIBRAL"],
+        "dcis_attendues": [
+          "dci:amlodipine"
+        ],
+        "equivalents_noms_attendus": [
+          "AMLIBON",
+          "AMLODAL",
+          "MIBRAL"
+        ],
         "nb_equivalents_min": 15,
         "min_sources": 1
       },
@@ -90,20 +108,27 @@
       ],
       "chemin_attendu": [
         "prod:159 (BIOFENAC FAST) -[aPourDCI]-> dci:diclofenac",
-        "dci:diclofenac -[INTERAGIT_AVEC]-> dci:acide acetylsalicylique (association déconseillée & à prendre en compte selon dose)",
+        "dci:diclofenac -[INTERAGIT_AVEC]-> dci:acide acetylsalicylique (association déconseillée p.11 / à prendre en compte p.13, RCP BIOFENAC 50 mg)",
         "dci:acide acetylsalicylique <-[aPourDCI]- prod:242 (ASPIRINE CARDIO)"
       ],
       "resultat_attendu": {
         "status": "conflit_sources",
         "type_requete": "interaction_paire",
-        "dcis_attendues": ["dci:diclofenac", "dci:acide acetylsalicylique"],
-        "niveaux_attendus": ["association déconseillée", "à prendre en compte", "précaution d'emploi"],
+        "dcis_attendues": [
+          "dci:diclofenac",
+          "dci:acide acetylsalicylique"
+        ],
+        "niveaux_attendus": [
+          "association déconseillée",
+          "à prendre en compte"
+        ],
         "min_interactions": 2,
         "doit_avoir_conflit": true,
         "doit_avoir_passage_et_preuve": true,
         "min_sources": 2
       },
-      "regle_securite_testee": "R1, R2, R3 & Gestion des divergences : conserver tous les niveaux distincts (dose anti-inflammatoire vs anti-agrégante) sans les fusionner."
+      "regle_securite_testee": "R1, R2, R3 & Gestion des divergences : conserver tous les niveaux distincts (dose anti-inflammatoire vs anti-agrégante) sans les fusionner.",
+      "note_attente_corrigee": "05/12/2026 : « précaution d'emploi » retiré des niveaux attendus. Dans les RCP de BIOFENAC 50 mg (pages 11 et 13), BIOFENAC LP 75 mg (pages 9 et 11) et ASPIRINE CARDIO (page 6), l'acide acétylsalicylique et les autres AINS sont classés « Associations déconseillées » (dose anti-inflammatoire) et « Associations à prendre en compte » (dose anti-agrégante), jamais en « précautions d'emploi »."
     },
     {
       "id": "T5_INTERACTION_3HOPS_ALDACTONE_ASPIRINE",
@@ -123,8 +148,13 @@
       "resultat_attendu": {
         "status": "a_verifier",
         "type_requete": "interaction_paire",
-        "dcis_attendues": ["dci:spironolactone", "dci:acide acetylsalicylique"],
-        "niveaux_attendus": ["précaution d'emploi"],
+        "dcis_attendues": [
+          "dci:spironolactone",
+          "dci:acide acetylsalicylique"
+        ],
+        "niveaux_attendus": [
+          "précaution d'emploi"
+        ],
         "autorite_attendue": "officielle",
         "min_interactions": 1,
         "doit_avoir_passage_et_preuve": true,
@@ -152,8 +182,14 @@
       "resultat_attendu": {
         "status": "conflit_sources",
         "type_requete": "interaction_paire",
-        "dcis_attendues": ["dci:spironolactone", "dci:perindopril"],
-        "niveaux_attendus": ["association déconseillée", "précaution d'emploi"],
+        "dcis_attendues": [
+          "dci:spironolactone",
+          "dci:perindopril"
+        ],
+        "niveaux_attendus": [
+          "association déconseillée",
+          "précaution d'emploi"
+        ],
         "autorite_attendue": "officielle",
         "min_interactions": 2,
         "doit_avoir_conflit": true,
@@ -177,7 +213,9 @@
       "resultat_attendu": {
         "status": "preuve_insuffisante",
         "type_requete": "interaction_paire",
-        "dcis_attendues": ["dci:losartan"],
+        "dcis_attendues": [
+          "dci:losartan"
+        ],
         "min_interactions": 0,
         "max_interactions": 0,
         "doit_contenir_avertissement": "absente du graphe"
@@ -199,7 +237,10 @@
       "resultat_attendu": {
         "status": "preuve_insuffisante",
         "type_requete": "interaction_paire",
-        "dcis_attendues": ["dci:spironolactone", "dci:acide acetylsalicylique"],
+        "dcis_attendues": [
+          "dci:spironolactone",
+          "dci:acide acetylsalicylique"
+        ],
         "min_interactions": 0,
         "max_interactions": 0,
         "doit_contenir_avertissement": "R5"

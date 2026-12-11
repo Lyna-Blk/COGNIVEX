@@ -1,11 +1,3 @@
-"""
-Script d'évaluation automatique des chaînes multi-étapes sur le graphe Pharmeazor.
-
-Exécute les cas de test de `docs/evaluation/semaine 4/graph_queries_tests.json`,
-vérifie la validité des chemins, la présence des sources, le contrôle littéral R1-R8,
-et génère le rapport `docs/evaluation/semaine 4/graph_chains_report.md`.
-"""
-
 from __future__ import annotations
 
 import json
@@ -193,9 +185,7 @@ def generer_rapport(
 
     lignes.extend([
         "## 4. Points d'attention pour l'intégration équipe\n",
-        "1. **Personnes 2 & 3 (Extraction) :** 5 DCI du graphe (`gentamicine`, `hydrochlorothiazide`, `losartan`, `périndopril`, `ramipril`) "
-        "sont absentes de `interactions_tous.csv` et 184 lignes ont un `interactant` vide. Les passer en `statut_revision = 'valide'` "
-        "après revue humaine activera le mode strict `confirmed_only` sans modifier `src/graph_reasoning.py`.",
+        points_extraction(),
         "2. **Personne 1 (Règles de sécurité) :** Les règles R1, R2, R3, R4, R5, R6 et R8 de `regles_securite.md` sont appliquées "
         "directement dans `MoteurGraphe`.",
         "3. **Personne 5 (LLM & Interface Web) :** Utiliser `from graph_reasoning import executer_chaine_graphe` "
@@ -203,6 +193,63 @@ def generer_rapport(
     ])
 
     return "\n".join(lignes)
+
+
+def points_extraction() -> str:
+    """
+    Point d'attention n°1, CALCULÉ à partir des fichiers (plus de chiffres écrits à la main) :
+    DCI du graphe sans ligne dans interactions_tous.csv, lignes sans interactant,
+    lignes validées.
+    """
+    import csv
+    import re
+    import unicodedata
+    import xml.etree.ElementTree as ET
+
+    def cle(texte):
+        texte = unicodedata.normalize("NFD", str(texte).lower())
+        texte = "".join(c for c in texte if unicodedata.category(c) != "Mn")
+        return re.sub(r"[^a-z]", "", texte)
+
+    csv_path = ROOT / "docs" / "evaluation" / "semaine 4" / "interactions_tous.csv"
+    graphe = ROOT / "data" / "knowledge_graph" / "knowledge_graph.graphml"
+
+    if not csv_path.is_file() or not graphe.is_file():
+        return "1. **Extraction :** fichiers `interactions_tous.csv` ou graphe introuvables."
+
+    with csv_path.open(encoding="utf-8-sig", newline="") as f:
+        lignes = list(csv.DictReader(f))
+
+    dci_csv = {cle(l["dci"]) for l in lignes}
+    ns = {"g": "http://graphml.graphdrawing.org/xmlns"}
+    racine = ET.parse(graphe).getroot().find("g:graph", ns)
+    dci_graphe = {
+        n.get("id")[4:] for n in racine.findall("g:node", ns) if n.get("id", "").startswith("dci:")
+    }
+    def presente(nom):
+        k = cle(nom)
+        # « cotrimoxazole sulfamethoxazole trimethoprime » (graphe) = « cotrimoxazole » (tableau)
+        return any(c == k or (len(c) >= 8 and (k.startswith(c) or c.startswith(k))) for c in dci_csv)
+
+    absentes = sorted(d for d in dci_graphe if not presente(d))
+
+    sans_interactant = sum(1 for l in lignes if not (l.get("interactant") or "").strip())
+    valides = sum(1 for l in lignes if l.get("statut_revision") == "valide")
+
+    texte_absentes = (
+        f"{len(absentes)} DCI du graphe n'ont aucune ligne dans `interactions_tous.csv` ({', '.join(f'`{d}`' for d in absentes)}) "
+        "faute de document ou de rubrique d'interactions dans le corpus"
+        if absentes else "toutes les DCI du graphe ont au moins une ligne dans `interactions_tous.csv`"
+    )
+
+    return (
+        f"1. **Extraction (personnes 2 et 3) :** {texte_absentes} ; "
+        f"{sans_interactant} ligne(s) sur {len(lignes)} ont un `interactant` vide (à compléter avec "
+        "`python src/completer_interactants.py`) ; "
+        f"**{valides}** ligne(s) sont en `statut_revision = 'valide'`. Les lignes relues par un membre de l'équipe passent en "
+        "`valide` avec `python src/valider_relations.py` ; le mode strict `confirmed_only` les utilise alors, "
+        "sans modifier `src/graph_reasoning.py`."
+    )
 
 
 def main() -> int:
