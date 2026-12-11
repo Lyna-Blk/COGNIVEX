@@ -1,21 +1,21 @@
 ﻿dci,nb_sources,nb_officielles,nb_documents,statut,sources
 ACIDE ACETYLSALICYLIQUE,4,3,1,conforme,"ANPP 11/11/2026 | Australian Commission on Safety and Quality in Health Care 16/11/2026 | OMS, index ATC/DDD 11/11/2026 | MIPH 16/11/2026"
 AMLODIPINE,4,3,11,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP / Pharmnet-DZ 21/11/2026 | DailyMed / NLM-FDA 21/11/2026 | Dzair Pharma 21/11/2026
-AMOXICILLINE,7,5,7,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 17/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | ANSM 17/11/2026 | Dzair Pharma 17/11/2026 | American Academy of Pediatrics 18/11/2026
-AMOXICILLINE + ACIDE CLAVULANIQUE,6,5,7,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 17/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | ANSM 17/11/2026 | Dzair Pharma 17/11/2026
+AMOXICILLINE,5,3,7,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 17/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | Dzair Pharma 17/11/2026 | American Academy of Pediatrics 18/11/2026
+AMOXICILLINE + ACIDE CLAVULANIQUE,4,3,7,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 17/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | Dzair Pharma 17/11/2026
 ATÉNOLOL,3,3,2,conforme,MIPH 17/11/2026 | ANPP 17/11/2026 | ANSM 17/11/2026
 AZITHROMYCINE,5,3,2,conforme,MIPH 18/11/2026 | ANPP 18/11/2026 | eMC 18/11/2026 | eMC 18/11/2026 | WHO Collaborating Centre for Drug Statistics Methodology 18/11/2026
 BISOPROLOL,3,3,2,conforme,MIPH 17/11/2026 | ANPP 17/11/2026 | ANSM 17/11/2026
-CEFTRIAXONE,5,5,2,conforme,MIPH 18/11/2026 | ANPP 18/11/2026 | ANSM 18/11/2026 | ANSM 18/11/2026 | WHO Collaborating Centre for Drug Statistics Methodology 18/11/2026
+CEFTRIAXONE,4,4,2,conforme,MIPH 18/11/2026 | ANPP 18/11/2026 | ANSM 18/11/2026 | WHO Collaborating Centre for Drug Statistics Methodology 18/11/2026
 CIPROFLOXACINE,6,3,2,conforme,MIPH 18/11/2026 | ANPP 18/11/2026 | Journal officiel de la République algérienne n° 75 du 13/11/2025 18/11/2026 | eMC 18/11/2026 | eMC 18/11/2026 | WHO Collaborating Centre for Drug Statistics Methodology 18/11/2026
 CLARITHROMYCINE,6,3,2,conforme,MIPH 18/11/2026 | ANPP 18/11/2026 | Journal officiel de la République algérienne n° 75 du 13/11/2025 18/11/2026 | eMC 18/11/2026 | eMC 18/11/2026 | WHO Collaborating Centre for Drug Statistics Methodology 18/11/2026
 CLINDAMYCINE,4,3,8,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 21/11/2026 | ANSM / Base de Données Publique des Médicaments 21/11/2026 | Dzair Pharma 21/11/2026
-COTRIMOXAZOLE,6,5,2,conforme,MIPH 18/11/2026 | ANPP 18/11/2026 | Journal officiel de la République algérienne n° 75 du 13/11/2025 18/11/2026 | ANSM 18/11/2026 | ANSM 18/11/2026 | WHO Collaborating Centre for Drug Statistics Methodology 18/11/2026
-CÉFIXIME,6,5,4,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 17/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | ANSM 17/11/2026 | Dzair Pharma 17/11/2026 | FDA – U.S. Food and Drug Administration 18/11/2026
-CÉFUROXIME,7,6,6,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 17/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | ANSM 17/11/2026 | Dzair Pharma 17/11/2026 | Conseil National de l'Ordre des Pharmaciens 18/11/2026
-CÉLÉCOXIB,6,4,3,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 17/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | ANSM 17/11/2026 | Dzair Pharma 17/11/2026 | PubMed 18/11/2026
+COTRIMOXAZOLE,5,4,2,conforme,MIPH 18/11/2026 | ANPP 18/11/2026 | Journal officiel de la République algérienne n° 75 du 13/11/2025 18/11/2026 | ANSM 18/11/2026 | WHO Collaborating Centre for Drug Statistics Methodology 18/11/2026
+CÉFIXIME,5,4,4,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 17/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | Dzair Pharma 17/11/2026 | FDA – U.S. Food and Drug Administration 18/11/2026
+CÉFUROXIME,5,4,6,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 17/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | Dzair Pharma 17/11/2026 | Conseil National de l'Ordre des Pharmaciens 18/11/2026
+CÉLÉCOXIB,5,3,3,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 17/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | Dzair Pharma 17/11/2026 | PubMed 18/11/2026
 DICLOFÉNAC,4,4,4,conforme,"ANPP 11/11/2026 | ANSM 16/11/2026 | OMS, index ATC/DDD 11/11/2026 | MIPH 11/11/2026"
-DOXYCYCLINE,6,5,2,conforme,MIPH 18/11/2026 | ANPP 18/11/2026 | Journal officiel de la République algérienne n° 75 du 13/11/2025 18/11/2026 | ANSM 18/11/2026 | ANSM 18/11/2026 | WHO Collaborating Centre for Drug Statistics Methodology 18/11/2026
+DOXYCYCLINE,5,4,2,conforme,MIPH 18/11/2026 | ANPP 18/11/2026 | Journal officiel de la République algérienne n° 75 du 13/11/2025 18/11/2026 | ANSM 18/11/2026 | WHO Collaborating Centre for Drug Statistics Methodology 18/11/2026
 ÉNALAPRIL,4,3,6,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANSM / Base de Données Publique des Médicaments 21/11/2026 | ANPP / Pharmnet-DZ 21/11/2026 | Dzair Pharma 21/11/2026
 GENTAMICINE,5,4,12,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 21/11/2026 | ANSM / Base de Données Publique des Médicaments 21/11/2026 | DailyMed / NLM-FDA 21/11/2026 | Dzair Pharma 21/11/2026
 HYDROCHLOROTHIAZIDE,3,3,0,INTROUVABLE (aucun document),MIPH 17/11/2026 | ANPP 17/11/2026 | ANSM 17/11/2026
@@ -24,18 +24,18 @@ INDAPAMIDE,3,3,2,conforme,MIPH 17/11/2026 | ANPP 17/11/2026 | ANSM 17/11/2026
 KÉTOPROFÈNE,4,4,4,conforme,"ANPP 15/11/2026 | ANSM 15/11/2026 | OMS, index ATC/DDD 11/11/2026 | MIPH 11/11/2026"
 LOSARTAN,5,4,7,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP / Pharmnet-DZ 21/11/2026 | ANSM / Base de Données Publique des Médicaments 21/11/2026 | DailyMed / NLM-FDA 21/11/2026 | Dzair Pharma 21/11/2026
 LÉVOFLOXACINE,6,3,2,conforme,MIPH 18/11/2026 | ANPP 18/11/2026 | Journal officiel de la République algérienne n° 75 du 13/11/2025 18/11/2026 | eMC 18/11/2026 | eMC 18/11/2026 | WHO Collaborating Centre for Drug Statistics Methodology 18/11/2026
-MÉTRONIDAZOLE,6,5,2,conforme,MIPH 18/11/2026 | ANPP 18/11/2026 | Journal officiel de la République algérienne n° 75 du 13/11/2025 18/11/2026 | ANSM 18/11/2026 | ANSM 18/11/2026 | WHO Collaborating Centre for Drug Statistics Methodology 18/11/2026
+MÉTRONIDAZOLE,5,4,2,conforme,MIPH 18/11/2026 | ANPP 18/11/2026 | Journal officiel de la République algérienne n° 75 du 13/11/2025 18/11/2026 | ANSM 18/11/2026 | WHO Collaborating Centre for Drug Statistics Methodology 18/11/2026
 MÉLOXICAM,4,4,2,conforme,"MIPH 11/11/2026 | ANPP 11/11/2026 | ANSM 16/11/2026 | OMS, index ATC/DDD 11/11/2026"
 MÉTHYLDOPA,3,3,2,conforme,MIPH 17/11/2026 | ANPP 17/11/2026 | ANSM 17/11/2026
 NAPROXÈNE,4,4,3,conforme,"MIPH 11/11/2026 | ANPP 11/11/2026 | DailyMed 16/11/2026 | OMS, index ATC/DDD 11/11/2026"
 NIFÉDIPINE,4,4,1,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 21/11/2026 | DailyMed / NLM-FDA 21/11/2026 | ANSM / Base de Données Publique des Médicaments 21/11/2026
 NÉBIVOLOL,3,3,2,conforme,MIPH 17/11/2026 | ANPP 17/11/2026 | ANSM 17/11/2026
-NÉFOPAM,6,4,5,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 17/11/2026 | Base de Données Publique des Médicaments 17/11/2026 | ANSM 17/11/2026 | Dzair Pharma 17/11/2026 | PubMed 18/11/2026
+NÉFOPAM,5,3,5,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 17/11/2026 | Base de Données Publique des Médicaments 17/11/2026 | Dzair Pharma 17/11/2026 | PubMed 18/11/2026
 PARACÉTAMOL,4,3,5,conforme,"ANPP 15/11/2026 | MIPH 11/11/2026 | OMS, index ATC/DDD 11/11/2026 | DwaDZ 15/11/2026"
-PARACÉTAMOL + CODÉINE,7,5,5,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 17/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | Base de Données Publique des Médicaments 17/11/2026 | ANSM 17/11/2026 | Dzair Pharma 17/11/2026 | PubMed 18/11/2026
+PARACÉTAMOL + CODÉINE,5,3,5,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 17/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | Dzair Pharma 17/11/2026 | PubMed 18/11/2026
 PÉRINDOPRIL,5,4,6,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP / Pharmnet-DZ 21/11/2026 | ANPP 21/11/2026 | ANSM / Base de Données Publique des Médicaments 21/11/2026 | Dzair Pharma 21/11/2026
 PIROXICAM,4,3,7,conforme,"ANPP 12/11/2026 | MIPH 12/11/2026 | OMS, index ATC/DDD 12/11/2026 | ANMDMR 16/11/2026"
 RAMIPRIL,5,4,6,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANSM / Base de Données Publique des Médicaments 21/11/2026 | DailyMed / NLM-FDA 21/11/2026 | ANPP / Pharmnet-DZ 21/11/2026 | Dzair Pharma 21/11/2026
 SPIRONOLACTONE,3,3,2,conforme,MIPH 17/11/2026 | ANPP 17/11/2026 | ANSM 17/11/2026
-TRAMADOL,7,5,5,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 17/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | ANSM 17/11/2026 | Dzair Pharma 17/11/2026 | PubMed 18/11/2026
+TRAMADOL,5,3,5,conforme,Nomenclature nationale des produits pharmaceutiques août 2026 | ANPP 17/11/2026 | Base de Données Publique des Médicaments 18/11/2026 | Dzair Pharma 17/11/2026 | PubMed 18/11/2026
 VALSARTAN,3,3,2,conforme,MIPH 17/11/2026 | ANPP 17/11/2026 | ANSM 17/11/2026

@@ -2,14 +2,13 @@ import collections
 import csv
 import re
 import unicodedata
-
 import networkx as nx
 import openpyxl
 
 from rag_config import ROOT
 
 XLSX = ROOT / "data" / "reference" / "Liste 40 medicaments final.xlsx"
-SORTIE = ROOT / "data" / "kg"
+SORTIE = ROOT / "data" / "knowledge_graph"
 
 
 def norm(s):
@@ -29,7 +28,7 @@ for i, r in enumerate(ws.iter_rows(min_row=2, values_only=True), start=2):
                        str(r[6]).strip(), str(r[7] or "").strip(), str(r[8] or "").strip()))
 
 g = nx.MultiDiGraph()
-rel = []  # (sujet, predicat, objet, source)
+rel = []  
 premiere = {}
 for i, classe, dci, atc, nom, forme, dosage in lignes:
     p, d = f"prod:{i}", f"dci:{norm(dci)}"
@@ -64,7 +63,7 @@ for (_, _), idx in groupes.items():
 for s, p, o, src in rel:
     g.add_edge(s, o, predicat=p, source=src)
 SORTIE.mkdir(parents=True, exist_ok=True)
-nx.write_graphml(g, str(SORTIE / "kg_graph.graphml"))
+nx.write_graphml(g, str(SORTIE / "knowledge_graph.graphml"))
 with open(SORTIE / "relations_graph.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)
     w.writerow(["sujet", "predicat", "objet", "source"])
@@ -99,10 +98,21 @@ dci_c = next((v for _, v, d in g.out_edges(card[0], data=True)), None) if card e
 atc_c = [(g.nodes[v]["label"], d["predicat"]) for _, v, d in g.out_edges(dci_c, data=True)] if dci_c else []
 
 md = ["# Graphe de connaissances — semaine 3\n",
-      f"Construit par `src/kg_graph.py` à partir de la nomenclature (Excel, août 2026), au niveau de la **présentation** "
+      f"Construit par `src/build_kg.py` à partir de la nomenclature (Excel, août 2026), au niveau de la **présentation** "
       f"(une ligne = un nœud Produit avec forme et dosage).\n",
       f"**{g.number_of_nodes()} nœuds** : " + ", ".join(f"{n} {t}" for t, n in nb_noeuds.items())
       + f". **{len(rel)} relations**, dont {sans_source} sans source.\n",
+      "## 0. Ontologie minimale\n",
+      "**Entités (4 classes)**\n", "| Classe | Rôle | Identifiant | Source |", "|---|---|---|---|",
+      "| Produit | une présentation commerciale (nom, forme, dosage) | `prod:<ligne Excel>` | une ligne de la nomenclature |",
+      "| DCI | substance active | `dci:<nom normalisé>` | colonne DCI |",
+      "| CodeATC | code ATC de la substance | `atc:<code>` | colonne Code ATC |",
+      "| ClasseTherapeutique | classe de la liste des 40 médicaments | `classe:<nom normalisé>` | colonne Classe |\n",
+      "**Relations (4 prédicats)**\n", "| Relation | Domaine → Portée | Sens | Sens métier |", "|---|---|---|---|",
+      "| aPourDCI | Produit → DCI | orientée | le produit contient cette substance |",
+      "| aPourATC | DCI → CodeATC | orientée | classification ATC de la substance |",
+      "| appartientAClasse | DCI → ClasseTherapeutique | orientée | classe thérapeutique de la substance |",
+      "| memeDCIMemeDosage | Produit ↔ Produit | symétrique | même DCI et même dosage (équivalence à vérifier par un pharmacien) |\n",
       "## 1. Relations par type (chacune a sa source)\n", "| Relation | Nombre | Source de chaque relation |", "|---|---|---|",
       f"| aPourDCI | {nb_rel['aPourDCI']} | ligne de la nomenclature du produit |",
       f"| aPourATC | {nb_rel['aPourATC']} | 1re ligne de la DCI dans la nomenclature |",
@@ -110,15 +120,32 @@ md = ["# Graphe de connaissances — semaine 3\n",
       f"| memeDCIMemeDosage (équivalences) | {nb_rel['memeDCIMemeDosage']} | les deux lignes qui s'équivalent |",
       f"| **Total** | **{len(rel)}** | |\n",
       "Les équivalences sont stockées une seule fois par paire (relation symétrique). "
-      "Les chiffres de l'enseignant (757 nœuds, 4 210 relations) viennent d'une autre définition de l'équivalence "
-      "et d'une autre version du fichier : ils ne sont pas reproductibles avec les fichiers fournis.\n",
+      "Les chiffres de référence de l'enseignant (757 nœuds, 4 210 relations) viennent d'une autre définition de l'équivalence "
+      "et/ou d'une autre version du fichier : avec le fichier Excel fourni et la définition « même DCI + même dosage », "
+      "on obtient 759 nœuds et 3 258 relations ; l'écart n'est pas reproductible.\n",
       "## 2. Trois requêtes d'exemple\n",
       "**R1 — 1 saut.** Produits de la DCI bisoprolol : `(Produit)-[aPourDCI]->(dci:bisoprolol)`\n",
-      f"{len(bis)} présentations : " + ", ".join(sorted({g.nodes[n]['label'] for n in bis})[:15]) + "\n",
+      f"{len(bis)} présentations ({len({g.nodes[n]['label'] for n in bis})} noms distincts ; un même nom peut avoir plusieurs formes) : " + ", ".join(sorted({g.nodes[n]['label'] for n in bis})) + "\n",
       "**R2 — 2 sauts (équivalences).** Équivalents d'AMLOR 5 mg : `(AMLOR)-[memeDCIMemeDosage]-(Produit)`\n",
-      f"{len(set(equiv))} équivalents : " + ", ".join(sorted({etiq(n) for n in equiv})[:12])
+      f"{len(set(equiv))} équivalents (un même nom peut apparaître deux fois : lignes Excel différentes) : " + ", ".join(sorted(etiq(n) + f" [ligne {g.nodes[n]['ligne']}]" for n in set(equiv)))
       + "\n\nÀ vérifier par le pharmacien : même DCI et même dosage ne prouve pas un générique officiel.\n",
       "**R3 — 2 sauts (classification).** Code ATC et classe de CARDENSIEL : `(CARDENSIEL)-[aPourDCI]->(DCI)-[aPourATC | appartientAClasse]->(…)`\n",
       f"DCI : {g.nodes[dci_c]['label'] if dci_c else '?'} ; " + ", ".join(f"{a} ({p})" for a, p in atc_c) + "\n"]
-(ROOT / "docs" / "evaluation" /"semaine 3" / "kg_graph.md").write_text("\n".join(md), encoding="utf-8")
+md_path = (
+    ROOT
+    / "docs"
+    / "evaluation"
+    / "semaine 3"
+    / "knowledge_graph.md"
+)
+
+md_path.parent.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+md_path.write_text(
+    "\n".join(md),
+    encoding="utf-8"
+)
 print("\n".join(md))

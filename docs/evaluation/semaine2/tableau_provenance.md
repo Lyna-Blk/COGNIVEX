@@ -6,21 +6,21 @@ Règle demandée : au moins 3 sources par DCI, dont une officielle, avec URL et 
 |---|---|---|---|---|
 | ACIDE ACETYLSALICYLIQUE | 4 | 3 | 1 | conforme |
 | AMLODIPINE | 4 | 3 | 11 | conforme |
-| AMOXICILLINE | 7 | 5 | 7 | conforme |
-| AMOXICILLINE + ACIDE CLAVULANIQUE | 6 | 5 | 7 | conforme |
+| AMOXICILLINE | 5 | 3 | 7 | conforme |
+| AMOXICILLINE + ACIDE CLAVULANIQUE | 4 | 3 | 7 | conforme |
 | ATÉNOLOL | 3 | 3 | 2 | conforme |
 | AZITHROMYCINE | 5 | 3 | 2 | conforme |
 | BISOPROLOL | 3 | 3 | 2 | conforme |
-| CEFTRIAXONE | 5 | 5 | 2 | conforme |
+| CEFTRIAXONE | 4 | 4 | 2 | conforme |
 | CIPROFLOXACINE | 6 | 3 | 2 | conforme |
 | CLARITHROMYCINE | 6 | 3 | 2 | conforme |
 | CLINDAMYCINE | 4 | 3 | 8 | conforme |
-| COTRIMOXAZOLE | 6 | 5 | 2 | conforme |
-| CÉFIXIME | 6 | 5 | 4 | conforme |
-| CÉFUROXIME | 7 | 6 | 6 | conforme |
-| CÉLÉCOXIB | 6 | 4 | 3 | conforme |
+| COTRIMOXAZOLE | 5 | 4 | 2 | conforme |
+| CÉFIXIME | 5 | 4 | 4 | conforme |
+| CÉFUROXIME | 5 | 4 | 6 | conforme |
+| CÉLÉCOXIB | 5 | 3 | 3 | conforme |
 | DICLOFÉNAC | 4 | 4 | 4 | conforme |
-| DOXYCYCLINE | 6 | 5 | 2 | conforme |
+| DOXYCYCLINE | 5 | 4 | 2 | conforme |
 | ÉNALAPRIL | 4 | 3 | 6 | conforme |
 | GENTAMICINE | 5 | 4 | 12 | conforme |
 | HYDROCHLOROTHIAZIDE | 3 | 3 | 0 | INTROUVABLE (aucun document) |
@@ -29,20 +29,20 @@ Règle demandée : au moins 3 sources par DCI, dont une officielle, avec URL et 
 | KÉTOPROFÈNE | 4 | 4 | 4 | conforme |
 | LOSARTAN | 5 | 4 | 7 | conforme |
 | LÉVOFLOXACINE | 6 | 3 | 2 | conforme |
-| MÉTRONIDAZOLE | 6 | 5 | 2 | conforme |
+| MÉTRONIDAZOLE | 5 | 4 | 2 | conforme |
 | MÉLOXICAM | 4 | 4 | 2 | conforme |
 | MÉTHYLDOPA | 3 | 3 | 2 | conforme |
 | NAPROXÈNE | 4 | 4 | 3 | conforme |
 | NIFÉDIPINE | 4 | 4 | 1 | conforme |
 | NÉBIVOLOL | 3 | 3 | 2 | conforme |
-| NÉFOPAM | 6 | 4 | 5 | conforme |
+| NÉFOPAM | 5 | 3 | 5 | conforme |
 | PARACÉTAMOL | 4 | 3 | 5 | conforme |
-| PARACÉTAMOL + CODÉINE | 7 | 5 | 5 | conforme |
+| PARACÉTAMOL + CODÉINE | 5 | 3 | 5 | conforme |
 | PÉRINDOPRIL | 5 | 4 | 6 | conforme |
 | PIROXICAM | 4 | 3 | 7 | conforme |
 | RAMIPRIL | 5 | 4 | 6 | conforme |
 | SPIRONOLACTONE | 3 | 3 | 2 | conforme |
-| TRAMADOL | 7 | 5 | 5 | conforme |
+| TRAMADOL | 5 | 3 | 5 | conforme |
 | VALSARTAN | 3 | 3 | 2 | conforme |
 
 ### ACIDE ACETYLSALICYLIQUE — conforme
@@ -69,29 +69,25 @@ Documents dans le corpus : 11 · sources : 4 dont 3 officielle(s)
 
 ### AMOXICILLINE — conforme
 
-Documents dans le corpus : 7 · sources : 7 dont 5 officielle(s)
+Documents dans le corpus : 7 · sources : 5 dont 3 officielle(s)
 
 | Source | Pays | Officielle | URL | Date |
 |---|---|---|---|---|
 | Nomenclature nationale des produits pharmaceutiques (MIPH, version août 2026) | Algérie | oui | https://www.miph.gov.dz/fr/ | août 2026 |
 | ANPP | Algérie | oui | https://anpp.dz | 17/11/2026 |
 | Base de Données Publique des Médicaments (ANSM) | France | oui | https://base-donnees-publique.medicaments.gouv.fr/ | 18/11/2026 |
-| Base de Données Publique des Médicaments (ANSM) | France | oui | https://base-donnees-publique.medicaments.gouv.fr/ | 18/11/2026 |
-| ANSM | France | oui | https://ansm.sante.fr/ | 17/11/2026 |
 | Dzair Pharma | Algérie | non | https://www.dzairpharma.com/ | 17/11/2026 |
 | American Academy of Pediatrics | États-Unis | non | https://publications.aap.org/pediatrics/ | 18/11/2026 |
 
 ### AMOXICILLINE + ACIDE CLAVULANIQUE — conforme
 
-Documents dans le corpus : 7 · sources : 6 dont 5 officielle(s)
+Documents dans le corpus : 7 · sources : 4 dont 3 officielle(s)
 
 | Source | Pays | Officielle | URL | Date |
 |---|---|---|---|---|
 | Nomenclature nationale des produits pharmaceutiques (MIPH, version août 2026) | Algérie | oui | https://www.miph.gov.dz/fr/ | août 2026 |
 | ANPP | Algérie | oui | https://anpp.dz | 17/11/2026 |
 | Base de Données Publique des Médicaments (ANSM) | France | oui | https://base-donnees-publique.medicaments.gouv.fr/ | 18/11/2026 |
-| Base de Données Publique des Médicaments (ANSM) | France | oui | https://base-donnees-publique.medicaments.gouv.fr/ | 18/11/2026 |
-| ANSM | France | oui | https://ansm.sante.fr/ | 17/11/2026 |
 | Dzair Pharma | Algérie | non | https://www.dzairpharma.com/ | 17/11/2026 |
 
 ### ATÉNOLOL — conforme
@@ -128,13 +124,12 @@ Documents dans le corpus : 2 · sources : 3 dont 3 officielle(s)
 
 ### CEFTRIAXONE — conforme
 
-Documents dans le corpus : 2 · sources : 5 dont 5 officielle(s)
+Documents dans le corpus : 2 · sources : 4 dont 4 officielle(s)
 
 | Source | Pays | Officielle | URL | Date |
 |---|---|---|---|---|
 | MIPH (Ministère de l'Industrie Pharmaceutique) | Algérie | oui | https://www.miph.gov.dz/fr/nomenclature-nationale-des-produits-pharmaceutiques/ | 18/11/2026 |
 | ANPP (Agence Nationale des Produits Pharmaceutiques) | Algérie | oui | https://rcp.anpp.dz | 18/11/2026 |
-| ANSM | France | oui | https://base-donnees-publique.medicaments.gouv.fr | 18/11/2026 |
 | ANSM | France | oui | https://base-donnees-publique.medicaments.gouv.fr | 18/11/2026 |
 | WHO Collaborating Centre for Drug Statistics Methodology | International | oui | https://atcddd.fhi.no/atc_ddd_index/?code=J01DD04 | 18/11/2026 |
 
@@ -177,7 +172,7 @@ Documents dans le corpus : 8 · sources : 4 dont 3 officielle(s)
 
 ### COTRIMOXAZOLE — conforme
 
-Documents dans le corpus : 2 · sources : 6 dont 5 officielle(s)
+Documents dans le corpus : 2 · sources : 5 dont 4 officielle(s)
 
 | Source | Pays | Officielle | URL | Date |
 |---|---|---|---|---|
@@ -185,46 +180,41 @@ Documents dans le corpus : 2 · sources : 6 dont 5 officielle(s)
 | ANPP (Agence Nationale des Produits Pharmaceutiques) | Algérie | oui | https://rcp.anpp.dz | 18/11/2026 |
 | Journal officiel de la République algérienne n° 75 du 13/11/2025 | Algérie | non | https://www.joradp.dz/FTP/jo-francais/2025/F2025075.pdf | 18/11/2026 |
 | ANSM | France | oui | https://base-donnees-publique.medicaments.gouv.fr | 18/11/2026 |
-| ANSM | France | oui | https://base-donnees-publique.medicaments.gouv.fr | 18/11/2026 |
 | WHO Collaborating Centre for Drug Statistics Methodology | International | oui | https://atcddd.fhi.no/atc_ddd_index/?code=J01EE01 | 18/11/2026 |
 
 ### CÉFIXIME — conforme
 
-Documents dans le corpus : 4 · sources : 6 dont 5 officielle(s)
+Documents dans le corpus : 4 · sources : 5 dont 4 officielle(s)
 
 | Source | Pays | Officielle | URL | Date |
 |---|---|---|---|---|
 | Nomenclature nationale des produits pharmaceutiques (MIPH, version août 2026) | Algérie | oui | https://www.miph.gov.dz/fr/ | août 2026 |
 | ANPP | Algérie | oui | https://anpp.dz | 17/11/2026 |
 | Base de Données Publique des Médicaments (ANSM) | France | oui | https://base-donnees-publique.medicaments.gouv.fr/ | 18/11/2026 |
-| ANSM | France | oui | https://ansm.sante.fr/ | 17/11/2026 |
 | Dzair Pharma | Algérie | non | https://www.dzairpharma.com/ | 17/11/2026 |
 | FDA – U.S. Food and Drug Administration | États-Unis | oui | https://www.accessdata.fda.gov/drugsatfda_docs/nda/2012/203195Orig1s000CrossR.pdf | 18/11/2026 |
 
 ### CÉFUROXIME — conforme
 
-Documents dans le corpus : 6 · sources : 7 dont 6 officielle(s)
+Documents dans le corpus : 6 · sources : 5 dont 4 officielle(s)
 
 | Source | Pays | Officielle | URL | Date |
 |---|---|---|---|---|
 | Nomenclature nationale des produits pharmaceutiques (MIPH, version août 2026) | Algérie | oui | https://www.miph.gov.dz/fr/ | août 2026 |
 | ANPP | Algérie | oui | https://anpp.dz | 17/11/2026 |
 | Base de Données Publique des Médicaments (ANSM) | France | oui | https://base-donnees-publique.medicaments.gouv.fr/ | 18/11/2026 |
-| Base de Données Publique des Médicaments (ANSM) | France | oui | https://base-donnees-publique.medicaments.gouv.fr/ | 18/11/2026 |
-| ANSM | France | oui | https://ansm.sante.fr/ | 17/11/2026 |
 | Dzair Pharma | Algérie | non | https://www.dzairpharma.com/ | 17/11/2026 |
 | Conseil National de l'Ordre des Pharmaciens (CNOP) – Information ANSM | France | oui | https://www.ordre.pharmacien.fr/les-communications/focus-sur/les-actualites/la-nouvelle-seringue-doseuse-de-l-antibiotique-zinnat-cefuroxime-buvable-utilise-chez-l-enfant-est-maintenant-graduee-en-millilitres | 18/11/2026 |
 
 ### CÉLÉCOXIB — conforme
 
-Documents dans le corpus : 3 · sources : 6 dont 4 officielle(s)
+Documents dans le corpus : 3 · sources : 5 dont 3 officielle(s)
 
 | Source | Pays | Officielle | URL | Date |
 |---|---|---|---|---|
 | Nomenclature nationale des produits pharmaceutiques (MIPH, version août 2026) | Algérie | oui | https://www.miph.gov.dz/fr/ | août 2026 |
 | ANPP | Algérie | oui | https://anpp.dz | 17/11/2026 |
 | Base de Données Publique des Médicaments (ANSM) | France | oui | https://base-donnees-publique.medicaments.gouv.fr/ | 18/11/2026 |
-| ANSM | France | oui | https://ansm.sante.fr/ | 17/11/2026 |
 | Dzair Pharma | Algérie | non | https://www.dzairpharma.com/ | 17/11/2026 |
 | PubMed | États-Unis | non | https://pubmed.ncbi.nlm.nih.gov/ | 18/11/2026 |
 
@@ -241,14 +231,13 @@ Documents dans le corpus : 4 · sources : 4 dont 4 officielle(s)
 
 ### DOXYCYCLINE — conforme
 
-Documents dans le corpus : 2 · sources : 6 dont 5 officielle(s)
+Documents dans le corpus : 2 · sources : 5 dont 4 officielle(s)
 
 | Source | Pays | Officielle | URL | Date |
 |---|---|---|---|---|
 | MIPH (Ministère de l'Industrie Pharmaceutique) | Algérie | oui | https://www.miph.gov.dz/fr/nomenclature-nationale-des-produits-pharmaceutiques/ | 18/11/2026 |
 | ANPP (Agence Nationale des Produits Pharmaceutiques) | Algérie | oui | https://rcp.anpp.dz | 18/11/2026 |
 | Journal officiel de la République algérienne n° 75 du 13/11/2025 | Algérie | non | https://www.joradp.dz/FTP/jo-francais/2025/F2025075.pdf | 18/11/2026 |
-| ANSM | France | oui | https://base-donnees-publique.medicaments.gouv.fr | 18/11/2026 |
 | ANSM | France | oui | https://base-donnees-publique.medicaments.gouv.fr | 18/11/2026 |
 | WHO Collaborating Centre for Drug Statistics Methodology | International | oui | https://atcddd.fhi.no/atc_ddd_index/?code=J01AA02 | 18/11/2026 |
 
@@ -344,14 +333,13 @@ Documents dans le corpus : 2 · sources : 6 dont 3 officielle(s)
 
 ### MÉTRONIDAZOLE — conforme
 
-Documents dans le corpus : 2 · sources : 6 dont 5 officielle(s)
+Documents dans le corpus : 2 · sources : 5 dont 4 officielle(s)
 
 | Source | Pays | Officielle | URL | Date |
 |---|---|---|---|---|
 | MIPH (Ministère de l'Industrie Pharmaceutique) | Algérie | oui | https://www.miph.gov.dz/fr/nomenclature-nationale-des-produits-pharmaceutiques/ | 18/11/2026 |
 | ANPP (Agence Nationale des Produits Pharmaceutiques) | Algérie | oui | https://rcp.anpp.dz | 18/11/2026 |
 | Journal officiel de la République algérienne n° 75 du 13/11/2025 | Algérie | non | https://www.joradp.dz/FTP/jo-francais/2025/F2025075.pdf | 18/11/2026 |
-| ANSM | France | oui | https://base-donnees-publique.medicaments.gouv.fr | 18/11/2026 |
 | ANSM | France | oui | https://base-donnees-publique.medicaments.gouv.fr | 18/11/2026 |
 | WHO Collaborating Centre for Drug Statistics Methodology | International | oui | https://atcddd.fhi.no/atc_ddd_index/?code=J01XD01 | 18/11/2026 |
 
@@ -410,14 +398,13 @@ Documents dans le corpus : 2 · sources : 3 dont 3 officielle(s)
 
 ### NÉFOPAM — conforme
 
-Documents dans le corpus : 5 · sources : 6 dont 4 officielle(s)
+Documents dans le corpus : 5 · sources : 5 dont 3 officielle(s)
 
 | Source | Pays | Officielle | URL | Date |
 |---|---|---|---|---|
 | Nomenclature nationale des produits pharmaceutiques (MIPH, version août 2026) | Algérie | oui | https://www.miph.gov.dz/fr/ | août 2026 |
 | ANPP | Algérie | oui | https://anpp.dz | 17/11/2026 |
 | Base de Données Publique des Médicaments (ANSM) | France | oui | https://base-donnees-publique.medicaments.gouv.fr/ | 17/11/2026 |
-| ANSM | France | oui | https://ansm.sante.fr/ | 17/11/2026 |
 | Dzair Pharma | Algérie | non | https://www.dzairpharma.com/ | 17/11/2026 |
 | PubMed | États-Unis | non | https://pubmed.ncbi.nlm.nih.gov/ | 18/11/2026 |
 
@@ -434,15 +421,13 @@ Documents dans le corpus : 5 · sources : 4 dont 3 officielle(s)
 
 ### PARACÉTAMOL + CODÉINE — conforme
 
-Documents dans le corpus : 5 · sources : 7 dont 5 officielle(s)
+Documents dans le corpus : 5 · sources : 5 dont 3 officielle(s)
 
 | Source | Pays | Officielle | URL | Date |
 |---|---|---|---|---|
 | Nomenclature nationale des produits pharmaceutiques (MIPH, version août 2026) | Algérie | oui | https://www.miph.gov.dz/fr/ | août 2026 |
 | ANPP | Algérie | oui | https://anpp.dz | 17/11/2026 |
 | Base de Données Publique des Médicaments (ANSM) | France | oui | https://base-donnees-publique.medicaments.gouv.fr/ | 18/11/2026 |
-| Base de Données Publique des Médicaments (ANSM) | France | oui | https://base-donnees-publique.medicaments.gouv.fr/ | 17/11/2026 |
-| ANSM | France | oui | https://ansm.sante.fr/ | 17/11/2026 |
 | Dzair Pharma | Algérie | non | https://www.dzairpharma.com/ | 17/11/2026 |
 | PubMed | États-Unis | non | https://pubmed.ncbi.nlm.nih.gov/ | 18/11/2026 |
 
@@ -493,15 +478,13 @@ Documents dans le corpus : 2 · sources : 3 dont 3 officielle(s)
 
 ### TRAMADOL — conforme
 
-Documents dans le corpus : 5 · sources : 7 dont 5 officielle(s)
+Documents dans le corpus : 5 · sources : 5 dont 3 officielle(s)
 
 | Source | Pays | Officielle | URL | Date |
 |---|---|---|---|---|
 | Nomenclature nationale des produits pharmaceutiques (MIPH, version août 2026) | Algérie | oui | https://www.miph.gov.dz/fr/ | août 2026 |
 | ANPP | Algérie | oui | https://anpp.dz | 17/11/2026 |
 | Base de Données Publique des Médicaments (ANSM) | France | oui | https://base-donnees-publique.medicaments.gouv.fr/ | 18/11/2026 |
-| Base de Données Publique des Médicaments (ANSM) | France | oui | https://base-donnees-publique.medicaments.gouv.fr/ | 18/11/2026 |
-| ANSM | France | oui | https://ansm.sante.fr/ | 17/11/2026 |
 | Dzair Pharma | Algérie | non | https://www.dzairpharma.com/ | 17/11/2026 |
 | PubMed | États-Unis | non | https://pubmed.ncbi.nlm.nih.gov/ | 18/11/2026 |
 

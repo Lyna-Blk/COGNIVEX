@@ -1,17 +1,31 @@
 ﻿question,BM25,Semantic,Hybrid
 Q1,True,False,True
-Q2,True,False,False
+Q2,True,True,True
 Q3,False,True,True
 Q4,True,True,True
 Q5,True,True,True
 Q6,False,False,False
 Q7,Not applicable,Not applicable,Not applicable
 Q8,Not applicable,Not applicable,Not applicable
-Q9,True,False,False
-Q10,False,True,True
+Q9,True,True,True
+Q10,False,False,False
 Q11,True,True,True
 Q12,True,True,True
 Q13,True,True,True
 Q14,True,True,True
 Q15,Not applicable,Not applicable,Not applicable
 Q16,Not applicable,Not applicable,Not applicable
+Q17,False,False,False
+Q18,False,False,False
+Q19,False,False,False
+Q20,False,False,False
+Q21,False,False,False
+Q22,False,False,False
+Q23,True,False,False
+Q24,False,False,False
+Q25,False,False,False
+Q26,False,False,False
+Q27,Not applicable,Not applicable,Not applicable
+Q28,True,False,True
+Q29,True,False,True
+Q30,Not applicable,Not applicable,Not applicable

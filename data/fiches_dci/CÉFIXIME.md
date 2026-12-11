@@ -38,7 +38,10 @@
 - Nomenclature nationale des produits pharmaceutiques (MIPH, version août 2026) — présence, noms commerciaux, formes, dosages, code ATC (via le fichier Excel du cours) — Algérie — https://www.miph.gov.dz/fr/ — août 2026
 - ANPP — recherche du RCP et de la notice algériens (document ANPP non trouvé) — Algérie — https://anpp.dz — 17/11/2026
 - Base de Données Publique des Médicaments (ANSM) — RCP et notice de CEFIXIME ALMUS 200 mg, comprimé pelliculé (mise à jour ANSM : 06/05/2026) — France — https://base-donnees-publique.medicaments.gouv.fr/ — consulté le 18/11/2026
+<<<<<<< HEAD
 - ANSM — RCP et notice du médicament. — France — https://ansm.sante.fr/ — 17/11/2026
+=======
+>>>>>>> origin/main
 - Dzair Pharma — Code et classification ATC du médicament. — Algérie — https://www.dzairpharma.com/ — 17/11/2026
 - FDA – U.S. Food and Drug Administration — Cross Discipline Team Leader Review résumant les études cliniques publiées sur l'efficacité du céfixime dans les infections urinaires et respiratoires. — États-Unis — https://www.accessdata.fda.gov/drugsatfda_docs/nda/2012/203195Orig1s000CrossR.pdf — 18/11/2026
 
