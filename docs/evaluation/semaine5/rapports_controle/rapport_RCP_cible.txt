@@ -1,0 +1,357 @@
+
+======================================================================
+AMLODIPINE
+======================================================================
+PDF trouv?s: 11
+
+FICHIER: data\corpus\amlodipine\source-amdolipine rcp.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\amlodipine\source-amdolipine-daily med -rcp.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\amlodipine\source-amlodopine-notice.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\amlodipine\Source-info -amlodipline.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\amlodipine\amlibon\source-generique.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\amlodipine\amlibon\source-interaction.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\amlodipine\amlodal\source -generique.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\amlodipine\amlodal\source amlodal interaction.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\amlodipine\mibral\RCP-MIBRL.pdf
+
+PAGE 1 | TERME diuretiques
+ conversion de 
+l’angiotensine. dans l’angor, mibral® peut etre utilise en monotherapie ou en association avec 
+d’autres anti-angineux chez les patients presentant un angor refractaire aux derives nitres et/ou a 
+des doses adequates de betabloquants. 
+aucun ajustement posologique d’mibral® n’est necessaire lors de l’administration 
+concomitante de diuretiques thiazidiques, de betabloquants et d’inhibiteurs de l’enzyme de 
+conversion de l’angiotensine. 
+ 
+
+
+PAGE 3 | TERME dantrolene
+ulier avec des inducteurs puissants du cyp3a4 (par exemple, rifampicine, millepertuis 
+[hypericum perforatum]). 
+l’administration d’amlodipine avec du pamplemousse ou du jus de pamplemousse n’est pas 
+recommandee, car la biodisponibilite peut etre augmentee chez certains patients, ce qui peut 
+entrainer une augmentation des effets hypotenseurs. 
+o dantrolene (perfusion) 
+
+
+PAGE 4 | TERME dantrolene
+acteristiques du produit 
+4 
+ 
+email : contact@ldmgroupe.com 
+constantine :  oued hamimime – 25100 el khroub – tel.: 031 95 53 03 &  95 53 04   fax.: 031 95 51 82 
+ 
+chez l’animal, une fibrillation ventriculaire et un collapsus cardiovasculaire letaux ont ete observes 
+en association avec une hyperkaliemie apres l’administration de verapamil et de dantrolene iv. 
+compte tenu du risque d’hyperkaliemie, il est recommande d’eviter l’administration concomitante 
+d’inhibiteurs calciques comme l’amlodipine chez les patients susceptibles de presenter une 
+hyperthermie maligne et dans la prise en charge de l’hyperthermie maligne. 
+ 
+effets de l’amlodipine sur d’autres medicaments 
+les effets hypotenseurs de l’amlodipine s’ajoutent a ceux d’autres medicaments presentant des 
+proprietes antihypertensives. 
+o tacrolimus 
+il existe un risque d’augmentation des concentrations plasmatiques de tacrolimus en cas 
+d’administration concomitante avec l’amlodipine, mais le mecanisme pharmacocinetique de cette 
+interaction n’est pas entierement compris. afin d’eviter une toxicite du tacrolimus, l’administration 
+d’amlodipine a un patient traite par tacrolimus impose la surveillance des concentrations 
+plasmatiques de tacrolimus et un ajustement posolo
+
+PAGE 8 | TERME diuretiques
+o limit occurrences of thrombosis, comparaison de 
+l’amlodipine et de l’enalapril dans la limitation des episodes de thrombose). parmi ces patients, 663 
+ont ete traites par de l’amlodipine 5-10 mg, 673 ont ete traites par de l’enalapril 10-20 mg, et 655 
+par placebo, en complement d’un traitement standard par les statines, les betabloquants, les 
+diuretiques et l’aspirine pendant deux ans. les principaux resultats d’efficacite sont presentes dans 
+le tableau 1. les resultats indiquent que le traitement par l’amlodipine a ete associe a un nombre 
+moins important d’hospitalisations pour angor et de procedures de revascularisation chez les 
+patients atteints de coronaropathies. 
+tableau 1. incidence des criteres d’evaluation cliniques significatifs de l’etude camelot 
+taux d’evenements cardiovasculaires, 
+nombre (%) 
+amlodipine versus placebo 
+criteres d’evaluation 
+amlodipine placebo 
+enalapril 
+risque relatif (ic 
+a 95 %) 
+valeur de p 
+critere principal 
+ 
+ 
+ 
+ 
+ 
+
+
+PAGE 9 | TERME diuretiques
+v ont montre que l’amlodipine 
+n’entrainait aucune deterioration clinique de la tolerance a l’effort, de la fraction d’ejection 
+ventriculaire gauche et de la symptomatologie clinique. 
+une etude controlee versus placebo (praise) concue pour evaluer des patients atteints 
+d’insuffisance cardiaque de classes nyha iii-iv recevant de la digoxine, des diuretiques et des 
+inhibiteurs de l’eca a montre que l’amlodipine n’entrainait pas d’augmentation du risque de 
+mortalite ou de mortalite et de morbidite combinees avec l’insuffisance cardiaque. 
+dans une etude de suivi a long terme controlee versus placebo (praise-2) sur l’amlodipine chez 
+des patients atteints d’insuffisance cardiaque de classes nyha iii et iv sans symptomes cliniques 
+ni resultats objectifs suggerant ou sous-jacents a une maladie ischemique, traites par des doses 
+stables d’inhibiteurs de l’eca, de digitaliques et de diuretiques, l’amlodipine n’a eu aucun effet sur 
+la mortalite cardiovasculaire totale. dans cette meme population, l’amlodipine a ete associe a une 
+augmentation des notifications d’œdeme pulmonaire. 
+ 
+etude sur le traitement preventif de l’insuffisance cardiaque (treatment to prevent heart 
+attack trial, allhat) 
+l’etude allhat (antihypertensive and l
+
+FICHIER: data\corpus\amlodipine\mibral\source-mibral generique.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\amlodipine\mibral\source-mibral interactiob.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+======================================================================
+PERINDOPRIL
+======================================================================
+PDF trouv?s: 6
+
+FICHIER: data\corpus\perindopril\coversyl\source interaction.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\perindopril\coversyl\source-generique-.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\perindopril\perindopril\generique.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\perindopril\perindopril\interaction.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\perindopril\perindopril\source rcp. prindoprile.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\perindopril\perindosyl\iteraction-source.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+======================================================================
+LOSARTAN
+======================================================================
+PDF trouv?s: 6
+
+FICHIER: data\corpus\losartan\dailymed-losartan.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\losartan\info-losartan.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\losartan\LOSartan anpp.pdf
+
+PAGE 2 | TERME insuline
+ne fois par jour. en fonction de la reponse 
+tensionnelle, la dose pourra etre augmentee a 100 mg une fois par jour, un mois apres le 
+debut du traitement. lazartan® peut etre administre avec d'autres antihypertenseurs 
+(diuretiques, inhibiteurs calciques, alpha- ou betabloquants et antihypertenseurs d'action 
+centrale par exemple) ainsi qu'avec l'insuline et d'autres hypoglycemiants couramment 
+
+
+PAGE 2 | TERME diuretiques
+ients. l'effet antihypertenseur maximal est atteint dans les 3 a 6 semaines 
+suivant le debut du traitement. chez certains patients, l'augmentation de la posologie a 
+100 mg une fois par jour (le matin) peut permettre d'accroitre l'efficacite therapeutique. 
+lazartan® peut etre administre avec d'autres antihypertenseurs, particulierement 
+avec des diuretiques (hydrochlorothiazide par exemple). 
+hypertension chez les enfants et adolescents 
+les donnees concernant l'efficacite et la securite d'emploi du losartan dans le traitement 
+de l'hypertension chez les enfants et adolescents de 6 a 16 ans sont limitees (des donnees 
+pharmacocinetiques limitees sont disponibles chez l'enfant hypertendu age de plus d'un 
+mois). 
+chez les patients capables d'avaler des comprimes, la posologie recommandee est de 25 
+mg une fois par jour pour un poids corporel compris entre 20 et 50 kg. dans des cas 
+exceptionnels, la posologie pourra etre augmentee jusqu'a une dose maximale de 50 mg 
+une fois par jour. la posologie doit etre adaptee en fonction de la reponse tensionnelle. 
+chez les patients de plus de 50 kg, la dose habituelle est de 50 mg une fois par jour. 
+dans des cas exceptionnels, la posologie peut etre adaptee jusqu'a une dose maximale 
+de 
+
+PAGE 3 | TERME sulfamides
+ 
+ 
+annexe i 
+    resume des caracteristiques du produit 
+ 
+ 
+email : contact@ldmgroupe.com  
+constantine :  z.i oued hamimime – 25100 el khroub – tel. : 030 30 73 63 & 030 30 71 88 
+utilises (par exemple sulfamides hypoglycemiants, glitazones et inhibiteurs de la 
+glucosidase). 
+ 
+insuffisance cardiaque 
+la posologie initiale habituelle de losartan est de 12,5 mg une fois par jour. la posologie 
+sera generalement augmentee chaque semaine (a savoir 12,5 mg par jour, 25 mg par 
+jour, 50 mg par jour) jusqu'a la dose d'entretien habituelle de 50 mg une fois par jour, si 
+elle est toleree par le patient. 
+reduction du risque d'accident vasculaire cerebral chez les patients hypertendus 
+presentant une hypertrophie ventriculaire gauche a l'electrocardiogramme 
+la posologie initiale habituelle est de 50 mg de lazartan® une fois par jour. une 
+faible dose d'hydrochlorothiazide sera ajoutee et/ou la dose de lazartan® sera 
+augmentee a 100 mg une fois par jour en fonction de la reponse tensionnelle. 
+utilisation chez les patients presentant une hypovolemie 
+chez les patients presentant une hypovole
+
+PAGE 3 | TERME diuretiques
+tuelle est de 50 mg de lazartan® une fois par jour. une 
+faible dose d'hydrochlorothiazide sera ajoutee et/ou la dose de lazartan® sera 
+augmentee a 100 mg une fois par jour en fonction de la reponse tensionnelle. 
+utilisation chez les patients presentant une hypovolemie 
+chez les patients presentant une hypovolemie (par exemple ceux recevant des 
+diuretiques a fortes doses), il convient d'instaurer le traitement a la posologie de 25 mg 
+une fois par jour  
+utilisation chez les patients insuffisants renaux et patients hemodialyses 
+aucune adaptation de la posologie initiale n'est necessaire chez les patients atteints 
+d'insuffisance renale et chez les patients hemodialyses. 
+utilisation chez les patients insuffisants hepatiques 
+une dose plus faible doit etre envisagee chez les patients ayant des antecedents 
+d'insuffisance hepatique. il n'y a pas d'experience clinique chez les patients atteints 
+d'insuffisance hepatique severe. le losartan est donc contre-indique chez les patients 
+atteints d'insuffisance hepatique severe. 
+utilisation chez les sujets ages 
+une posologie initiale de 25 mg devra etre envisagee chez les patients de plus de 75 ans 
+bien qu'aucun ajustement posologique ne soit habituellement necessaire chez ces 
+pati
+
+PAGE 4 | TERME diuretiques
+ dans le groupe traite par 
+losartan que dans le groupe recevant le placebo. les concentrations plasmatiques de 
+potassium ainsi que la clairance de la creatinine devront donc etre etroitement 
+surveillees, en particulier chez les patients atteints d'insuffisance cardiaque et ayant une 
+clairance de la creatinine comprise entre 30 et 50 ml/mn. les diuretiques epargneurs de 
+potassium, les supplements potassiques, les substituts de sel contenant du potassium ou 
+d’autres medicaments susceptibles d’augmenter la kaliemie (par exemple les 
+medicaments contenant du trimethoprime) ne doivent pas etre utilises en association 
+avec le losartan (voir rubrique 4.5). 
+insuffisance hepatique 
+compte tenu des donnees pharmacocinetiques mettant en evidence une augmentation 
+significative des concentrations plasmatiques du losartan chez les patients cirrhotiques, 
+
+
+PAGE 7 | TERME spironolactone
+d'exposition n'a ete observee en cas d'administration concomitante 
+avec la fluvastatine (un inhibiteur faible du cyp2c9). 
+comme avec d'autres medicaments qui inhibent l'angiotensine ii ou ses effets, 
+l'administration concomitante de medicaments retenant le potassium (par exemple les 
+diuretiques epargneurs de potassium : amiloride, triamterene, spironolactone) ou 
+susceptibles d'augmenter les taux de potassium, (par exemple l'heparine), de 
+supplements potassiques ou de substituts de sel contenant du potassium peut provoquer 
+une elevation de la kaliemie. une administration concomitante est deconseillee. 
+des augmentations reversibles de la lithemie avec ou sans phenomene toxique associe 
+ont ete rapportees lors de l'administration concomitante de lithium et d'iec. de tres rares 
+cas ont egalement ete rapportes avec les antagonistes des recepteurs de l'angiotensine ii. 
+
+
+PAGE 7 | TERME diuretiques
+nique de cet effet est inconnue. aucune 
+difference en termes d'exposition n'a ete observee en cas d'administration concomitante 
+avec la fluvastatine (un inhibiteur faible du cyp2c9). 
+comme avec d'autres medicaments qui inhibent l'angiotensine ii ou ses effets, 
+l'administration concomitante de medicaments retenant le potassium (par exemple les 
+diuretiques epargneurs de potassium : amiloride, triamterene, spironolactone) ou 
+susceptibles d'augmenter les taux de potassium, (par exemple l'heparine), de 
+supplements potassiques ou de substituts de sel contenant du potassium peut provoquer 
+une elevation de la kaliemie. une administration concomitante est deconseillee. 
+des augmentations reversibles de la lithemie avec ou sans phenomene toxique associe 
+ont ete rapportees lors de l'administration concomitante de lithium et d'iec. de tres rares 
+cas ont egalement ete rapportes avec les antagonistes des recepteurs de l'angiotensine ii. 
+
+
+PAGE 8 | TERME anti-inflammatoires
+mime – 25100 el khroub – tel. : 030 30 73 63 & 030 30 71 88 
+la prudence s'impose en cas de co-administration de lithium et de losartan. si cette 
+association s'avere indispensable, il est recommande de surveiller la lithemie. 
+l'effet antihypertenseur peut etre diminue en cas d'administration concomitante 
+d'antagonistes de l'angiotensine ii et d'anti-inflammatoires non steroidiens (inhibiteurs 
+selectifs de la cox-2, acide acetylsalicylique utilise a des doses anti-inflammatoires et 
+ains non selectifs). chez les patients presentant une insuffisance renale preexistante, 
+la co-administration d'antagonistes de l'angiotensine ii ou de diuretiques et d'ains peut 
+entrainer une aggravation de la fonction renale, avec possibilite d'insuffisance renale 
+aigue, et une augmentation du potassium serique. l'association doit etre administree 
+avec prudence, en particulier chez le sujet age. les patients doivent etre hydrates de 
+facon adaptee et il convient de controler la fonction renale en debut de traitement et 
+regulierement ensuite. 
+des donnees d’etudes cliniques ont montre qu’un double blocage du systeme-renine-
+angiotensine-aldosterone (sraa) par co-administration d’un iec, d’un antagoniste des 
+recepteurs de l'angiotensine ii ou d
+
+PAGE 8 | TERME acetylsalicylique
+se en cas de co-administration de lithium et de losartan. si cette 
+association s'avere indispensable, il est recommande de surveiller la lithemie. 
+l'effet antihypertenseur peut etre diminue en cas d'administration concomitante 
+d'antagonistes de l'angiotensine ii et d'anti-inflammatoires non steroidiens (inhibiteurs 
+selectifs de la cox-2, acide acetylsalicylique utilise a des doses anti-inflammatoires et 
+ains non selectifs). chez les patients presentant une insuffisance renale preexistante, 
+la co-administration d'antagonistes de l'angiotensine ii ou de diuretiques et d'ains peut 
+entrainer une aggravation de la fonction renale, avec possibilite d'insuffisance renale 
+aigue, et une augmentation du potassium serique. l'association doit etre administree 
+avec prudence, en particulier chez le sujet age. les patients doivent etre hydrates de 
+facon adaptee et il convient de controler la fonction renale en debut de traitement et 
+regulierement ensuite. 
+des donnees d’etudes cliniques ont montre qu’un double blocage du systeme-renine-
+angiotensine-aldosterone (sraa) par co-administration d’un iec, d’un antagoniste des 
+recepteurs de l'angiotensine ii ou de l’aliskiren est associe a une frequence plus elevee 
+d’effets indesirables te
+
+PAGE 8 | TERME diuretiques
+n concomitante 
+d'antagonistes de l'angiotensine ii et d'anti-inflammatoires non steroidiens (inhibiteurs 
+selectifs de la cox-2, acide acetylsalicylique utilise a des doses anti-inflammatoires et 
+ains non selectifs). chez les patients presentant une insuffisance renale preexistante, 
+la co-administration d'antagonistes de l'angiotensine ii ou de diuretiques et d'ains peut 
+entrainer une aggravation de la fonction renale, avec possibilite d'insuffisance renale 
+aigue, et une augmentation du potassium serique. l'association doit etre administree 
+avec prudence, en particulier chez le sujet age. les patients doivent etre hydrates de 
+facon adaptee et il convient de controler la fonction renale en debut de traitement et 
+regulierement ensuite. 
+des donnees d’etudes cliniques ont montre qu’un double blocage du systeme-renine-
+angiotensine-aldosterone (sraa) par co-administration d’un iec, d’un antagoniste des 
+recepteurs de l'angiotensine ii ou de l’aliskiren est associe a une frequence plus elevee 
+d’effets indesirables tels que hypotension, hyperkaliemie et alteration de la fonction 
+renale (incluant l'insuffisance renale aigue), comparee a l'utilisation d'un seul agent 
+agissant sur le sraa (voir rubriques 4.3, 4.4 et 5.1).  
+le j
+
+PAGE 15 | TERME diuretiques
+plement d'un traitement antihypertenseur conventionnel, a l'exclusion des iec et 
+des antagonistes de l'angiotensine ii. 
+les investigateurs devaient augmenter la posologie du medicament etudie a 100 mg par 
+jour si besoin ; 72 % des patients ont pris la dose de 100 mg par jour pendant la plus 
+grande partie de l'etude. d'autres antihypertenseurs (diuretiques, inhibiteurs calciques, 
+alpha- et betabloquants ainsi qu'antihypertenseurs d'action centrale) etaient autorises 
+dans les deux groupes en traitement d'appoint selon les besoins. les patients ont ete 
+suivis pendant des periodes allant jusqu'a 4,6 ans (3,4 ans en moyenne). 
+le critere principal de l'etude etait un critere composite comprenant le doublement de 
+la creatininemie, l'evolution vers l'insuffisance renale terminale (necessite de dialyse ou 
+de transplantation) ou le deces. 
+
+
+FICHIER: data\corpus\losartan\notice-losartan.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\losartan\rcp-losartan.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF
+
+FICHIER: data\corpus\losartan\cozzar\cozaar interaction.pdf
+AUCUN TERME TROUVE DANS LE TEXTE PDF

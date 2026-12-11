@@ -1,0 +1,60 @@
+
+[1/15] dci:amlodipine -> part:dantrolene
+TERMES: ['dantrolene', 'dantrol?ne']
+AUCUN MATCH TEXTE dans les PDF lisibles de ce dossier
+
+[2/15] dci:perindopril -> part:estramustine
+TERMES: ['estramustine']
+AUCUN MATCH TEXTE dans les PDF lisibles de ce dossier
+
+[3/15] dci:perindopril -> part:diuretiquesepargneursdepotassium seulsouassocies
+TERMES: ['diur?tiques ?pargneurs de potassium', 'diuretiques epargneurs de potassium', '?pargneurs de potassium', 'epargneurs de potassium']
+AUCUN MATCH TEXTE dans les PDF lisibles de ce dossier
+
+[4/15] dci:perindopril -> part:sacubitril
+TERMES: ['sacubitril']
+AUCUN MATCH TEXTE dans les PDF lisibles de ce dossier
+
+[5/15] dci:perindopril -> part:sulfamideshypoglycemiants
+TERMES: ['sulfamides hypoglyc?miants', 'sulfamides hypoglycem iants']
+AUCUN MATCH TEXTE dans les PDF lisibles de ce dossier
+
+[6/15] dci:perindopril -> part:spironolactone
+TERMES: ['spironolactone']
+AUCUN MATCH TEXTE dans les PDF lisibles de ce dossier
+
+[7/15] dci:perindopril -> part:insuline
+TERMES: ['insuline']
+AUCUN MATCH TEXTE dans les PDF lisibles de ce dossier
+
+[8/15] dci:perindopril -> part:eplerenone
+TERMES: ['?pl?r?none', 'eplerenone']
+AUCUN MATCH TEXTE dans les PDF lisibles de ce dossier
+
+[9/15] dci:perindopril -> part:diuretiqueshypokaliemiants
+TERMES: ['diur?tiques hypokali?miants', 'diuretiques hypokaliemiants']
+AUCUN MATCH TEXTE dans les PDF lisibles de ce dossier
+
+[10/15] dci:perindopril -> part:anti inflammatoiresnonsteroidiens
+TERMES: ['anti inflammatoires non st?ro?diens', 'anti inflammatoires non steroidien', 'anti-inflammatoires non st?ro?diens']
+AUCUN MATCH TEXTE dans les PDF lisibles de ce dossier
+
+[11/15] dci:perindopril -> part:acideacetylsalicylique
+TERMES: ['acide ac?tylsalicylique', 'acide acetylsalicylique', 'aspirine']
+AUCUN MATCH TEXTE dans les PDF lisibles de ce dossier
+
+[12/15] dci:losartan -> part:eplerenone
+TERMES: ['?pl?r?none', 'eplerenone']
+AUCUN MATCH TEXTE dans les PDF lisibles de ce dossier
+
+[13/15] dci:losartan -> part:diuretiqueshypokaliemiants
+TERMES: ['diur?tiques hypokali?miants', 'diuretiques hypokaliemiants']
+AUCUN MATCH TEXTE dans les PDF lisibles de ce dossier
+
+[14/15] dci:losartan -> part:anti inflammatoiresnonsteroidiens
+TERMES: ['anti inflammatoires non st?ro?diens', 'anti inflammatoires non steroidien', 'anti-inflammatoires non st?ro?diens']
+AUCUN MATCH TEXTE dans les PDF lisibles de ce dossier
+
+[15/15] dci:losartan -> part:acideacetylsalicylique
+TERMES: ['acide ac?tylsalicylique', 'acide acetylsalicylique', 'aspirine']
+AUCUN MATCH TEXTE dans les PDF lisibles de ce dossier

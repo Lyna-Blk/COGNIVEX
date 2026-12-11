@@ -1,0 +1,41 @@
+RAPPORT OCR - PERINDOPRIL
+===========================================================================
+PDF trouves : 6
+Les PDF et CSV originaux ne sont pas modifies.
+
+
+===========================================================================
+FICHIER : data\corpus\perindopril\coversyl\source interaction.pdf
+===========================================================================
+Nombre de pages : 6
+ERREUR : tesseract is not installed or it's not in your PATH. See README file for more information.
+
+===========================================================================
+FICHIER : data\corpus\perindopril\coversyl\source-generique-.pdf
+===========================================================================
+Nombre de pages : 6
+ERREUR : tesseract is not installed or it's not in your PATH. See README file for more information.
+
+===========================================================================
+FICHIER : data\corpus\perindopril\perindopril\generique.pdf
+===========================================================================
+Nombre de pages : 6
+ERREUR : tesseract is not installed or it's not in your PATH. See README file for more information.
+
+===========================================================================
+FICHIER : data\corpus\perindopril\perindopril\interaction.pdf
+===========================================================================
+Nombre de pages : 6
+ERREUR : tesseract is not installed or it's not in your PATH. See README file for more information.
+
+===========================================================================
+FICHIER : data\corpus\perindopril\perindopril\source rcp. prindoprile.pdf
+===========================================================================
+Nombre de pages : 3
+ERREUR : tesseract is not installed or it's not in your PATH. See README file for more information.
+
+===========================================================================
+FICHIER : data\corpus\perindopril\perindosyl\iteraction-source.pdf
+===========================================================================
+Nombre de pages : 6
+ERREUR : tesseract is not installed or it's not in your PATH. See README file for more information.
