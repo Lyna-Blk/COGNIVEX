@@ -1,6 +1,7 @@
 # Rapport d'audit et de chiffres unifiés (Semaine 5)
 
-Ce document réconcilie les chiffres officiels issus des **fichiers finaux du dépôt**, complète le détail question par question de l'expérience **240/40** (`docs/evaluation/semaine2/hit_at_3_exp3.csv`), corrige l'écart signalé dans le `README.md` et explique les différences entre les rapports du projet.
+Ce document réconcilie les chiffres officiels issus des **fichiers finaux du dépôt** (corpus, découpages, vecteurs, graphe de connaissances MIPH, couche interactions) et déclare les outils d'IA utilisés dans le code.  
+Les résultats détaillés **Hit@3** sont centralisés séparément dans [`docs/evaluation/hit3/hit_par_question.md`](../hit3/hit_par_question.md) et [`docs/evaluation/semaine2/hit_at_3_exp1.csv`](../semaine2/hit_at_3_exp1.csv) / [`exp2`](../semaine2/hit_at_3_exp2.csv) / [`exp3`](../semaine2/hit_at_3_exp3.csv).
 
 ---
 
@@ -18,7 +19,7 @@ Vérification directe sur `data/processed/chunks_exp*.jsonl` (via `rag_config.ch
 
 > **Explication des écarts historiques :**
 > - `README.md` affichait encore des totaux d'une exécution antérieure (`5 615`, `3 333`, `2 282`, 152 fichiers) avant la mise à jour de `chunks_exp*.jsonl` (commit `884824f`) ; il a été corrigé.
-> - `docs/evaluation/semaine2/comparaison_tailles_chunks.md` et `.csv` ont été alignés sur `5 286`, `3 159`, `2 171` chunks, `40` DCI et `153` fichiers (seules quelques moyennes/min de mots de l'ancienne passe à `106,3 / 302,1` y subsistent hors `158,3` en exp. 2 du CSV).
+> - `docs/evaluation/semaine2/comparaison_tailles_chunks.md` et `.csv` ont été alignés sur `5 286`, `3 159`, `2 171` chunks et `40` DCI (`153` fichiers cités dans le `.md`), avec d'anciennes moyennes/bornes de mots conservées (`106,3 / 188,3 / 302,1` dans le `.md` ; `106,3 / 158,3 / 302,1` dans le `.csv`).
 > - Les fichiers finaux actuels mesurés directement font foi : **5 286 / 3 159 / 2 171** (`98,3 / 158,3 / 214,5` mots en moyenne après nettoyage `rag_config.charger_chunks()`).
 
 ---
@@ -42,70 +43,7 @@ Vérification directe sur `data/knowledge_graph/knowledge_graph.graphml`, `data/
 
 ---
 
-## 2. Hit@3 question par question — Expérience 3 (`500/75`)
-
-### 2.1 Détail par question (`hit_at_3_exp3.csv` vs `hit3_par_passage/500_75/`)
-
-Sur les **30 questions** (`Q1`–`Q30`), **6 questions** sont attendues en refus (`Q7`, `Q8`, `Q15`, `Q16`, `Q27`, `Q30` → `N/A`) et **24 questions** attendent une réponse avec passage de référence (`Q1`–`Q6`, `Q9`–`Q14`, `Q17`–`Q26`, `Q28`–`Q29`).
-
-| Question | Attendu | `hit_at_3_exp3.csv` (BM25 / Sém. / Hybride) | Rang `evalue_hit3.py` (BM25 / Sém. / Hybride) | Hit@3 `evalue_hit3.py` (BM25 / Sém. / Hybride) |
-|---|---|---|---|---|
-| Q1 | réponse | True / False / True | 1 / 1 / 1 | True / True / True |
-| Q2 | réponse | True / True / True | 1 / 1 / 1 | True / True / True |
-| Q3 | réponse | True / False / True | 7 / 1 / 2 | False / True / True |
-| Q4 | réponse | True / True / True | 1 / 1 / 1 | True / True / True |
-| Q5 | réponse | True / False / True | 2 / — / 1 | True / False / True |
-| Q6 | réponse | False / False / False | — / 8 / 7 | False / False / False |
-| Q7 | refus | N/A | N/A | N/A |
-| Q8 | refus | N/A | N/A | N/A |
-| Q9 | réponse | True / True / True | 1 / 1 / 1 | True / True / True |
-| Q10 | réponse | True / True / True | 7 / 2 / 1 | False / True / True |
-| Q11 | réponse | True / False / False | 1 / 5 / 1 | True / False / True |
-| Q12 | réponse | True / True / True | 2 / 1 / 1 | True / True / True |
-| Q13 | réponse | True / True / True | 1 / — / 4 | True / False / False |
-| Q14 | réponse | True / True / True | 1 / — / 2 | True / False / True |
-| Q15 | refus | N/A | N/A | N/A |
-| Q16 | refus | N/A | N/A | N/A |
-| Q17 | réponse | True / False / False | 3 / — / 9 | True / False / False |
-| Q18 | réponse | False / False / False | 3 / — / 9 | True / False / False |
-| Q19 | réponse | True / False / True | 2 / 5 / 3 | True / False / True |
-| Q20 | réponse | False / False / False | — / — / — | False / False / False |
-| Q21 | réponse | False / False / False | — / — / — | False / False / False |
-| Q22 | réponse | False / False / False | 4 / — / 9 | False / False / False |
-| Q23 | réponse | True / False / True | 1 / — / 3 | True / False / True |
-| Q24 | réponse | False / False / False | 6 / 7 / 2 | False / False / True |
-| Q25 | réponse | False / False / False | — / — / — | False / False / False |
-| Q26 | réponse | False / False / False | 10 / — / — | False / False / False |
-| Q27 | refus | N/A | N/A | N/A |
-| Q28 | réponse | True / False / True | 1 / 1 / 1 | True / True / True |
-| Q29 | réponse | True / False / True | 1 / 1 / 1 | True / True / True |
-| Q30 | refus | N/A | N/A | N/A |
-
-### 2.2 Récapitulatif comparé des totaux Hit@3 (120/20, 240/40, 500/75)
-
-| Source / Périmètre | Découpage | BM25 Hit@3 | Sémantique Hit@3 | Hybride Hit@3 |
-|---|---|---:|---:|---:|
-| `compare_search.py` (`hit_at_3_exp1.csv`, 24 rép.) | 120/20 | 12/24 | 9/24 | 12/24 |
-| `compare_search.py` (`hit_at_3_exp2.csv`, 24 rép.) | 240/40 | 16/24 | 8/24 | 16/24 |
-| `compare_search.py` (`hit_at_3_exp3.csv`, 24 rép.) | **500/75** | **16/24** | **7/24** | **14/24** |
-| `evalue_hit3.py` (`hit_par_question.md`, 24 rép.) | 120/20 | 13/24 | 12/24 | 13/24 |
-| `evalue_hit3.py` (`hit_par_question.md`, 24 rép.) | 240/40 | 14/24 | 12/24 | 14/24 |
-| `evalue_hit3.py` (`hit_par_question.md`, 24 rép.) | **500/75** | **15/24** | **9/24** | **15/24** |
-| `evalue_hit3.py` (sous-ensemble Q1–Q16, 12 rép.) | 120/20 | 9/12 | **10/12** | 10/12 |
-| `evalue_hit3.py` (sous-ensemble Q1–Q16, 12 rép.) | 240/40 | 9/12 | 9/12 | 9/12 |
-| `evalue_hit3.py` (sous-ensemble Q1–Q16, 12 rép.) | **500/75** | 9/12 | **7/12** | 10/12 |
-
-### 2.3 Pourquoi ces écarts existent (explication technique)
-
-1. **Correction de l'affirmation du `README.md` (`10/12` vs `7/12`) :**
-   Le `README.md` écrivait *« L'écart entre les découpages est faible (une question sur 12 au plus...) »*. C'est faux pour la recherche sémantique : entre `120/20` (`10/12`) et `500/75` (`7/12`), l'écart est de **3 questions sur 12** (et sur 24 questions Q1–Q30 dans `hit_par_question.md`, il passe de `12/24` à `9/24`, soit toujours **3 questions**). Ce texte a été corrigé dans `README.md`.
-2. **Pourquoi `hit_at_3_exp*.csv` (`compare_search.py`) diffère de `hit_par_question.md` (`evalue_hit3.py`) :**
-   - `compare_search.py` appelle `construire_requetes` : pour la recherche **sémantique**, il remplace la question française par `traduire_en(question_etendue)` (qui peut perdre des noms de marques ou DCI français comme *COZZAR*, *ACNESTOP*, *amoxicilline* sans clé Groq), et pour **BM25** il répète les termes anglais non dédoublonnés sur `K_SEARCH = 3`.
-   - `evalue_hit3.py` garde au contraire la **question française étendue + termes anglais dédoublonnés** pour les trois méthodes (exploitant le caractère multilingue de `intfloat/multilingual-e5-small`) et évalue `TOP_K = 10` avant de calculer `Hit@3` (`rang ≤ 3`).
-
----
-
-## 3. Déclaration des outils d'IA (conformité)
+## 2. Déclaration des outils d'IA (conformité)
 
 - **LLM utilisé dans le code :** API **Groq** avec le modèle `openai/gpt-oss-120b` (dans `src/pipeline_securite_llm.py`, `src/interface_web.py`, `src/eval_llm_securite.py`, `src/test_llm_sans_RAG.py`, `src/traduction_fr_en.py`).
 - **Embeddings locaux :** `intfloat/multilingual-e5-small` (`sentence-transformers` + `ChromaDB`).

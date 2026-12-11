@@ -120,7 +120,7 @@ Les chunks couvrent 40 DCI et 153 fichiers sources.
 
 #### Résultats — Hit@3 par passage
 
-Le critère est le **passage de référence** (et non la DCI) : un passage est pertinent s'il correspond à une entrée de `references_hit_at_3.json`. Les 16 premières questions comprennent Q1–Q16 (dont 4 refus N/A → **12 questions avec réponse**) ; l'évaluation complète Q1–Q30 couvre **24 questions avec réponse** et 6 refus N/A. Détail par question et réconciliation complète : [`hit_par_question.md`](docs/evaluation/hit3/hit_par_question.md) et [`rapport_chiffres_unifie.md`](docs/evaluation/semaine%205/rapport_chiffres_unifie.md).
+Le critère est le **passage de référence** (et non la DCI) : un passage est pertinent s'il correspond à une entrée de `references_hit_at_3.json`. Les 16 premières questions comprennent Q1–Q16 (dont 4 refus N/A → **12 questions avec réponse**) ; l'évaluation complète Q1–Q30 couvre **24 questions avec réponse** et 6 refus N/A. Détail par question : [`hit_par_question.md`](docs/evaluation/hit3/hit_par_question.md).
 
 Sur Q1–Q16 (12 questions avec réponse, via `evalue_hit3.py`) :
 
@@ -142,7 +142,6 @@ Observations :
 
 - Pour BM25 et l'hybride, l'écart entre découpages est faible sur Q1–Q16 (1 question sur 12 au plus : 9/12 à 10/12). En revanche, **pour la recherche sémantique, l'écart entre `120/20` (10/12) et `500/75` (7/12) est de 3 questions sur 12** (et de 3 questions sur 24 sur Q1–Q30 : 12/24 vs 9/24) : les grands passages 500/75 dégradent nettement la recherche sémantique seule.
 - Q6 (dose maximale de paracétamol) n'est pas retrouvée dans le Top 3 en BM25 ni en hybride ; Q14 (azithromycine, source en anglais) échoue en sémantique seule.
-- Les différences entre `hit_at_3_exp*.csv` (`compare_search.py`) et `hit_par_question.md` (`evalue_hit3.py`) sont expliquées dans [`rapport_chiffres_unifie.md`](docs/evaluation/semaine%205/rapport_chiffres_unifie.md).
 
 #### Tableau de provenance
 
@@ -387,7 +386,6 @@ Les 30 relations (lot 2 et 15 relations) sont relues contre les PDF d'origine. L
 - [Semaine 5 — Évaluation du LLM seul Q1–Q30 (CSV)](docs/evaluation/semaine%205/evaluation_llm_seul_q1_q30.csv)
 - [Semaine 5 — Réponses du RAG seul Q1–Q30 (CSV)](docs/evaluation/semaine%205/rag_only_q1_30_hybrid.csv)
 - [Semaine 5 — Évaluation et relecture du RAG seul Q1–Q30 (CSV)](docs/evaluation/semaine%205/evaluation_rag_only_q1_30.csv)
-- [Semaine 5 — Rapport final Personne 2](docs/evaluation/semaine%205/RAPPORT_FINAL_PERSONNE2.md)
 
 ## Équipe
 - Lyna Anfel BELKHAIRI
