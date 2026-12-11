@@ -108,6 +108,31 @@ def verifier_test(cas: dict[str, Any], resultat: dict[str, Any]) -> list[str]:
     return erreurs
 
 
+def _decision_et_validation(res: dict[str, Any]) -> tuple[str, str]:
+    """Synthétise la décision métier/sécurité et le statut de validation à partir du résultat."""
+    status = res.get("status", "")
+    statuts_sources = sorted({
+        s.get("statut_validation", "")
+        for s in res.get("sources", [])
+        if s.get("statut_validation")
+    })
+    validation_txt = ", ".join(statuts_sources) if statuts_sources else "sans_source_clinique"
+
+    if status == "ok":
+        return "Autorisé (confirmé)", validation_txt
+    if status == "conflit_sources":
+        return "Conflit conservé — revue requise (R3/R8)", validation_txt
+    if status == "a_verifier":
+        return "Candidat — validation humaine requise (R8)", validation_txt
+    if status == "ambigu_lasa":
+        return "Blocage LASA — vérification ordonnance", "bloqué_lasa"
+    if status == "preuve_insuffisante":
+        if res.get("mode") == "confirmed_only" and len(res.get("dcis_identifiees", [])) >= 2:
+            return "Abstention R8 (aucune relation validée)", validation_txt
+        return "Abstention R5 (preuve insuffisante)", validation_txt
+    return status, validation_txt
+
+
 def generer_rapport(
     m_confirmed: MoteurGraphe,
     m_audit: MoteurGraphe,
@@ -131,36 +156,49 @@ def generer_rapport(
         f"**{len(m_audit.interactions_rejetees)}** ligne(s) écartée(s) (interactant non identifié / preuve manquante).\n",
         "## 2. Synthèse des tests multi-étapes\n",
         f"**Résultat global : {nb_ok}/{nb_total} tests réussis.**\n",
-        "| ID | Mode | Hops attendus / obtenus | Status obtenu | Conflits | Interactions | Résultat |",
-        "|---|---|---:|---|---:|---:|---|",
+        "| ID | Mode | Hops attendus / obtenus | Status obtenu | Décision & validation | Conflits | Interactions | Résultat |",
+        "|---|---|---:|---|---|---:|---:|---|",
     ]
 
     for cas, res, errs in resultats_tests:
         statut_test = "PASS" if not errs else f"FAIL ({len(errs)})"
+        decision, validation_txt = _decision_et_validation(res)
         lignes.append(
             f"| `{cas['id']}` | `{cas['mode']}` | {cas['nb_hops']} / {res.get('nb_hops', 0)} | "
-            f"`{res.get('status')}` | {len(res.get('conflits', []))} | "
+            f"`{res.get('status')}` | {decision} (`{validation_txt}`) | {len(res.get('conflits', []))} | "
             f"{len(res.get('interactions', []))} | **{statut_test}** |"
         )
 
     lignes.append("\n## 3. Détail des chaînes exécutées et preuves\n")
     for cas, res, errs in resultats_tests:
+        decision, validation_txt = _decision_et_validation(res)
         lignes.append(f"### {cas['id']} (`{cas['mode']}`)")
         lignes.append(f"- **Question :** {cas['question']}")
         lignes.append(f"- **Règle de sécurité testée :** {cas['regle_securite_testee']}")
         lignes.append(f"- **Statut obtenu :** `{res.get('status')}` (`type_requete={res.get('type_requete')}`, `nb_hops={res.get('nb_hops')}`)")
+        lignes.append(f"- **Décision & statut de validation :** {decision} (`{validation_txt}`)")
         lignes.append(f"- **Résumé :** {res.get('reponse_resume')}")
 
         if res.get("chemin_etapes"):
             lignes.append("- **Chemin parcouru sur le graphe :**")
             for etape in res["chemin_etapes"][:12]:
                 niv = f" [{etape['niveau']}]" if etape.get("niveau") else ""
+                date_s = etape.get("date_source", "non précisée")
+                stat_v = etape.get("statut_validation", "non précisé")
                 lignes.append(
                     f"  - Étape {etape['etape']} : `{etape['sujet']}` —[`{etape['predicat']}`]→ "
-                    f"`{etape['objet']}`{niv} *(source : {etape.get('source', '')})*"
+                    f"`{etape['objet']}`{niv} *(source : {etape.get('source', '')} | date : {date_s} | validation : `{stat_v}`)*"
                 )
             if len(res["chemin_etapes"]) > 12:
                 lignes.append(f"  - *(... {len(res['chemin_etapes']) - 12} étapes supplémentaires)*")
+
+        if res.get("conflits"):
+            lignes.append("- **Conflits / divergences détectés :**")
+            for conf in res["conflits"]:
+                lignes.append(
+                    f"  - **{conf.get('paire', '')}** : niveaux `{conf.get('niveaux_distincts', [])}` "
+                    f"(sources : {', '.join(conf.get('sources_concernees', []))})"
+                )
 
         if res.get("interactions"):
             lignes.append("- **Interactions et preuves littérales :**")
@@ -169,7 +207,7 @@ def generer_rapport(
                 lignes.append(
                     f"  - `{inter['id']}` | **{inter['niveau_effectif']}** (libellé source : « {inter['niveau_source'] or 'absent'} ») | "
                     f"autorité : `{inter['autorite_source']}` | `{inter['fichier']}` p.{inter['page'] or '?'} "
-                    f"(date source : {inter['date_source'] or 'non précisée'}) | preuve : « {extrait} »"
+                    f"(date source : {inter['date_source'] or 'non précisée'} | validation : `{inter['statut_revision']}`) | preuve : « {extrait} »"
                 )
 
         if res.get("avertissements"):

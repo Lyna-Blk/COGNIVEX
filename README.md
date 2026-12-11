@@ -71,7 +71,8 @@ Pour les étapes qui appellent le LLM, créer à la racine un fichier `.env` (no
 | Semaine 1 | Collecte et préparation du corpus (audit, OCR, nettoyage, métadonnées) ; réponses du LLM seul, sans RAG | Terminée |
 | Semaine 2 | Chunks, embeddings, base vectorielle, comparaison mots-clés / sémantique / hybride (Hit@3 par passage), normalisation des noms commerciaux, tableau de provenance par DCI (40 DCI) | Terminée |
 | Semaine 3 | Graphe de connaissances : ontologie minimale (4 classes, 4 relations), construction depuis la nomenclature MIPH, 759 nœuds et 3 258 relations toutes sourcées, 3 requêtes d'exemple (1 et 2 sauts) | Terminée |
-| Semaine 4 | Raisonnement : règles de sécurité R1–R8 ; extraction des interactions médicamenteuses avec leur source (593 passages, 39 DCI) ; moteur de chaînes multi-étapes sur le graphe (7/9 tests) ; contrôle de la réponse du LLM (13/13 tests) | Terminée  |
+| Semaine 4 | Raisonnement : règles de sécurité R1–R8 ; extraction des interactions médicamenteuses avec leur source (782 passages, 39 DCI) ; moteur de chaînes multi-étapes sur le graphe (9/9 tests) ; contrôle de la réponse du LLM (13/13 tests) | Terminée  |
+| Semaine 5 | Traces structurées & explicabilité sur le graphe ([`traces_exemples.md`](docs/evaluation/semaine%205/traces_exemples.md)) ; évaluation Q1–Q30 configuration C ([`eval_q1_q30.md`](docs/evaluation/semaine%205/eval_q1_q30.md)) | En cours |
 
 ### Semaine 1 — Préparation du corpus
 
@@ -230,29 +231,26 @@ Pour chaque ligne du CSV : le passage, la ligne qui nomme l'interactant (`preuve
 
 | Indicateur | Valeur |
 |---|---|
-| Lignes extraites | 593 (98 fichiers sources, 39 DCI) |
-| Lignes avec interactant identifié | 309 (RCP : 218, notices : 52, autres documents : 39) |
-| Lignes à compléter à la main (`interactant_a_identifier_manuellement`) | 284 |
-| Lignes validées par un humain | 0 : les 593 lignes sont `a_reviser` |
-| Niveaux des 309 lignes | contre-indication 146, mentionnée 120, association déconseillée 24, précaution d'emploi 15, à prendre en compte 4 |
-| Lignes avec `niveaux_divergents_entre_sources` | 10 |
+| Lignes extraites | 782 (91 fichiers sources, 39 DCI) |
+| Lignes avec interactant identifié | 714 (68 à compléter manuellement) |
+| Arêtes candidates vérifiées littéralement (`verifie_litteral = oui`) | 709 (RCP : 439, notices : 146, autres documents : 124) |
+| Lignes validées par un humain | 0 : les 782 lignes sont `a_reviser` |
+| Niveaux des 709 arêtes candidates | mentionnée 402, précaution d'emploi 114, à prendre en compte 89, association déconseillée 83, contre-indication 21 |
 
 #### Chaînes multi-étapes sur le graphe
 
-Le graphe MIPH compte 759 nœuds et 3 258 arêtes. Couche interactions : **0** arête confirmée (mode `confirmed_only`) et **309** arêtes candidates (mode `audit_candidates`). Résultat : **7 tests sur 9** réussis ([rapport](docs/evaluation/semaine%204/graph_chains_report.md)).
+Le graphe MIPH compte 759 nœuds et 3 258 arêtes. Couche interactions : **0** arête confirmée (mode `confirmed_only`) et **709** arêtes candidates (mode `audit_candidates`). Résultat : **9 tests sur 9** réussis ([rapport](docs/evaluation/semaine%204/graph_chains_report.md)).
 
 | Test | Ce qui est vérifié | Résultat |
 |---|---|---|
 | T1 | COZZAR → losartan → C09CA01 → Antihypertenseurs (2 sauts) | PASS |
 | T2, T3 | Équivalents de même DCI et même dosage (ACNESTOP, AMLOR 5 mg) | PASS |
-| T4 | BIOFENAC FAST + ASPIRINE CARDIO (3 sauts, niveaux divergents selon la dose) | FAIL : seul « contre-indication » est retrouvé, les niveaux attendus (déconseillée, à prendre en compte) sont absents |
-| T5 | ALDACTONE + ASPIRINE CARDIO | FAIL : « précaution d'emploi » attendu, « contre-indication » obtenu |
+| T4 | BIOFENAC FAST + ASPIRINE CARDIO (3–4 sauts, conflit conservé selon la dose) | PASS |
+| T5 | ALDACTONE + ASPIRINE CARDIO (3 sauts, `précaution d'emploi`, `a_verifier`) | PASS |
 | T6 | ALDACTONE + COVERSYL via le préfixe ATC C09AA (4 sauts, conflit de sources conservé) | PASS |
 | T7 | COZZAR + sacubitril : abstention (R5) | PASS |
 | T8 | ALDACTONE + ASPIRINE CARDIO en `confirmed_only` : aucune ligne `a_reviser` présentée comme fait (R8) | PASS |
 | T9 | Antalgen : blocage LASA (ANTALGAN / ANTALFEN) | PASS |
-
-Les deux échecs viennent de niveaux attendus dans le fichier de tests qui ne correspondent pas à ce que le CSV d'extraction contient aujourd'hui ; ils sont à examiner (corriger l'extraction ou les attentes du test) et non à masquer.
 
 #### Règles de sécurité et LLM
 
@@ -260,14 +258,14 @@ Les deux échecs viennent de niveaux attendus dans le fichier de tests qui ne co
 
 #### Limites actuelles
 
-- **Interactant** : le nom du médicament interagissant n'est identifié que pour 309 lignes sur 593 ; les 284 autres sont à compléter manuellement.
+- **Interactant** : 68 lignes sur 782 ont encore un `interactant` vide ; 73 lignes au total sont écartées en mode `audit_candidates`.
 - **Effet** : le champ `effet` regroupe les phrases du passage qui contiennent un mot d'effet ; quand un passage cite plusieurs médicaments, l'effet peut concerner un autre interactant. Il ne doit pas être lu comme un fait par médicament.
 - **Vérification littérale** : `verifie_litteral = oui` signifie que la preuve est copiée du passage, pas qu'une personne l'a relue.
-- **Sources incomplètes** : sur 593 lignes, 539 n'ont pas de date de source, 258 pas d'URL et 416 pas de date de consultation.
-- **Niveau `mentionnée`** : attribué à 120 des 309 lignes avec interactant, alors que R4 demande une validation humaine avant ce classement. L'écart entre `regles_securite.md` et le script reste à fermer.
-- **Couverture** : `hydrochlorothiazide` n'a aucun document dans le corpus ; `doxycycline` n'apparaît plus dans le dernier CSV.
+- **Sources incomplètes** : sur 782 lignes, 140 n'ont pas de date de source, 212 pas d'URL et 213 pas de date de consultation (signalées « non précisée » conformément à R6).
+- **Niveau `mentionnée`** : attribué à 402 des 709 arêtes candidates, alors que R4 demande une validation humaine avant ce classement (`niveau_effectif = non précisé (mentionnée sans libellé explicite)` lorsque `niveau_source` est absent).
+- **Couverture** : `hydrochlorothiazide` n'a aucun document d'interaction dans le corpus.
 - **Graphe** : aucune arête d'interaction n'est confirmée tant que les lignes ne sont pas relues et passées en `statut_revision = valide`.
-- **Interface** : `src/interface_web.py` n'appelle pas encore `graph_reasoning` ni le pipeline de sécurité du LLM ; l'intégration reste à faire.
+- **Interface** : `src/interface_web.py` intègre `MoteurGraphe` et `pipeline_securite_llm` (affichage des étapes, conflits, sources et preuves littérales).
 
 ## Documentation
 
@@ -312,6 +310,12 @@ Les deux échecs viennent de niveaux attendus dans le fichier de tests qui ne co
 - [Semaine 4 — Cas de test des chaînes multi-étapes (JSON)](docs/evaluation/semaine%204/graph_queries_tests.json)
 - [Semaine 4 — Rapport des chaînes multi-étapes sur le graphe](docs/evaluation/semaine%204/graph_chains_report.md)
 - [Semaine 4 — Rapport règles de sécurité + graphe + LLM](docs/evaluation/semaine%204/llm_securite_report.md)
+
+### 8. Traces, explicabilité et évaluation finale (Semaine 5)
+
+- [Semaine 5 — Traces structurées et exemples de requêtes sur le graphe](docs/evaluation/semaine%205/traces_exemples.md)
+- [Semaine 5 — Évaluation Q1–Q30 configuration C](docs/evaluation/semaine%205/eval_q1_q30.md)
+- [Semaine 5 — Validation lot 2](docs/evaluation/semaine%205/validation_lot2.csv)
 
 ## Équipe
 - Lyna Anfel BELKHAIRI
