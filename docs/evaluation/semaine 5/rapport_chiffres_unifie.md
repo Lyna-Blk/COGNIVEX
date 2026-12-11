@@ -1,6 +1,6 @@
-# Rapport d'audit et de chiffres unifiés (Personne 5 — Semaine 5)
+# Rapport d'audit et de chiffres unifiés (Semaine 5)
 
-Ce document réconcilie les chiffres officiels issus des **fichiers finaux du dépôt**, complète le détail question par question de l'expérience **500/75** (`docs/evaluation/semaine2/hit_at_3_exp3.csv`), corrige l'écart signalé dans le `README.md` et explique les différences entre les rapports du projet.
+Ce document réconcilie les chiffres officiels issus des **fichiers finaux du dépôt**, complète le détail question par question de l'expérience **240/40** (`docs/evaluation/semaine2/hit_at_3_exp3.csv`), corrige l'écart signalé dans le `README.md` et explique les différences entre les rapports du projet.
 
 ---
 
