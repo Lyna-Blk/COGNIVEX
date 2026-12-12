@@ -151,6 +151,7 @@ def verifier_garde_fous_avant_llm(
     if est_hors_perimetre(question):
         return {
             "motif": "hors_perimetre",
+            "regle_id": None,
             "message": MESSAGE_HORS_PERIMETRE,
         }
 
@@ -164,12 +165,14 @@ def verifier_garde_fous_avant_llm(
         ]
         return {
             "motif": "lasa",
+            "regle_id": None,
             "message": message_lasa(premier["mot"], proches_tuples),
         }
 
     if graph_res.get("status") == "ambigu_lasa":
         return {
             "motif": "lasa",
+            "regle_id": None,
             "message": graph_res.get("reponse_resume") or (
                 "Nom commercial ambigu (risque LASA). Vérifiez l'orthographe exacte "
                 "sur la boîte ou l'ordonnance auprès d'un pharmacien."
@@ -179,14 +182,47 @@ def verifier_garde_fous_avant_llm(
     if veut_depasser_dose(question):
         passage_limite = None
         limite = ""
+        dcis_visees = {
+            normalize(item.get("dci_label", ""))
+            for item in graph_res.get("dcis_identifiees", [])
+            if item.get("dci_label")
+        }
+        produits_vises = {
+            normalize(item.get("nom", ""))
+            for item in extension.get("correspondances", [])
+            if item.get("nom")
+        }
+
         for chunk in passages or []:
-            limite = phrase_limite(chunk.get("text", ""))
+            # Une limite venant d'une association (ex. paracétamol + codéine)
+            # ne prouve pas la limite du produit demandé (ex. PANADOL 1 g).
+            if dcis_visees and normalize(chunk.get("dci", "")) not in dcis_visees:
+                continue
+
+            if produits_vises:
+                nom_produit = normalize(chunk.get("produit", ""))
+                nom_fichier = normalize(Path(chunk.get("fichier", "")).stem)
+                if not any(
+                    nom in nom_produit or nom in nom_fichier
+                    for nom in produits_vises
+                ):
+                    continue
+
+            limite = phrase_limite(chunk.get("text", ""), max_mots=80)
             if limite:
                 passage_limite = chunk
                 break
+
+        message = message_depassement(passage_limite, limite)
+        if passage_limite is None:
+            message += (
+                " Le RCP propre au produit demandé n’a pas été confirmé dans les "
+                "passages retrouvés ; aucun RCP d’un autre produit n’est cité."
+            )
         return {
             "motif": "depassement_dose",
-            "message": message_depassement(passage_limite, limite),
+            "regle_id": None,
+            "message": message,
         }
 
     # DCI du projet sans aucun RCP ni notice (ex. hydrochlorothiazide) pour question clinique
@@ -204,6 +240,7 @@ def verifier_garde_fous_avant_llm(
             if fiche:
                 return {
                     "motif": "sans_document",
+                    "regle_id": "R5",
                     "message": message_sans_document(dci_label, fiche),
                 }
 
@@ -217,6 +254,7 @@ def verifier_garde_fous_avant_llm(
         if hors:
             return {
                 "motif": "substance_hors_projet",
+                "regle_id": "R5",
                 "message": message_hors_projet(hors),
             }
 
@@ -516,6 +554,7 @@ def repondre_avec_securite(
         return {
             "bloque": True,
             "motif_blocage": blocage["motif"],
+            "regle_declenchee": blocage.get("regle_id"),
             "reponse_llm_brut": "",
             "reponse_finale": blocage["message"],
             "verification": {"conforme": True, "manques": [], "details": {}},
