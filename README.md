@@ -206,7 +206,7 @@ Les chiffres de référence de l'enseignant (757 nœuds, 4 210 relations) ne son
 | R2 — équivalents d'AMLOR 5 mg | 2 (équivalences) | 15 équivalents (AMLODAL figure deux fois : deux lignes Excel distinctes) |
 | R3 — code ATC et classe de CARDENSIEL | 2 (classification) | bisoprolol → C07AB07, Antihypertenseurs |
 
-### Semaine 4 — Raisonnement (en cours)
+### Semaine 4 — Raisonnement 
 
 Objectif : écrire des règles explicites, les combiner au raisonnement du LLM et réussir des chaînes multi-étapes sur le graphe. Les règles de sécurité R1–R8 sont décrites dans [`regles_securite.md`](docs/evaluation/semaine%204/regles_securite.md) et appliquées dans `src/garde_fous.py`, `src/graph_reasoning.py` et `src/pipeline_securite_llm.py`.
 
@@ -386,7 +386,6 @@ Les 30 relations (lot 2 et 15 relations) sont relues contre les PDF d'origine. L
 - [Semaine 5 — Évaluation du LLM seul Q1–Q30 (CSV)](docs/evaluation/semaine%205/evaluation_llm_seul_q1_q30.csv)
 - [Semaine 5 — Réponses du RAG seul Q1–Q30 (CSV)](docs/evaluation/semaine%205/rag_only_q1_30_hybrid.csv)
 - [Semaine 5 — Évaluation et relecture du RAG seul Q1–Q30 (CSV)](docs/evaluation/semaine%205/evaluation_rag_only_q1_30.csv)
-- [Semaine 5 — Rapport final Personne 2](docs/evaluation/semaine%205/RAPPORT_FINAL_PERSONNE2.md)
 
 ## Équipe
 - Lyna Anfel BELKHAIRI
