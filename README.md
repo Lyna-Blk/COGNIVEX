@@ -223,7 +223,7 @@ python src/extraire_interactions.py --tout        # tous les DCI
 python src/extraire_interactions.py --dci amlodipine losartan
 python src/eval_graph_chains.py                    # rapport des chaînes multi-étapes
 python src/eval_llm_securite.py                    # rapport garde-fous + LLM
-streamlit run src/interface_web.py
+python -m streamlit run .\src\interface_web.py  
 ```
 
 #### Extraction des interactions
