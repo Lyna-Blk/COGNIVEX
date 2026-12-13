@@ -1341,8 +1341,4 @@ with onglet_assistant:
     afficher_historique()
 
 with onglet_evaluation:
-<<<<<<< HEAD
     afficher_evaluations()
-=======
-    afficher_evaluations()
->>>>>>> origin/main
