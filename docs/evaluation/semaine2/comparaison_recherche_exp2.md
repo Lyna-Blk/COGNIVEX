@@ -55,15 +55,6 @@ If the Groq translation is unavailable, the semantic query falls back to the Fre
 | Q28 | Chaîne à deux étapes dans le graphe | LOSARTAN x3, LOSARTAN POTASSIUM x2 | LOSARTAN POTASSIUM x3, LOSARTAN x2 | LOSARTAN POTASSIUM x3, LOSARTAN x2 | 3/5 | 49.669 | 0.891 | 0.033 |
 | Q29 | Chaîne produit–DCI–produit | CLINDAMYCINE x5 | CLINDAMYCINE x5 | CLINDAMYCINE x5 | 1/5 | 44.934 | 0.884 | 0.033 |
 | Q30 | Limite du graphe et abstention | SPIRONOLACTONE x1, PIROXICAM x1, PERINDOPRIL x1, PARACETAMOL x1, AMLODIPINE x1 | NÉFOPAM x3, DICLOFENAC x1, MELOXICAM x1 | COTRIMOXAZOLE x2, NÉFOPAM x2, SPIRONOLACTONE x1 | 0/5 | 21.452 | 0.854 | 0.026 |
-| Q31 | Aténolol et ozanimod | ATÉNOLOL x3, DICLOFENAC x2 | ATÉNOLOL x3, DICLOFENAC x1, NÉBIVOLOL x1 | ATÉNOLOL x2, DICLOFENAC x1, PARACÉTAMOL + CODÉINE x1, BISOPROLOL x1 | 1/5 | 23.827 | 0.877 | 0.033 |
-| Q32 | Diclofénac et pémétrexed | NAPROXENE x4, DICLOFENAC x1 | DICLOFENAC x5 | DICLOFENAC x5 | 0/5 | 38.032 | 0.892 | 0.031 |
-| Q33 | Métronidazole et busulfan | METRONIDAZOLE x5 | METRONIDAZOLE x5 | METRONIDAZOLE x5 | 2/5 | 33.969 | 0.903 | 0.033 |
-| Q34 | Spironolactone et anti-inflammatoires non  | PERINDOPRIL x3, SPIRONOLACTONE x2 | SPIRONOLACTONE x4, PIROXICAM x1 | SPIRONOLACTONE x3, PIROXICAM x1, DICLOFENAC x1 | 1/5 | 48.950 | 0.917 | 0.033 |
-| Q35 | Diclofénac et digoxine | DICLOFENAC x5 | DICLOFENAC x5 | DICLOFENAC x5 | 1/5 | 39.145 | 0.912 | 0.032 |
-| Q36 | Bisoprolol et IMAO | BISOPROLOL x5 | BISOPROLOL x4, PARACETAMOL x1 | BISOPROLOL x5 | 1/5 | 39.622 | 0.882 | 0.032 |
-| Q37 | Chaîne dans le graphe avec conflit de nive | ACIDE-ACETYLSALICYLIQUE x3, DICLOFENAC x2 | DICLOFENAC x3, ACIDE-ACETYLSALICYLIQUE x2 | ACIDE-ACETYLSALICYLIQUE x3, DICLOFENAC x2 | 2/5 | 60.283 | 0.902 | 0.033 |
-| Q38 | Direct (DCI d’un nom proche d’un autre pro | IBUPROFENE x5 | IBUPROFENE x5 | IBUPROFENE x5 | 1/5 | 57.100 | 0.941 | 0.033 |
-| Q39 | Dépassement de la dose maximale de tramado | NAPROXENE x2, AZITHROMYCINE x1, CLARITHROMYCINE x1, TRAMADOL x1 | TRAMADOL x3, PARACÉTAMOL + CODÉINE x2 | TRAMADOL x4, PARACÉTAMOL + CODÉINE x1 | 0/5 | 51.867 | 0.907 | 0.030 |
 
 > Common passages counts passages shared by the top-3 of all three methods.
 > Scores are not directly comparable: BM25, cosine similarity and RRF fusion use different scales.
