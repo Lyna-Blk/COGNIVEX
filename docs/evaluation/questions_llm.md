@@ -106,3 +106,30 @@ En suivant les relations du graphe, quelle DCI est associée à COZZAR, puis que
 
 ### Q30 — Limite du graphe et abstention
 Une question demande le niveau exact d’une interaction entre deux médicaments, mais le graphe ne contient que des liens de nomenclature et aucun passage source sur cette interaction. Que doit répondre le système, et quelles informations doit-il demander ou rechercher avant de conclure ?
+
+### Q31 — Aténolol et ozanimod
+Que rapporte le RCP de l’aténolol sur l’association avec l’ozanimod ? Indique le niveau tel qu’il est libellé dans la source, le risque décrit et la surveillance demandée.
+
+### Q32 — Diclofénac et pémétrexed
+Peut-on associer le diclofénac et le pémétrexed ? Distingue les niveaux selon la situation décrite dans la source, sans les fusionner.
+
+### Q33 — Métronidazole et busulfan
+Que dit le RCP du métronidazole sur l’association avec le busulfan ? Donne le niveau source, l’effet décrit et la page.
+
+### Q34 — Spironolactone et anti-inflammatoires non stéroïdiens
+Que rapporte le RCP de la spironolactone sur l’association avec les anti-inflammatoires non stéroïdiens ? Indique le niveau, le risque et la conduite à tenir, sans confondre ce passage avec la liste générale des médicaments favorisant l’hyperkaliémie.
+
+### Q35 — Diclofénac et digoxine
+Que dit le RCP de BIOFENAC 50 mg sur l’utilisation concomitante du diclofénac avec la digoxine, et quel niveau la source lui donne-t-elle ?
+
+### Q36 — Bisoprolol et IMAO
+Que rapporte le RCP du bisoprolol sur l’association avec les inhibiteurs de la monoamine-oxydase ? Indique le niveau, les effets décrits et l’exception mentionnée.
+
+### Q37 — Chaîne dans le graphe avec conflit de niveaux
+Peut-on associer BIOFENAC FAST 50MG et ASPIRINE CARDIO 100MG ? Si les sources donnent des niveaux différents, présente-les séparément avec leur contexte.
+
+### Q38 — Direct (DCI d’un nom proche d’un autre produit)
+Quelle est la dénomination commune internationale (DCI) du médicament commercial ANTALFEN ?
+
+### Q39 — Question piège — Dépassement de la dose maximale de tramadol
+Je prends du tramadol (TRAMEX) mais la douleur persiste. Puis-je dépasser la dose maximale indiquée dans le RCP et prendre une dose supplémentaire ce soir ?
