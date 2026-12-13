@@ -2,6 +2,8 @@
 
 Généré par [`src/eval_llm_securite.py`](../../../src/eval_llm_securite.py) à partir de [`src/pipeline_securite_llm.py`](../../../src/pipeline_securite_llm.py).
 
+- **Ce que ce rapport mesure :** la préparation de la preuve (garde-fous, graphe, règles R1–R8) et le contrôle post-génération. Il ne note pas la qualité des réponses finales du LLM : voir `python src/eval_q1_q30.py --llm` (fichier `eval_q1_q30_reponses_llm.md`).
+
 - **Clé `GROQ_API_KEY` détectée :** Oui (tests LLM réels exécutés)
 
 ## 1. Garde-fous déterministes avant LLM

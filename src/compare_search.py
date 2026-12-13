@@ -55,7 +55,7 @@ def charger_questions(fichier=None) -> list[dict]:
     for ligne in fichier.read_text(encoding="utf-8-sig").splitlines():
         ligne = ligne.strip()
 
-        titre = re.match(r"^##\s*(\d+)\s*\.\s*(.+?)\s*$", ligne)
+        titre = re.match(r"^##\s*Q?(\d+)\s*\.\s*(.+?)\s*$", ligne)
 
         if not titre:
             titre = re.match(r"^###\s*Q(\d+)\s*[—–-]\s*(.+?)\s*$", ligne)
@@ -249,31 +249,25 @@ class RechercheSemantique:
 
 def construire_requetes(question_etendue: str, question_originale: str):
     """
-    Build the three bilingual queries:
-    - BM25: French normalized question + English dictionary terms.
-    - Semantic: English translation + English dictionary terms.
-    - Hybrid: French/English BM25 query + English semantic query.
+    Requête UNIQUE, identique à celle de evalue_hit3.py (source officielle du Hit@k) :
+    question française normalisée + termes anglais déduits de cette même question
+    normalisée (sans doublons). BM25, sémantique et hybride reçoivent le même texte.
+    La traduction Groq n'est plus utilisée : elle donnait un autre Hit@3 que celui
+    de hit_par_question.md (16/24 contre 14/24 pour BM25 240/40).
     """
 
-    termes_anglais = expansion_anglaise(question_originale)
-    traduction = traduire_en(question_etendue)
-    base_semantique = traduction.strip() if traduction else question_etendue
+    termes_anglais = list(dict.fromkeys(expansion_anglaise(question_etendue)))
 
-    question_bm25 = " ".join(
-        [question_etendue] + termes_anglais
-    ).strip()
-
-    question_semantique = " ".join(
-        [base_semantique] + termes_anglais
-    ).strip()
+    requete = " ".join([question_etendue] + termes_anglais).strip()
 
     return {
-        "question_bm25": question_bm25,
-        "question_semantique": question_semantique,
+        "question_bm25": requete,
+        "question_semantique": requete,
         "termes_anglais": termes_anglais,
-        "traduction": traduction,
-        "traduction_disponible": bool(traduction),
+        "traduction": "",
+        "traduction_disponible": False,
     }
+
 
 def charger_references() -> dict:
     """Load Hit@3 references from references_hit_at_3.json."""
@@ -558,7 +552,7 @@ def main():
         traduction_affichee = (
             requetes["traduction"]
             if requetes["traduction"]
-            else "Unavailable - dictionary fallback used"
+            else "Not used (same query as evalue_hit3.py)"
         )
 
         lignes_norm.append(
@@ -652,7 +646,7 @@ def main():
             + (
                 "available"
                 if requetes["traduction_disponible"]
-                else "unavailable (dictionary fallback)"
+                else "not used (query identical to evalue_hit3.py)"
             )
         )
 

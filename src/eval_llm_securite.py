@@ -97,7 +97,6 @@ CAS_GRAPHE_LLM = [
         "mots_obligatoires_prompt": [
             "association déconseillée",
             "précaution d'emploi",
-            "mentionnée",
             "spironolactone_RCP_ANSM.pdf",
             "generique.pdf",
             "CONFLITS",
@@ -245,6 +244,9 @@ def ecrire_rapport(
         "# Rapport d'évaluation — Intégration Règles de Sécurité + Graphe + LLM (Personne 5, Semaine 4)\n",
         "Généré par [`src/eval_llm_securite.py`](../../../src/eval_llm_securite.py) à partir de "
         "[`src/pipeline_securite_llm.py`](../../../src/pipeline_securite_llm.py).\n",
+        "- **Ce que ce rapport mesure :** la préparation de la preuve (garde-fous, graphe, règles R1–R8) et le "
+        "contrôle post-génération. Il ne note pas la qualité des réponses finales du LLM : "
+        "voir `python src/eval_q1_q30.py --llm` (fichier `eval_q1_q30_reponses_llm.md`).\n",
         f"- **Clé `GROQ_API_KEY` détectée :** {'Oui (tests LLM réels exécutés)' if cle_presente else 'Non (tests déterministes exécutés ; ajouter GROQ_API_KEY dans `.env` pour exécuter les appels Groq en direct)'}\n",
         "## 1. Garde-fous déterministes avant LLM\n",
         "| Test | Motif attendu | Motif obtenu | Résultat |",

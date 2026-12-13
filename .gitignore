@@ -34,5 +34,3 @@ validate_corpus_metadata.py
 .env
 *.key
 
-# Bases vectorielles ChromaDB générées localement
-data/processed/vectordb_*/

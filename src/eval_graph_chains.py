@@ -282,10 +282,9 @@ def points_extraction() -> str:
 
     return (
         f"1. **Extraction (personnes 2 et 3) :** {texte_absentes} ; "
-        f"{sans_interactant} ligne(s) sur {len(lignes)} ont un `interactant` vide (à compléter avec "
-        "`python src/completer_interactants.py`) ; "
+        f"{sans_interactant} ligne(s) sur {len(lignes)} ont un `interactant` vide (à compléter à la main) ; "
         f"**{valides}** ligne(s) sont en `statut_revision = 'valide'`. Les lignes relues par un membre de l'équipe passent en "
-        "`valide` avec `python src/valider_relations.py` ; le mode strict `confirmed_only` les utilise alors, "
+        "`valide` avec `python src/appliquer_validations.py` ; le mode strict `confirmed_only` les utilise alors, "
         "sans modifier `src/graph_reasoning.py`."
     )
 

@@ -1,18 +1,18 @@
-# Évaluation Q1–Q30 — configuration C uniquement
+# Évaluation des PREUVES Q1–Q30 (C1 / C2) — pas des réponses finales
 
-**Configuration évaluée :** RAG BM25 (top 5, découpage 240/40) + graphe d'interactions + règles R1–R8.
+**Ce que ce rapport mesure :** si la preuve fournie au LLM (graphe + passages + garde-fous R1–R8) contient l'interactant et le niveau attendus, ou si le système s'abstient. **Ce qu'il ne mesure pas :** la qualité des réponses rédigées par le LLM (voir `--llm` → `eval_q1_q30_reponses_llm.md`).
 
-**LLM :** non utilisé. Aucun appel Groq n'est effectué.
+**Configuration :** RAG BM25 (top 5, découpage 240/40) + graphe d'interactions + règles R1–R8. **LLM : non utilisé** (aucun appel Groq).
 
-**Variantes :** C1 `confirmed_only` et C2 `audit_candidates`.
+**Variantes :** C1 `confirmed_only` (seules les relations validées) ; C2 `audit_candidates` (relations candidates, signalées « à vérifier »).
 
-**Règle (Q17–Q26) :** *exacte* = interactant et niveau attendus présents dans la preuve fournie (graphe, sinon passages du top K) ; *fausse* = le graphe donne un autre niveau ; *abstention* = aucune preuve exploitable.
+**Règle (Q17–Q26) :** *preuve exacte* = interactant et niveau attendus présents dans la preuve (graphe, sinon passages du top K) ; *preuve fausse* = le graphe donne un autre niveau ; *abstention* = aucune preuve exploitable.
 
 ## C1_confirmed_only
 
-**Exacte : 18/30 · Fausse : 1/30 · Abstention : 11/30**
+**Preuve exacte : 18/30 · Preuve fausse : 1/30 · Abstention : 11/30**
 
-| Question | RAG top 5 | Statut graphe | Source preuve | Résultat | Raison |
+| Question | RAG top 5 | Statut graphe | Source preuve | Résultat (preuve) | Raison |
 |---|---|---|---|---|---|
 | Q1 | preuve au rang 1 | preuve_insuffisante | passages | **exacte** | passage pertinent fourni au pipeline RAG (top 5) |
 | Q2 | preuve présente | ok | graphe | **exacte** | chaîne graphe complète avec sources |
@@ -47,9 +47,9 @@
 
 ## C2_audit_candidates
 
-**Exacte : 17/30 · Fausse : 2/30 · Abstention : 11/30**
+**Preuve exacte : 17/30 · Preuve fausse : 2/30 · Abstention : 11/30**
 
-| Question | RAG top 5 | Statut graphe | Source preuve | Résultat | Raison |
+| Question | RAG top 5 | Statut graphe | Source preuve | Résultat (preuve) | Raison |
 |---|---|---|---|---|---|
 | Q1 | preuve au rang 1 | preuve_insuffisante | passages | **exacte** | passage pertinent fourni au pipeline RAG (top 5) |
 | Q2 | preuve présente | ok | graphe | **exacte** | chaîne graphe complète avec sources |
@@ -81,3 +81,14 @@
 | Q28 | preuve présente | ok | graphe | **exacte** | chaîne graphe complète avec sources |
 | Q29 | preuve présente | ok | graphe | **fausse** | éléments manquants dans le graphe : ['denacine', 'derma'] (statut ok) |
 | Q30 | sans objet | preuve_insuffisante | aucune | **abstention** | abstention attendue : graphe sans preuve (R5) |
+
+## Démonstration `confirmed_only` (Q17–Q26)
+
+En `confirmed_only`, seule une relation **validée par relecture humaine** est présentée comme un fait ; sans confirmation le système s'abstient (règle R8). Les candidats (C2) servent à l'audit, pas à la démonstration.
+
+| Cas | Questions |
+|---|---|
+| Preuve = relation **validée** du graphe (réponse sourcée, niveau + page + fichier) | aucune |
+| Preuve = **passage seul**, relation non validée (à présenter « à vérifier », jamais comme confirmée) | Q17, Q18, Q19, Q23, Q24, Q26 |
+| **Abstention** en `confirmed_only` | Q20, Q21, Q22, Q25 |
+| dont : le mode candidats proposerait une réponse « à vérifier » | aucune |

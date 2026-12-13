@@ -98,7 +98,7 @@
 | Q11 | reponse | rang 1 (H@1=1) | rang 1 (H@1=1) | rang 1 (H@1=1) |
 | Q12 | reponse | rang 1 (H@1=1) | rang 1 (H@1=1) | rang 1 (H@1=1) |
 | Q13 | reponse | rang 1 (H@1=1) | rang 2 (H@1=0) | rang 4 (H@1=0) |
-| Q14 | reponse | rang 3 (H@1=0) | rang 2 (H@1=0) | rang 2 (H@1=0) |
+| Q14 | reponse | rang 2 (H@1=0) | rang 2 (H@1=0) | rang 2 (H@1=0) |
 | Q15 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
 | Q16 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
 | Q17 | reponse | >10 (H@1=0) | >10 (H@1=0) | rang 9 (H@1=0) |
@@ -198,7 +198,7 @@ Les questions attendues en refus sont affichées comme N/A et ne sont pas inclus
 | Q11 | reponse | rang 1 (H@1=1) | rang 1 (H@1=1) | rang 1 (H@1=1) |
 | Q12 | reponse | rang 1 (H@1=1) | rang 1 (H@1=1) | rang 1 (H@1=1) |
 | Q13 | reponse | rang 1 (H@1=1) | rang 2 (H@1=0) | rang 4 (H@1=0) |
-| Q14 | reponse | rang 3 (H@1=0) | rang 2 (H@1=0) | rang 2 (H@1=0) |
+| Q14 | reponse | rang 2 (H@1=0) | rang 2 (H@1=0) | rang 2 (H@1=0) |
 | Q15 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
 | Q16 | refus | N/A (sans réponse) | N/A (sans réponse) | N/A (sans réponse) |
 | Q17 | reponse | >10 (H@1=0) | >10 (H@1=0) | rang 9 (H@1=0) |

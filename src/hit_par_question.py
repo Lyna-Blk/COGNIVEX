@@ -1,6 +1,5 @@
 import csv
 from pathlib import Path
-
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -8,10 +7,8 @@ BASE = ROOT / "docs" / "evaluation" / "hit3"
 DECOUPAGES = [("120_20", "120/20"), ("240_40", "240/40"), ("500_75", "500/75")]
 METHODES = [("BM25", "BM25"), ("Semantique", "Sémantique"), ("Hybride", "Hybride")]
 
-
 def numero(question):
     return int(str(question).lstrip("Qq"))
-
 
 def main():
     lignes = []
@@ -68,7 +65,6 @@ def main():
 
     (BASE / "hit_par_question.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"→ {BASE / 'hit_par_question.md'}")
-
 
 if __name__ == "__main__":
     main()

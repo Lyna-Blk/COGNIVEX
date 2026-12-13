@@ -736,4 +736,3 @@ print(
 print(
     f"Synthèse : {md_path}"
 )
-

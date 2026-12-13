@@ -19,7 +19,7 @@ Le nombre est le rang du premier passage de référence dans le Top 10 (« — �
 | Q11 | 1 | 1 | 1 |
 | Q12 | 2 | 1 | 1 |
 | Q13 | 1 | 2 | 1 |
-| Q14 | 1 | — | 3 |
+| Q14 | 1 | — | 2 |
 | Q15 | N/A | N/A | N/A |
 | Q16 | N/A | N/A | N/A |
 | Q17 | — | — | — |
