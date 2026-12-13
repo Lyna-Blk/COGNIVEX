@@ -1,6 +1,6 @@
 # Bilingual search comparison: BM25, Semantic and Hybrid retrieval
 
-- Questions: 30 (questions_llm.md)
+- Questions: 39 (questions_llm.md)
 - References: references_hit_at_3.json
 - Experiment: 2 (240 words maximum, overlap 40)
 - Corpus: 3159 passages, including 495 nomenclature passages
@@ -55,6 +55,15 @@ If the Groq translation is unavailable, the semantic query falls back to the Fre
 | Q28 | Chaîne à deux étapes dans le graphe | LOSARTAN x3, LOSARTAN POTASSIUM x2 | LOSARTAN POTASSIUM x3, LOSARTAN x2 | LOSARTAN POTASSIUM x3, LOSARTAN x2 | 3/5 | 49.669 | 0.891 | 0.033 |
 | Q29 | Chaîne produit–DCI–produit | CLINDAMYCINE x5 | CLINDAMYCINE x5 | CLINDAMYCINE x5 | 1/5 | 44.934 | 0.884 | 0.033 |
 | Q30 | Limite du graphe et abstention | SPIRONOLACTONE x1, PIROXICAM x1, PERINDOPRIL x1, PARACETAMOL x1, AMLODIPINE x1 | NÉFOPAM x3, DICLOFENAC x1, MELOXICAM x1 | COTRIMOXAZOLE x2, NÉFOPAM x2, SPIRONOLACTONE x1 | 0/5 | 21.452 | 0.854 | 0.026 |
+| Q31 | Aténolol et ozanimod | ATÉNOLOL x3, DICLOFENAC x2 | ATÉNOLOL x3, DICLOFENAC x1, NÉBIVOLOL x1 | ATÉNOLOL x2, DICLOFENAC x1, PARACÉTAMOL + CODÉINE x1, BISOPROLOL x1 | 1/5 | 23.827 | 0.877 | 0.033 |
+| Q32 | Diclofénac et pémétrexed | NAPROXENE x4, DICLOFENAC x1 | DICLOFENAC x5 | DICLOFENAC x5 | 0/5 | 38.032 | 0.892 | 0.031 |
+| Q33 | Métronidazole et busulfan | METRONIDAZOLE x5 | METRONIDAZOLE x5 | METRONIDAZOLE x5 | 2/5 | 33.969 | 0.903 | 0.033 |
+| Q34 | Spironolactone et anti-inflammatoires non  | PERINDOPRIL x3, SPIRONOLACTONE x2 | SPIRONOLACTONE x4, PIROXICAM x1 | SPIRONOLACTONE x3, PIROXICAM x1, DICLOFENAC x1 | 1/5 | 48.950 | 0.917 | 0.033 |
+| Q35 | Diclofénac et digoxine | DICLOFENAC x5 | DICLOFENAC x5 | DICLOFENAC x5 | 1/5 | 39.145 | 0.912 | 0.032 |
+| Q36 | Bisoprolol et IMAO | BISOPROLOL x5 | BISOPROLOL x4, PARACETAMOL x1 | BISOPROLOL x5 | 1/5 | 39.622 | 0.882 | 0.032 |
+| Q37 | Chaîne dans le graphe avec conflit de nive | ACIDE-ACETYLSALICYLIQUE x3, DICLOFENAC x2 | DICLOFENAC x3, ACIDE-ACETYLSALICYLIQUE x2 | ACIDE-ACETYLSALICYLIQUE x3, DICLOFENAC x2 | 2/5 | 60.283 | 0.902 | 0.033 |
+| Q38 | Direct (DCI d’un nom proche d’un autre pro | IBUPROFENE x5 | IBUPROFENE x5 | IBUPROFENE x5 | 1/5 | 57.100 | 0.941 | 0.033 |
+| Q39 | Dépassement de la dose maximale de tramado | NAPROXENE x2, AZITHROMYCINE x1, CLARITHROMYCINE x1, TRAMADOL x1 | TRAMADOL x3, PARACÉTAMOL + CODÉINE x2 | TRAMADOL x4, PARACÉTAMOL + CODÉINE x1 | 0/5 | 51.867 | 0.907 | 0.030 |
 
 > Common passages counts passages shared by the top-3 of all three methods.
 > Scores are not directly comparable: BM25, cosine similarity and RRF fusion use different scales.
@@ -131,6 +140,7 @@ If the Groq translation is unavailable, the semantic query falls back to the Fre
 | Q28 | COZZAR -> losartan | None | En suivant les relations du graphe, quelle DCI est associée à COZZAR, puis quel code ATC est relié à cette DCI ? Donne les relations et leur source. (DCI : COZZAR = DCI losartan) | None |
 | Q29 | ACNESTOP -> clindamycine | None | À partir d’ACNESTOP, suis le lien vers sa DCI, puis trouve dans le graphe une autre spécialité reliée à cette DCI et au même dosage. Cite les relations utilisées. (DCI : ACNESTOP = DCI clindamycine) | None |
 | Q30 | None | None | (unchanged) | None |
+
 
 ## 5. Provenance table (Hybrid, top-5)
 
@@ -1577,3 +1587,4 @@ Source authority level: 1 = official Algerian source; 2 = product SmPC/leaflet o
 | 3 | 0.016 | NÉFOPAM |  | Autre document PDF | 8 | formulation, the gap in regulation regarding oral use of intravenous form, and the established practice based on empirical experie |
 | 4 | 0.016 | SPIRONOLACTONE |  | Notice | 5 | ALDACTONE 75 mg, comprimé sécable contient du lactose et du sodium. Si votre médecin vous a informé(e) d'une intolérance à certain |
 | 5 | 0.016 | NÉFOPAM |  | Autre document PDF | 3 | from the Ethical approval committee of our institution (Hospices Civils de Lyon); as no patients were involved, no written consent |
+
