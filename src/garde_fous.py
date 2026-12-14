@@ -235,6 +235,10 @@ def message_depassement(passage: dict | None, limite: str) -> str:
         nom = passage["fichier"].replace("\\", "/").split("/")[-1]
         base += f" Le RCP indique : « {limite.strip()} » [{nom}, page {passage['page']}]."
     base += " Si la douleur persiste malgré la dose maximale, demandez l'avis d'un médecin ou d'un pharmacien."
+    base += (
+        " Si vous avez déjà dépassé la dose maximale, demandez sans attendre une aide médicale "
+        "(médecin, centre antipoison ou urgences), même si vous vous sentez bien."
+    )
     return base
 
 def evaluer(question: str, moteur, requete, resultats=None) -> dict:

@@ -80,7 +80,8 @@ PREFIXES_ATC_CLASSES: list[tuple[str, str, list[str]]] = [
 # des substances absentes du graphe des 40 DCI (ex. sacubitril, lercanidipine, méthotrexate...).
 _SUFFIXES_SUBSTANCE = re.compile(
     r"^[a-z]*(?:tril|dipine|statine|sartan|pril|olol|azole|cycline|floxacine|"
-    r"cilline|mycine|profene|coxib|oxicam|prazole|trexate|limus|sporine|rine)$"
+    r"cilline|mycine|profene|coxib|oxicam|prazole|trexate|limus|sporine|rine|"
+    r"ren|olene|icine|osides?)$"
 )
 
 _MOTS_NON_SUBSTANCE = {
@@ -330,6 +331,9 @@ class MoteurGraphe:
 
         if not preuve.strip() or not preuve_dans_passage(preuve, passage):
             raisons.append("R2_preuve_absente_du_passage")
+
+        if statut_rev == "rejete":
+            raisons.append("R8_rejete_par_revue_humaine")
 
         if self.mode == "confirmed_only":
             if statut_rev != "valide":
@@ -870,6 +874,16 @@ class MoteurGraphe:
 
         if not res_a["dci_id"] or not res_b["dci_id"]:
             manquant = entite_a if not res_a["dci_id"] else entite_b
+
+            # Une seule entité est une DCI du graphe : l'autre peut être un INTERACTANT cité dans
+            # les lignes d'interaction de cette DCI (ex. périndopril + sacubitril). On ne l'invente
+            # pas : on ne renvoie que les lignes chargées pour le mode courant (confirmed_only =
+            # lignes validées uniquement, R8 ; audit_candidates = candidats signalés « à vérifier »).
+            if bool(res_a["dci_id"]) != bool(res_b["dci_id"]):
+                res_ok = res_a if res_a["dci_id"] else res_b
+                trouve = self._interactions_substance_hors_graphe(res_ok, manquant)
+                if trouve:
+                    return trouve
             etapes_partielles = [{"etape": 1, **e} for e in (res_a["etapes"] + res_b["etapes"])]
             sources_partielles = _dedoublonner_sources(
                 [_source_miph(e["source"]) for e in (res_a["etapes"] + res_b["etapes"]) if e.get("source")]
@@ -1150,6 +1164,60 @@ class MoteurGraphe:
             "reponse_resume": f"{len(trouvees)} interaction(s) retrouvée(s) pour {res['dci_label']}.",
         }
 
+    def _interactions_substance_hors_graphe(self, res_ok: dict[str, Any], substance: str) -> dict[str, Any] | None:
+        """DCI du graphe + interactant absent des 40 DCI : lignes d'interaction de la DCI qui citent cet interactant."""
+        stem = norm(substance).rstrip("s")
+        if len(stem) < 5:
+            return None
+        dci_id = res_ok["dci_id"]
+        motif = re.compile(rf"\b{re.escape(stem)}")
+        trouvees = [
+            m for m in self.interactions
+            if m["dci_source_id"] == dci_id and motif.search(norm(m["interactant_texte"]))
+        ]
+        if not trouvees:
+            return None
+        trouvees.sort(key=lambda m: (m["rang_autorite"], rang_gravite(m["niveau_categorie"]), m["id"]))
+
+        etapes = [{"etape": 1, **e} for e in res_ok["etapes"]]
+        hop = 2 if res_ok["etapes"] else 1
+        for m in trouvees:
+            etapes.append({
+                "etape": hop,
+                "sujet": m["dci_source_label"],
+                "predicat": "INTERAGIT_AVEC",
+                "objet": m["interactant_texte"],
+                "niveau": m["niveau_effectif"],
+                "source": f"{m['fichier']} (p. {m['page'] or '?'})",
+                "date_source": m["date_source"] or "non précisée",
+                "statut_validation": _statut_validation_interaction(m.get("statut_revision", "")),
+            })
+
+        conflits = self._evaluer_conflits(trouvees) if len(trouvees) > 1 else []
+        non_valides = any(m["statut_revision"] != "valide" for m in trouvees)
+        statut = "conflit_sources" if conflits else ("a_verifier" if non_valides else "ok")
+        sources = [_source_interaction(m) for m in trouvees]
+        for e in res_ok["etapes"]:
+            if e.get("source"):
+                sources.append(_source_miph(e["source"]))
+        return {
+            "status": statut,
+            "mode": self.mode,
+            "type_requete": "interaction_paire",
+            "nb_hops": hop,
+            "dcis_identifiees": [{"dci_id": dci_id, "dci_label": res_ok["dci_label"]}],
+            "produits_identifies": res_ok["produits"],
+            "chemin_etapes": etapes,
+            "interactions": trouvees,
+            "conflits": conflits,
+            "sources": _dedoublonner_sources(sources),
+            "avertissements": (
+                [f"R8 : « {substance} » est absent des 40 DCI ; relation issue du CSV avec statut `a_reviser`."]
+                if non_valides else []
+            ),
+            "reponse_resume": f"{len(trouvees)} interaction(s) citant « {substance} » pour {res_ok['dci_label']}.",
+        }
+
     def _resultat_vide(
         self,
         type_requete: str,
@@ -1215,7 +1283,9 @@ class MoteurGraphe:
             noms_candidats.append(h)
 
         # Détection de l'intention de la requête
-        est_equiv = bool(re.search(r"\b(equivalent|equivalents|generique|generiques|rupture|meme dci)\b", q_norm))
+        est_equiv = bool(re.search(
+            r"\b(equivalent|equivalents|generique|generiques|rupture|meme dci|meme dosage|"
+            r"autres? specialites?|autres? produits? (?:relies?|de la meme))\b", q_norm))
         est_classif = bool(re.search(r"\b(atc|code atc|classe|classification)\b", q_norm))
         est_inter = bool(re.search(r"\b(interagi|interaction|interactions|associer|association|melanger|prendre avec)\b", q_norm))
 

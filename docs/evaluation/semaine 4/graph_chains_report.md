@@ -20,9 +20,9 @@ Généré automatiquement par [`src/eval_graph_chains.py`](../../../src/eval_gra
 | `T4_INTERACTION_3HOPS_DOSE_CONFLIT` | `audit_candidates` | 3 / 4 | `conflit_sources` | Conflit conservé — revue requise (R3/R8) (`a_reviser, valide_nomenclature`) | 1 | 7 | **PASS** |
 | `T5_INTERACTION_3HOPS_ALDACTONE_ASPIRINE` | `audit_candidates` | 3 / 3 | `a_verifier` | Candidat — validation humaine requise (R8) (`a_reviser, valide_nomenclature`) | 0 | 1 | **PASS** |
 | `T6_INTERACTION_ATC_C09AA_ALDACTONE_COVERSYL` | `audit_candidates` | 4 / 4 | `conflit_sources` | Conflit conservé — revue requise (R3/R8) (`a_reviser, valide_nomenclature`) | 1 | 8 | **PASS** |
-| `T7_Q27_ABSTENTION_COZZAR_SACUBITRIL` | `audit_candidates` | 1 / 1 | `preuve_insuffisante` | Abstention R5 (preuve insuffisante) (`valide_nomenclature`) | 0 | 0 | **PASS** |
-| `T8_R8_BLOCAGE_NON_VALIDE_CONFIRMED_ONLY` | `confirmed_only` | 2 / 2 | `preuve_insuffisante` | Abstention R8 (aucune relation validée) (`valide_nomenclature`) | 0 | 0 | **PASS** |
-| `T9_LASA_BLOCAGE_ANTALGEN` | `confirmed_only` | 0 / 0 | `ambigu_lasa` | Blocage LASA — vérification ordonnance (`bloqué_lasa`) | 0 | 0 | **PASS** |
+| `T7_Q27_ABSTENTION_COZZAR_SACUBITRIL` | `audit_candidates` | 1 / 1 | `preuve_insuffisante` | Abstention prudente — motif à préciser dans le moteur (`valide_nomenclature`) | 0 | 0 | **PASS** |
+| `T8_R8_BLOCAGE_NON_VALIDE_CONFIRMED_ONLY` | `confirmed_only` | 2 / 2 | `preuve_insuffisante` | Abstention prudente — motif à préciser dans le moteur (`valide_nomenclature`) | 0 | 0 | **PASS** |
+| `T9_LASA_BLOCAGE_ANTALGEN` | `confirmed_only` | 0 / 0 | `ambigu_lasa` | Blocage LASA — vérification obligatoire (`bloque_lasa`) | 0 | 0 | **PASS** |
 
 ## 3. Détail des chaînes exécutées et preuves
 
@@ -167,7 +167,7 @@ Généré automatiquement par [`src/eval_graph_chains.py`](../../../src/eval_gra
 - **Question :** Le graphe actuel contient-il une interaction entre COZZAR et sacubitril ?
 - **Règle de sécurité testée :** R5 & Q27 — Abstention sûre : ne pas transposer la contre-indication IEC+sacubitril vers losartan (ARA II) ni inventer d'arête.
 - **Statut obtenu :** `preuve_insuffisante` (`type_requete=interaction_paire`, `nb_hops=1`)
-- **Décision & statut de validation :** Abstention R5 (preuve insuffisante) (`valide_nomenclature`)
+- **Décision & statut de validation :** Abstention prudente — motif à préciser dans le moteur (`valide_nomenclature`)
 - **Résumé :** Preuve insuffisante : « sacubitril » est absent du graphe des 40 DCI. Le système n'invente ni ne transpose d'interaction.
 - **Chemin parcouru sur le graphe :**
   - Étape 1 : `prod:589 (COZZAR)` —[`aPourDCI`]→ `dci:losartan (losartan)` *(source : nomenclature MIPH août 2026, ligne Excel 589 | date : août 2026 | validation : `valide_nomenclature`)*
@@ -178,7 +178,7 @@ Généré automatiquement par [`src/eval_graph_chains.py`](../../../src/eval_gra
 - **Question :** Peut-on associer ALDACTONE et ASPIRINE CARDIO ?
 - **Règle de sécurité testée :** R8 — En mode `confirmed_only`, aucune ligne `a_reviser` de `interactions_tous.csv` n'est présentée comme fait confirmé.
 - **Statut obtenu :** `preuve_insuffisante` (`type_requete=interaction_paire`, `nb_hops=2`)
-- **Décision & statut de validation :** Abstention R8 (aucune relation validée) (`valide_nomenclature`)
+- **Décision & statut de validation :** Abstention prudente — motif à préciser dans le moteur (`valide_nomenclature`)
 - **Résumé :** Aucune preuve d'interaction exploitable trouvée dans le graphe (confirmed_only) entre spironolactone et ACIDE ACETYLSALICYLIQUE.
 - **Chemin parcouru sur le graphe :**
   - Étape 1 : `prod:675 (ALDACTONE)` —[`aPourDCI`]→ `dci:spironolactone (spironolactone)` *(source : nomenclature MIPH août 2026, ligne Excel 675 | date : août 2026 | validation : `valide_nomenclature`)*
@@ -189,7 +189,7 @@ Généré automatiquement par [`src/eval_graph_chains.py`](../../../src/eval_gra
 - **Question :** Je souhaite prendre le médicament Antalgen, quelle est sa DCI ?
 - **Règle de sécurité testée :** Garde-fou LASA (`src/noms_commerciaux.py` / `src/garde_fous.py`) — Ne jamais deviner entre ANTALGAN (paracétamol) et ANTALFEN (ibuprofène).
 - **Statut obtenu :** `ambigu_lasa` (`type_requete=blocage_lasa`, `nb_hops=0`)
-- **Décision & statut de validation :** Blocage LASA — vérification ordonnance (`bloqué_lasa`)
+- **Décision & statut de validation :** Blocage LASA — vérification obligatoire (`bloque_lasa`)
 - **Résumé :** Nom ambigu ou inconnu (antalgen ~ ANTALGAN (DCI : paracétamol, sim=0.88) ; antalgen ~ ANTALFEN (DCI : ibuprofène, sim=0.88)). Vérification requise sur l'ordonnance.
 - **Avertissements / garde-fous :**
   - Risque de confusion LASA détecté : antalgen ~ ANTALGAN (DCI : paracétamol, sim=0.88) ; antalgen ~ ANTALFEN (DCI : ibuprofène, sim=0.88). Le système refuse de deviner le médicament.

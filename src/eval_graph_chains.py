@@ -108,29 +108,126 @@ def verifier_test(cas: dict[str, Any], resultat: dict[str, Any]) -> list[str]:
     return erreurs
 
 
-def _decision_et_validation(res: dict[str, Any]) -> tuple[str, str]:
-    """Synthétise la décision métier/sécurité et le statut de validation à partir du résultat."""
-    status = res.get("status", "")
-    statuts_sources = sorted({
-        s.get("statut_validation", "")
-        for s in res.get("sources", [])
-        if s.get("statut_validation")
-    })
-    validation_txt = ", ".join(statuts_sources) if statuts_sources else "sans_source_clinique"
 
+def _decision_et_validation(res: dict[str, Any]) -> tuple[str, str]:
+    """
+    Détermine la décision et le statut de validation.
+
+    Important:
+    - R5 : preuve insuffisante ou information absente.
+    - R8 : candidat existant mais non validé humainement.
+    - Une interaction non validée ne devient jamais confirmée automatiquement.
+    """
+
+    status = str(res.get("status", "")).strip().lower()
+
+    # Récupération des informations de validation disponibles
+    sources = res.get("sources", [])
+
+    if not isinstance(sources, list):
+        sources = []
+
+    statuts_validation = set()
+
+    for source in sources:
+        if not isinstance(source, dict):
+            continue
+
+        statut = (
+            source.get("statut_validation")
+            or source.get("statut_revision")
+            or ""
+        )
+
+        statut = str(statut).strip().lower()
+
+        if statut:
+            statuts_validation.add(statut)
+
+    if statuts_validation:
+        validation_txt = ", ".join(sorted(statuts_validation))
+    else:
+        validation_txt = "statut_non_disponible"
+
+    # 1. Interaction confirmée
     if status == "ok":
-        return "Autorisé (confirmé)", validation_txt
+        return (
+            "Autorisé (confirmé)",
+            validation_txt
+        )
+
+    # 2. Conflit entre les sources
     if status == "conflit_sources":
-        return "Conflit conservé — revue requise (R3/R8)", validation_txt
+        return (
+            "Conflit conservé — revue requise (R3/R8)",
+            validation_txt
+        )
+
+    # 3. Candidat nécessitant une validation humaine
     if status == "a_verifier":
-        return "Candidat — validation humaine requise (R8)", validation_txt
+        return (
+            "Candidat — validation humaine requise (R8)",
+            validation_txt
+        )
+
+    # 4. Ambiguïté entre médicaments LASA
     if status == "ambigu_lasa":
-        return "Blocage LASA — vérification ordonnance", "bloqué_lasa"
+        return (
+            "Blocage LASA — vérification obligatoire",
+            "bloque_lasa"
+        )
+
+    # 5. Abstention : identifier le motif réel
     if status == "preuve_insuffisante":
-        if res.get("mode") == "confirmed_only" and len(res.get("dcis_identifiees", [])) >= 2:
-            return "Abstention R8 (aucune relation validée)", validation_txt
-        return "Abstention R5 (preuve insuffisante)", validation_txt
-    return status, validation_txt
+
+        motif = str(
+            res.get(
+                "motif_abstention",
+                res.get("raison_decision", "")
+            )
+        ).strip().lower()
+
+        # Cas R8 : une relation existe mais elle n'est pas validée
+        if any(mot in motif for mot in (
+            "r8",
+            "non_valid",
+            "non valid",
+            "validation humaine",
+            "a_reviser",
+            "à réviser",
+            "statut_revision"
+        )):
+            return (
+                "Abstention R8 — candidat non validé humainement",
+                validation_txt
+            )
+
+        # Cas R5 : aucune preuve suffisante
+        if any(mot in motif for mot in (
+            "r5",
+            "preuve insuffisante",
+            "preuve absente",
+            "dci absente",
+            "interactant absent",
+            "aucune preuve"
+        )):
+            return (
+                "Abstention R5 — preuve insuffisante",
+                validation_txt
+            )
+
+        # Ne pas inventer le motif si le moteur ne le fournit pas
+        return (
+            "Abstention prudente — motif à préciser dans le moteur",
+            validation_txt
+        )
+
+    # 6. Statut inconnu
+    return (
+        f"Statut non classé : {status}",
+        validation_txt
+    )
+
 
 
 def generer_rapport(
