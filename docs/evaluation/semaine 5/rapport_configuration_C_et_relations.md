@@ -1,4 +1,4 @@
-# Rapport n°2 — Travail Oumeima
+# Rapport n°2 — configuration_C_et_relations
 
 Date de préparation : 2026-12-14 (version mise à jour)
 
