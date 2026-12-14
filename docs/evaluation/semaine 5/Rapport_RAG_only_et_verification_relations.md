@@ -1,4 +1,4 @@
-﻿# Rapport final — Travail Personne 2 (COGNIVEX)
+﻿# Rapport — RAG only et verification relations 15
 
 Date de préparation : 2026-12-11
 
