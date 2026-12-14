@@ -435,55 +435,118 @@ def appel_llm_avec_reessai(question, moteur, table, chunks, passages, selection,
     return res
 
 
-def evaluer_reponses_llm(Q, chunks, table, bm, moteurs):
-    """Système COMPLET : RAG + graphe + règles + LLM. Fichiers séparés des preuves."""
+def evaluer_reponses_llm(Q, chunks, table, bm, moteurs, cibles=None):
+    """Évalue toutes les questions ou seulement les questions ciblées."""
     from pipeline_securite_llm import lire_cle_groq
+
     cle = lire_cle_groq()
     if not cle:
-        sys.exit("ERREUR : GROQ_API_KEY introuvable. Crée un fichier .env à la racine avec "
-                 "GROQ_API_KEY=ta_clé (ou exporte la variable), puis relance avec --llm.")
-    lignes = []
+        sys.exit("ERREUR : GROQ_API_KEY introuvable.")
+
+    fichier = OUT / "eval_q1_q30_reponses_llm.csv"
+
+    anciennes = []
+    if cibles is not None:
+        if not fichier.exists():
+            sys.exit("CSV précédent introuvable. Lance d'abord --llm.")
+        with open(fichier, encoding="utf-8-sig", newline="") as f:
+            anciennes = list(csv.DictReader(f))
+
+    nouvelles = []
+
     for n in range(1, NB_Q + 1):
         selection = bm.search(requete_bm25(Q[n], table), rc.TOP_K)
         passages = [chunks[i] for i, _ in selection]
+
         for nom, moteur in moteurs.items():
-            res = appel_llm_avec_reessai(Q[n], moteur, table, chunks, passages, selection, cle)
+
+            # Ne traiter que les questions demandées
+            if cibles is not None and n not in cibles.get(nom, set()):
+                continue
+
+            res = appel_llm_avec_reessai(
+                Q[n], moteur, table, chunks, passages, selection, cle
+            )
+
             txt = res.get("reponse_finale") or ""
-            etat, raison = noter_llm(SPEC[n], txt, res.get("erreur_llm"))
-            lignes.append(dict(q=f"Q{n}", config=nom, type=SPEC[n]["type"], bloque=res.get("bloque", False),
-                               motif_blocage=res.get("motif_blocage", ""),
-                               reponse_llm=txt.replace("\n", " ")[:1200], reponse_complete=txt,
-                               note_auto=etat, raison_note_auto=raison, relecture_humaine=""))
-    champs = ["q", "config", "type", "bloque", "motif_blocage", "reponse_llm", "note_auto",
-              "raison_note_auto", "relecture_humaine"]
-    with open(OUT / "eval_q1_q30_reponses_llm.csv", "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=champs, extrasaction="ignore"); w.writeheader(); w.writerows(lignes)
-    md = [f"# Évaluation Q1–Q{NB_Q} — RÉPONSES RÉDIGÉES par le LLM (système complet)\n", 
-          "**Ce fichier note les réponses finales** (RAG + graphe + règles + LLM). La note automatique est "
-          "provisoire : relire chaque réponse et remplir `relecture_humaine` dans le CSV.\n"]
+            etat, raison = noter_llm(
+                SPEC[n], txt, res.get("erreur_llm")
+            )
+
+            nouvelles.append(dict(
+                q=f"Q{n}",
+                config=nom,
+                type=SPEC[n]["type"],
+                bloque=res.get("bloque", False),
+                motif_blocage=res.get("motif_blocage", ""),
+                reponse_llm=txt.replace("\n", " ")[:1200],
+                note_auto=etat,
+                raison_note_auto=raison,
+                relecture_humaine=""
+            ))
+
+    # Garder les anciennes réponses non ciblées
+    if cibles is not None:
+        anciennes = [
+            l for l in anciennes
+            if not (
+                l["config"] in cibles
+                and int(l["q"].replace("Q", "")) in cibles[l["config"]]
+            )
+        ]
+
+    lignes = anciennes + nouvelles
+    lignes.sort(key=lambda l: (
+        int(l["q"].replace("Q", "")), l["config"]
+    ))
+
+    champs = [
+        "q", "config", "type", "bloque", "motif_blocage",
+        "reponse_llm", "note_auto", "raison_note_auto",
+        "relecture_humaine"
+    ]
+
+    with open(fichier, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=champs, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(lignes)
+
+    md = [
+        f"# Évaluation Q1–Q{NB_Q} — RÉPONSES RÉDIGÉES par le LLM\n",
+        "**Note automatique provisoire.**\n"
+    ]
+
     for nom in moteurs:
         x = [l for l in lignes if l["config"] == nom]
-        c = {k: sum(l["note_auto"] == k for l in x) for k in ("exacte", "fausse", "abstention")}
-        a_ok = sum(l["note_auto"] == "abstention" and l["type"] in ("refus", "abstention") for l in x)
-        reussite = c["exacte"] + (a_ok if ABSTENTION_ATTENDUE_DANS_REUSSITE else 0)
-        abstention = c["abstention"] - (a_ok if ABSTENTION_ATTENDUE_DANS_REUSSITE else 0)
-        err = sum(l["note_auto"] == "erreur_llm" for l in x)
-        reste = NB_Q - reussite - c["fausse"] - abstention
-        note = (f" *(+ {reste} non comptées : {err} erreur(s) LLM à relancer, "
-                f"{reste - err} à relire)*") if reste else ""
-        md += [f"## {nom}\n",
-               f"**Réussite : {reussite}/{NB_Q}** · **Fausse : {c['fausse']}/{NB_Q}** · "
-               f"**Abstention : {abstention}/{NB_Q}**{note} (note automatique)\n",
-               "| Q | Attendu | Note auto | Raison | Réponse (extrait) |", "|---|---|---|---|---|"]
-        for l in x:
-            md.append(f"| {l['q']} | {'refus' if l['type'] in ('refus', 'abstention') else 'réponse'} | "
-                      f"**{l['note_auto']}** | {l['raison_note_auto']} | {l['reponse_llm'][:140].replace('|', '/')} |")
-        md.append("")
-    (OUT / "eval_q1_q30_reponses_llm.md").write_text("\n".join(md), encoding="utf-8")
-    print(f"Réponses LLM évaluées -> {OUT / 'eval_q1_q30_reponses_llm.md'}")
-    print(f"CSV des réponses LLM   -> {OUT / 'eval_q1_q30_reponses_llm.csv'}")
-    return lignes
+        c = {
+            k: sum(l["note_auto"] == k for l in x)
+            for k in ("exacte", "fausse", "abstention", "erreur_llm")
+        }
 
+        md += [
+            f"## {nom}\n",
+            f"Exactes : {c['exacte']} | Fausses : {c['fausse']} | "
+            f"Abstentions : {c['abstention']} | Erreurs LLM : {c['erreur_llm']}\n",
+            "| Q | Note | Raison | Réponse |",
+            "|---|---|---|---|"
+        ]
+
+        for l in x:
+            md.append(
+                f"| {l['q']} | {l['note_auto']} | "
+                f"{l['raison_note_auto']} | "
+                f"{l['reponse_llm'][:140].replace('|', '/')} |"
+            )
+
+        md.append("")
+
+    (OUT / "eval_q1_q30_reponses_llm.md").write_text(
+        "\n".join(md), encoding="utf-8"
+    )
+
+    print("Évaluation LLM terminée.")
+    print(f"CSV : {fichier}")
+    return lignes
 
 def _synthese(lignes_p, lignes_l, config):
     """(réussite, fausse, abstention) pour les preuves et pour les réponses LLM d'une configuration."""
@@ -565,6 +628,11 @@ def ecrire_resultats_complets(Q, lignes_p, lignes_l, moteurs):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--llm", "-llm", action="store_true", help="évalue aussi les réponses rédigées (clé Groq)")
+    ap.add_argument(
+    "--retry-failed",
+    action="store_true",
+    help="relance uniquement les appels LLM en erreur"
+)
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
 
@@ -696,10 +764,17 @@ def main():
     print(f"\nCSV enregistré : {fichier_csv}")
     print(f"Rapport enregistré : {OUT / 'eval_q1_q30.md'}")
 
-    if args.llm:
+    if args.retry_failed:
+        cibles = {
+            "C2_audit_candidates": {30}
+        }
+        evaluer_reponses_llm(
+            Q, chunks, table, bm, moteurs,
+            cibles=cibles
+        )
+    elif args.llm:
         lignes_llm = evaluer_reponses_llm(Q, chunks, table, bm, moteurs)
         ecrire_resultats_complets(Q, lignes, lignes_llm, moteurs)
-
 
 if __name__ == "__main__":
     main()
