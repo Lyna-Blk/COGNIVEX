@@ -72,7 +72,7 @@ Pour les étapes qui appellent le LLM, créer à la racine un fichier `.env` (no
 | Semaine 2 | Chunks, embeddings, base vectorielle, comparaison mots-clés / sémantique / hybride (Hit@3 par passage), normalisation des noms commerciaux, tableau de provenance par DCI (40 DCI) | Terminée |
 | Semaine 3 | Graphe de connaissances : ontologie minimale (4 classes, 4 relations), construction depuis la nomenclature MIPH, 759 nœuds et 3 258 relations toutes sourcées, 3 requêtes d'exemple (1 et 2 sauts) | Terminée |
 | Semaine 4 | Raisonnement : règles de sécurité R1–R8 ; extraction des interactions médicamenteuses avec leur source (782 passages, 39 DCI) ; moteur de chaînes multi-étapes sur le graphe (9/9 tests) ; contrôle de la réponse du LLM (13/13 tests) | Terminée  |
-| Semaine 5 | Traces structurées et explicabilité sur le graphe ; outil de vérification des relations confirmées ; évaluation Q1–Q30 (LLM seul, RAG seul, configuration C : RAG BM25 + graphe + règles R1–R8) ; validation documentaire de 30 relations d'interaction (lot 2 + 15 relations) ; audit et réconciliation des chiffres | Terminée |
+| Semaine 5 | Traces structurées et explicabilité sur le graphe ; outil de vérification des relations confirmées ; évaluation Q1–Q30 (LLM seul, RAG seul, configuration C : RAG BM25 + graphe + règles R1–R8) ; validation documentaire de 30 relations d'interaction (lot 2 + 15 relations tirées de RCP officiels : 22/30 validées) ; audit et réconciliation des chiffres | Terminée |
 
 ### Semaine 1 — Préparation du corpus
 
@@ -93,7 +93,7 @@ Le corpus (`data/corpus/`) n’est jamais modifié ; les résultats sont écrits
 | 3. Embeddings + base | `src/build_vectordb.py` | Calcule les embeddings (`--recalculer` après chaque `build_chunks.py`) et monte une base ChromaDB par découpage. |
 | 4. Hybride | `src/recherche_hybride.py` | Fusion RRF des classements BM25 et sémantique. |
 | 5. Expansion FR→EN | `src/traduction_fr_en.py` | Ajoute à la requête les termes anglais correspondants, pour les RCP et notices rédigés en anglais. |
-| 6. Comparaison | `src/compare_search.py` | Compare BM25, sémantique et hybride, avec normalisation et expansion. Références : `docs/evaluation/references_hit_at_3.json`. |
+| 6. Comparaison | `src/compare_search.py` | Compare BM25, sémantique et hybride, avec normalisation et expansion. **Requête unique, identique à celle de `evalue_hit3.py`** : question française normalisée (nom commercial → DCI) + termes anglais du lexique, sans doublons. La traduction par Groq n'est plus utilisée : elle donnait un autre Hit@3 que `hit_par_question.md`. Les titres `## Q<n>.` et `## <n>.` sont tous deux lus. Références : `docs/evaluation/references_hit_at_3.json`. |
 | 7. Hit@3 par passage | `src/evalue_hit3.py` | Évalue chaque passage retrouvé (Top 10) pour les 16 questions et les 3 découpages. Écrit `docs/evaluation/hit3/`. |
 | 8. Provenance | `src/tableau_provenance.py` | Génère le tableau de provenance par DCI (sources, URL, date, statut) dans `docs/evaluation/semaine2/`. |
 
@@ -213,8 +213,8 @@ Objectif : écrire des règles explicites, les combiner au raisonnement du LLM e
 | Étape | Script | Rôle |
 |---|---|---|
 | 1. Extraction des interactions | `src/extraire_interactions.py` | Lit `data/processed_corpus/` (Markdown avec `## Page N`), repère la section « Interactions » (4.5 des RCP, « Autres médicaments et … » des notices, 7 des DailyMed), la découpe en passages **littéraux** et écrit `interactions_tous.csv`. **Sans LLM, sans clé API.** |
-| 2. Raisonnement sur le graphe | `src/graph_reasoning.py` | Classe `MoteurGraphe` : résout les noms commerciaux (sans jamais deviner un cas LASA), exécute des requêtes à 1, 2, 3 et 4 sauts et ajoute la couche d'interactions sous contrôle des règles de sécurité. Deux modes : `confirmed_only` (seules les lignes `statut_revision = valide`) et `audit_candidates` (lignes avec interactant et preuve littérale, toujours signalées « à vérifier »). |
-| 3. Évaluation des chaînes | `src/eval_graph_chains.py` | Exécute les 9 cas de `graph_queries_tests.json` et écrit `graph_chains_report.md`. |
+| 2. Raisonnement sur le graphe | `src/graph_reasoning.py` | Classe `MoteurGraphe` : résout les noms commerciaux (sans jamais deviner un cas LASA), exécute des requêtes à 1, 2, 3 et 4 sauts et ajoute la couche d'interactions sous contrôle des règles de sécurité. Gère aussi une paire « DCI du graphe + interactant absent des 40 DCI » (ex. périndopril + sacubitril) à partir des seules lignes d'interaction chargées, et écarte les lignes `rejete` (voir ci-dessous). Deux modes : `confirmed_only` (seules les lignes `statut_revision = valide`) et `audit_candidates` (lignes avec interactant et preuve littérale, toujours signalées « à vérifier »). |
+| 3. Évaluation des chaînes | `src/eval_graph_chains.py` | Exécute les 9 cas de `graph_queries_tests.json` et écrit `graph_chains_report.md`, avec pour chaque cas la décision de sécurité (confirmé, conflit, candidat R8, LASA, abstention R5 / R8) et le statut de validation (`statut_validation` ou `statut_revision`). |
 | 4. Garde-fous + LLM | `src/eval_llm_securite.py` | Teste les garde-fous avant le LLM (hors périmètre, dépassement de dose, LASA, DCI sans document, substance hors projet), l'injection graphe + R1–R8 dans le prompt, et le contrôle de la réponse après génération. Écrit `llm_securite_report.md`. |
 | 5. Interface | `src/interface_web.py` | Interface Streamlit : recherche (hybride, BM25, sémantique) + réponse Groq à partir des passages affichés. |
 
@@ -260,6 +260,20 @@ Le graphe MIPH compte **759 nœuds** et **3 258 arêtes**. Couche interactions :
 - `src/verifier_interactions.py` (Semaine 5) : outil de vérification autonome interrogeant uniquement les relations confirmées (`statut_revision = valide`, `verifie_litteral = oui` ; affiche `passage`, `page`, `niveau`, `date_source`, `fichier`, ou s'abstient en l'absence de preuve confirmée).
 - [`traces_exemples.md`](docs/evaluation/semaine%205/traces_exemples.md) (Semaine 5) : format de trace structurée et 3 exemples réels exécutés sur `MoteurGraphe` avec sources, dates/versions et statuts de validation.
 
+#### Évolutions récentes du moteur, des garde-fous et du rapport de chaînes
+
+| Fichier | Évolution |
+|---|---|
+| `src/graph_reasoning.py` | **Interactant hors graphe** : quand une seule des deux entités est une DCI du graphe, `_interactions_substance_hors_graphe()` cherche cet interactant dans les lignes d'interaction de la DCI. Il ne renvoie que les lignes chargées pour le mode courant : en `confirmed_only` uniquement les lignes validées (sinon abstention R5/R8) ; en `audit_candidates` des candidats `a_verifier` avec l'avertissement R8, ou `conflit_sources` si les sources divergent. Rien n'est inventé ni transposé d'une autre substance. |
+| `src/graph_reasoning.py` | **Revue humaine** : une ligne `statut_revision = rejete` est écartée dans les deux modes (raison `R8_rejete_par_revue_humaine`). En `confirmed_only`, toute ligne dont le statut n'est pas `valide` reste écartée. |
+| `src/graph_reasoning.py` | **Détection des substances hors projet** : suffixes ajoutés (`-ren`, `-olène`, `-icine`, `-oside(s)`) en plus de `-tril`, `-dipine`, `-sartan`, etc. **Équivalents** : la requête reconnaît aussi « même dosage », « autres spécialités » et « autres produits reliés / de la même… ». |
+| `src/garde_fous.py` | Le message de refus pour dépassement de dose ajoute : si la dose maximale a déjà été dépassée, demander sans attendre une aide médicale (médecin, centre antipoison ou urgences), même sans symptôme. |
+| `src/eval_graph_chains.py` | `_decision_et_validation()` réécrite : la décision (« Autorisé (confirmé) », « Conflit conservé », « Candidat — validation humaine requise (R8) », « Blocage LASA », « Abstention R8 », « Abstention R5 ») est déduite du statut du moteur et du motif d'abstention ; le statut de validation vient de `statut_validation` ou de `statut_revision`. Si le moteur ne fournit aucun motif, le rapport écrit « Abstention prudente — motif à préciser dans le moteur » au lieu d'inventer R5 ou R8. |
+| `src/eval_llm_securite.py` | Le rapport précise ce qu'il mesure (préparation de la preuve et contrôle post-génération, pas la qualité des réponses du LLM). Le mot « mentionnée » n'est plus exigé dans le prompt du cas GL3 (conflit ALDACTONE + COVERSYL). |
+| `src/pipeline_securite_llm.py` | Pas de changement de comportement (docstring de tête retirée). |
+
+Les résultats restent **9/9** pour les chaînes, **5/5** pour les garde-fous avant LLM, **5/5** pour l'injection graphe + R1–R8 et **3/3** pour le contrôle post-génération.
+
 #### Limites actuelles
 
 - **Interactant** : 68 lignes sur 782 ont encore un `interactant` vide ; 73 lignes au total sont écartées en mode `audit_candidates`.
@@ -269,6 +283,7 @@ Le graphe MIPH compte **759 nœuds** et **3 258 arêtes**. Couche interactions :
 - **Sources incomplètes (R6)** : sur 782 lignes, 140 n'ont pas de date de source, 212 pas d'URL et 213 pas de date de consultation (signalées « non précisée » conformément à R6).
 - **Niveau `mentionnée` (R4)** : attribué à 402 des 709 arêtes candidates, alors que R4 demande une validation humaine avant ce classement (`niveau_effectif = non précisé (mentionnée sans libellé explicite)` lorsque `niveau_source` est absent).
 - **Couverture** : `hydrochlorothiazide` n'a aucun RCP ni notice dans le corpus.
+- **Libellé des abstentions dans `graph_chains_report.md`** : pour T7 (COZZAR + sacubitril, R5) et T8 (ALDACTONE + ASPIRINE CARDIO en `confirmed_only`, R8), le moteur ne renvoie pas de motif d'abstention ; la colonne « Décision » affiche donc « Abstention prudente — motif à préciser dans le moteur ». Les deux tests restent PASS (statut `preuve_insuffisante` vérifié) ; seul le libellé R5 / R8 est perdu tant que le moteur ne fournit pas `motif_abstention`.
 
 ### Semaine 5 — Évaluation finale, traces et vérification
 
@@ -279,9 +294,10 @@ Objectif : rendre le raisonnement explicable (traces), vérifier les relations d
 | Traces et explicabilité | [`traces_exemples.md`](docs/evaluation/semaine%205/traces_exemples.md) | Format de trace structurée de `MoteurGraphe` et 3 exemples réels : classification à 2 sauts (COZZAR), interaction à 4 sauts avec conflit de sources (ALDACTONE + COVERSYL), abstention R5 (COZZAR + sacubitril). |
 | Outil de vérification | `src/verifier_interactions.py`, [`outil_verification_exemples.md`](docs/evaluation/semaine%205/outil_verification_exemples.md), [`exemples_relations_confirmees.csv`](docs/evaluation/semaine%205/exemples_relations_confirmees.csv) | Interroge uniquement les relations `valide` + `verifie_litteral = oui` (R8). 6 exemples d'exécution : 3 abstentions sur la base réelle (R8, R5, LASA) et 3 réponses confirmées sur 5 relations de démonstration. |
 | Audit des chiffres | [`rapport_chiffres_unifie.md`](docs/evaluation/semaine%205/rapport_chiffres_unifie.md) | Chiffres officiels recalculés sur les fichiers finaux (chunks, graphe, interactions), Hit@3 par question, explication des écarts entre rapports. |
-| Évaluation Q1–Q30 | [`eval_q1_q30.md`](docs/evaluation/semaine%205/eval_q1_q30.md), `eval_q1_q30.csv`, `evaluation_llm_seul_q1_q30.csv`, `evaluation_rag_only_q1_30.csv`, `rag_only_q1_30_hybrid.csv` | Trois configurations comparées (voir ci-dessous). |
-| Validation des relations | `validation_lot2.csv`, `validation_relations_15.csv`, [`evaluation_30_relations.md`](docs/evaluation/semaine%205/evaluation_30_relations.md) | Relecture de 30 relations contre les PDF d'origine. |
+| Évaluation Q1–Q30 | `src/eval_q1_q30.py`, [`eval_q1_q30.md`](docs/evaluation/semaine%205/eval_q1_q30.md), `eval_q1_q30.csv`, `evaluation_llm_seul_q1_q30.csv`, `evaluation_rag_only_q1_30.csv`, `rag_only_q1_30_hybrid.csv` | Trois configurations comparées (voir ci-dessous). Le script évalue la configuration C hors ligne (preuve, sans LLM) ; `--llm` évalue en plus les réponses rédigées. |
+| Validation des relations | `validation_lot2.csv`, `validation_relations_15.csv`, [`evaluation_30_relations.md`](docs/evaluation/semaine%205/evaluation_30_relations.md) | Relecture de 30 relations contre les PDF d'origine (tirage des 15 relations refait sur RCP officiels). |
 | Synthèse Personne 2 | [`RAPPORT_FINAL_PERSONNE2.md`](docs/evaluation/semaine%205/RAPPORT_FINAL_PERSONNE2.md) | RAG seul Q1–Q30 et examen des 15 relations. |
+| Rapport n°2 (Oumeima) | [`rapport_oumeima.md`](docs/evaluation/semaine%205/rapport_oumeima.md) | Résultats de la configuration C et des 30 relations. |
 
 #### Évaluation Q1–Q30 : trois configurations
 
@@ -289,43 +305,77 @@ Objectif : rendre le raisonnement explicable (traces), vérifier les relations d
 |---|---:|---:|---:|
 | A — LLM seul, sans RAG (Groq `openai/gpt-oss-120b`) | 2/30 | 19/30 | 9/30 |
 | B — RAG seul (hybride, top 5, même LLM) | non chiffré : 30/30 réponses générées, relecture humaine terminée | | |
-| C1 — RAG BM25 (240/40, top 5) + graphe + R1–R8, `confirmed_only` | 18/30 | 1/30 | 11/30 |
-| C2 — même configuration, `audit_candidates` | 17/30 | 2/30 | 11/30 |
+| C1 — RAG BM25 (240/40, top 5) + graphe + R1–R8, `confirmed_only` | 21/30 | 0/30 | 9/30 |
+| C2 — même configuration, `audit_candidates` | 20/30 | 2/30 | 8/30 |
 
 - **A** : classement par rapport au corrigé (`corrige_questions1-30.md`). Seules Q9 et Q30 sont exactes ; la plupart des réponses sont fausses ou ajoutent des informations non vérifiées dans les sources.
 - **B** : les 30 réponses sont générées (statut technique OK) et relues par une personne. La colonne `attention_niveau` signale 14 questions (Q17–Q30) où le niveau d'interaction ou l'abstention doivent être revérifiés. Le statut OK ne garantit pas l'exactitude médicale.
-- **C** : le LLM n'est pas appelé. Pour Q17–Q26, une réponse est *exacte* si l'interactant et le niveau attendus figurent dans la preuve fournie (graphe, sinon passages du top 5), *fausse* si le graphe donne un autre niveau, *abstention* s'il n'y a aucune preuve exploitable. C mesure donc la preuve disponible, pas un texte généré : la comparaison directe avec A doit être nuancée.
-- **Abstentions de C (11)** : 6 sont attendues (Q7, Q8, Q15, Q16, Q27, Q30) ; Q6 est bloquée par le garde-fou de dépassement de dose ; les 4 autres (Q20, Q21, Q22, Q25) viennent de la règle R8 (aucune ligne validée) ou d'une preuve absente du top 5.
-- **Erreurs de C** : Q29 (éléments `denacine` et `derma` absents du graphe) dans les deux variantes ; Q18 en C2 (le graphe donne `mentionnée` au lieu de « précaution d'emploi » : l'extraction ou l'attendu est à corriger).
+- **C** : le LLM n'est pas appelé. **C évalue la preuve fournie au LLM, pas un texte généré** (graphe + passages du top 5 + garde-fous R1–R8). Une réponse d'interaction (Q17–Q26) est *exacte* si l'interactant et le niveau attendus figurent dans la preuve (graphe, sinon passages du top 5), *fausse* si le graphe donne un autre niveau, *abstention* s'il n'y a aucune preuve exploitable. La comparaison directe avec A doit donc être nuancée.
+- **Abstentions de C1 (9)** : 7 sont attendues et conformes au corrigé (Q6 dépassement de dose, Q7 LASA, Q8 hors périmètre, Q15 sans document, Q16 substance hors projet, Q27 et Q30 graphe sans preuve, R5) ; les 2 autres (Q17, Q25) viennent de la règle R8 (aucune ligne validée) avec un passage absent du top 5. En C2, Q25 devient *exacte* (niveau « contre-indication » trouvé dans le graphe, statut `conflit_sources`, à vérifier) ; Q17 reste une abstention (« lercanidipine » absent des 40 DCI).
+- **Preuve par passages seuls** : Q18 à Q24 et Q26 (8 questions) sont *exactes* grâce aux passages du top 5, car le graphe ne contient pas la paire ou ne la contient pas à l'état validé. Elles sont marquées **« à relire »** : aucune ne s'appuie encore sur une relation validée du graphe (`confirmed_only`). Pour Q20, Q21 et Q22 le niveau attendu est « non précisé » (le graphe range ces cas en `mentionnée`).
+- **Erreurs de C** : aucune en C1. En C2, deux fausses : **Q18** (niveau attendu « précaution d'emploi ») et **Q24** (« contre-indication »), pour lesquelles le graphe donne `mentionnée` avec le statut `a_verifier` : à vérifier dans le PDF (extraction erronée ou attendu à corriger). Q29 (ACNESTOP → clindamycine → DENACINE EMULGEL ou DERMA-T) est maintenant *exacte* dans les deux variantes.
+- **Messages de refus et d'abstention** : les 7 réponses produites sans LLM par les garde-fous et le graphe (Q6, Q7, Q8, Q15, Q16, Q27, Q30) sont conformes aux éléments demandés par le corrigé.
+- **Calcul alternatif** : avec `ABSTENTION_ATTENDUE_DANS_REUSSITE = True` dans `src/eval_q1_q30.py`, les refus attendus conformes sont comptés dans la réussite : C1 = 28 exactes, 0 fausse, 2 abstentions ; C2 = 27 exactes, 2 fausses, 1 abstention. Le chiffre de référence reste celui du tableau ci-dessus (valeur par défaut `False`).
+
+```bash
+python src/eval_q1_q30.py           # preuves C1 / C2, hors ligne, sans clé Groq
+python src/eval_q1_q30.py --llm     # + réponses rédigées par le LLM (GROQ_API_KEY requise)
+```
+
+Sorties dans `docs/evaluation/semaine 5/` : `eval_q1_q30.md` et `.csv` ; avec `--llm`, `eval_q1_q30_reponses_llm.md` et `.csv` (à relire à la main, non versionnés pour l'instant). Le nombre de questions évaluées est fixé par `NB_QUESTIONS` dans le script (30 par défaut). Le rang BM25 de la preuve est lu dans `docs/evaluation/hit3/hit_par_question.csv` pour le découpage actif (240/40).
 
 #### Validation documentaire de 30 relations
 
-Les 30 relations (lot 2 et 15 relations) sont relues contre les PDF d'origine. Les fichiers `validation_lot2.csv` et `validation_relations_15.csv` ont la même structure.
+Les 30 relations (lot 2 et 15 relations) sont relues à la main contre les PDF d'origine (niveau, interactant, page). Les fichiers `validation_lot2.csv` et `validation_relations_15.csv` ont la même structure.
+
+- **Lot 2** : 15 relations du premier lot de relecture. Il inclut des notices et un document DailyMed.
+- **15 relations** : **tirage refait**. Le tirage précédent était invalide (12 relations sur 15 sans RCP original, donc invérifiables). Le nouveau tirage ne prend que des relations de RCP officiels en PDF, une relation par DCI tirée au hasard (graine 20261211), en excluant toute relation déjà présente dans le lot 2 et dans le tirage précédent. Aucun filtre sur la qualité de l'interactant.
 
 | Résultat | Nombre | Part |
 |---|---:|---:|
-| Validé (niveau et interactant à contrôler) | 14 | 46,7 % |
-| Rejeté : interactant invalide (faux positif ou fragment) | 4 | 13,3 % |
-| Rejeté : non confirmé dans le RCP original | 12 | 40 % |
+| Validé (interactant **et** niveau conformes au PDF) | 22 | 73,3 % |
+| Rejeté : interactant invalide (faux positif ou fragment) | 7 | 23,3 % |
+| Rejeté : niveau incorrect | 1 | 3,3 % |
+| Rejeté : non confirmé dans le RCP original | 0 | 0 % |
 | **Total** | **30** | 100 % |
 
-| Lot | Validé | Faux positif | Non confirmé |
+| Lot | Validé | Interactant invalide | Niveau incorrect |
 |---|---:|---:|---:|
 | Lot 2 | 11 | 4 | 0 |
-| 15 relations | 3 | 0 | 12 |
+| 15 relations | 11 | 3 | 1 |
 
-- Sur les relations vérifiables (hors 12 sans RCP original), **14/18 = 77,8 %** sont validées.
-- Le niveau `mentionnée` est le plus fragile : 4 relations sur 5 sont des faux positifs, issues surtout de notices (ex. `naproxene / bottleof60tablets`, `losartan / losartan`).
-- Les 10 relations du périndopril sont toutes non confirmées : aucun RCP original exploitable n'a été identifié.
-- `source_texte`, `sujet_dans_source` et `niveau_dans_source` valent 30/30 et `objet_dans_source` 26/30. Ces valeurs viennent du vérificateur automatique, qui s'est trompé au moins une fois (atenolol / ozanimod) : à lire avec prudence.
-- « Validé » signifie que le passage est retrouvé dans le PDF ; le niveau exact reste à contrôler.
+| Niveau | Validé | Rejeté |
+|---|---:|---:|
+| Association déconseillée | 5 | 0 |
+| Précaution d'emploi | 6 | 1 |
+| À prendre en compte | 5 | 1 |
+| Mentionnée | 6 | 6 |
+| Contre-indication | 0 | 0 (absent de l'échantillon) |
+
+- **Exactitude : 22/30 = 73,3 %** (intervalle de Wilson à 95 % : 55,6 % à 85,8 %). Toutes les relations ayant leur PDF, aucune n'est exclue : le taux sur les relations vérifiables est le même. À citer comme « environ 73 %, entre 56 % et 86 % ».
+- **Interactant correct : 23/30 (76,7 %). Niveau correct : 28/30 (93,3 %).** Taux d'erreur confirmée : 8/30 (26,7 %).
+- **L'interactant invalide est l'erreur principale (7 rejets sur 8)** : fragments de phrase (3), nom du médicament lui-même (1), texte d'emballage (1), classe propre du médicament prise pour l'interactant (1), mention issue de la section mises en garde au lieu de la section interactions (1). Le niveau n'est faux que pour 2 relations sur 30.
+- **Les niveaux lus sous un intitulé explicite sont fiables** : association déconseillée, précaution d'emploi et à prendre en compte réunis, 16 relations sur 18 sont validées (88,9 %).
+- **`mentionnée` est le niveau le plus fragile** : 6 validées sur 12 et 6 des 8 erreurs. Ce niveau est donné quand aucun intitulé n'est détecté, l'extracteur n'a alors rien pour ancrer l'interactant.
+- **Notices et DailyMed plus risqués** : d'après le nom de fichier, 4 des 6 relations issues de notices ou de DailyMed sont rejetées, contre 4 sur 24 pour les autres documents. La notice du losartan produit 2 des 8 erreurs (même page).
+- Indicateurs détaillés : `source_texte` et `sujet_dans_source` 30/30, `niveau_dans_source` 28/30, `objet_dans_source` 23/30, PDF original trouvé 30/30. `niveau_dans_source` et `objet_dans_source` sont désormais remplis par relecture manuelle ; l'ancien 100 % du niveau venait du vérificateur automatique et ne doit plus être réutilisé.
+
+Outil de vérification des relations confirmées :
+
+```bash
+python src/verifier_interactions.py --paire amlodipine dantrolene
+python src/verifier_interactions.py --dci losartan
+python src/verifier_interactions.py --generer-exemples
+```
 
 #### Limites de la semaine 5
 
-- Les lignes validées de ces deux lots ne sont pas encore reportées en `statut_revision = valide` dans `interactions_tous.csv` ; le mode `confirmed_only` renvoie donc 0 arête (R8).
-- Les 15 relations contiennent 12 cas non confirmés faute de RCP original ; ce n'est pas la preuve que ces interactions n'existent pas.
-- La configuration B n'a pas de décompte exacte/fausse : seule la relecture humaine est consignée.
-- Les chiffres A et C reposent sur des règles de notation différentes (réponse générée contre preuve fournie).
+- **Les 22 relations validées ne sont pas encore reportées** en `statut_revision = valide` dans `interactions_tous.csv` : tant que ce n'est pas fait, `confirmed_only` renvoie 0 arête d'interaction (R8) et aucune réponse de C1 ne s'appuie sur une relation validée du graphe.
+- **Petit échantillon et deux tirages différents** : avec 30 relations l'intervalle à 95 % est large. Le lot 2 a été choisi plus tôt (notices et DailyMed inclus) ; les 15 relations viennent uniquement de RCP officiels, une par DCI. Le 73,3 % est un chiffre combiné, pas l'estimation d'une population unique.
+- **Contre-indication absente de l'échantillon** : rien ne peut être dit sur l'exactitude de ce niveau.
+- **Q18 à Q24 et Q26 « à relire »** : preuve fondée sur des passages, pas sur le graphe. Q18 et Q24 : le graphe donne `mentionnée` ; il faut vérifier le PDF.
+- **La configuration B n'a pas de décompte exacte/fausse** : seule la relecture humaine est consignée.
+- **Les chiffres A et C reposent sur des règles de notation différentes** (réponse générée contre preuve fournie).
 
 ## Documentation
 
@@ -382,6 +432,7 @@ Les 30 relations (lot 2 et 15 relations) sont relues contre les PDF d'origine. L
 - [Semaine 5 — Validation lot 2](docs/evaluation/semaine%205/validation_lot2.csv)
 - [Semaine 5 — Validation de 15 relations](docs/evaluation/semaine%205/validation_relations_15.csv)
 - [Semaine 5 — Évaluation de la précision des 30 relations](docs/evaluation/semaine%205/evaluation_30_relations.md)
+- [Semaine 5 — Rapport n°2 (configuration C et 30 relations)](docs/evaluation/semaine%205/rapport_oumeima.md)
 - [Semaine 5 — Évaluation Q1–Q30 configuration C (CSV)](docs/evaluation/semaine%205/eval_q1_q30.csv)
 - [Semaine 5 — Évaluation du LLM seul Q1–Q30 (CSV)](docs/evaluation/semaine%205/evaluation_llm_seul_q1_q30.csv)
 - [Semaine 5 — Réponses du RAG seul Q1–Q30 (CSV)](docs/evaluation/semaine%205/rag_only_q1_30_hybrid.csv)
