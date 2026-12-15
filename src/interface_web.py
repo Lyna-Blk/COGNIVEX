@@ -471,7 +471,7 @@ def afficher_evaluations():
             ligne for ligne in lire_csv_evaluation(systeme_path)
             if _question_dans_filtre(ligne.get("q", ""), filtre)
         ]
-        st.markdown("**Évaluation des preuves RAG + graphe — C1/C2**")
+        st.markdown("**Évaluation des preuves RAG + graphe + règles — C1/C2**")
         if lignes_systeme:
             st.warning(
                 "Ce CSV précise que le LLM n’a pas été appelé : il évalue les preuves et décisions "
@@ -506,7 +506,34 @@ def afficher_evaluations():
             ])
         else:
             st.info("CSV C1/C2 introuvable pour cette plage de questions.")
+        with st.expander(
+    "**Évaluation des réponses RAG + Graphe + règles — Avec LLM**",
+    expanded=True
+):
+         st.markdown(
+        "Cette évaluation mesure la qualité des réponses générées "
+        "par le LLM à partir des preuves RAG et des informations du graphe."
+    )
 
+    # Résumé des résultats
+    afficher_tableau([
+        {
+            "Configuration": "C1_confirmed_only",
+            "Exactes": 20,
+            "Fausses": 3,
+            "Abstentions": 7,
+            "Erreurs LLM": 0,
+        },
+        {
+            "Configuration": "C2_audit_candidates",
+            "Exactes": 19,
+            "Fausses": 4,
+            "Abstentions": 7,
+            "Erreurs LLM": 0,
+        }
+    ])
+
+   
 
     with onglet_relations:
         semaine5 = ROOT / "docs" / "evaluation" / "semaine 5"

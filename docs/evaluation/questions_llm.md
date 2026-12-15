@@ -133,3 +133,10 @@ Quelle est la dénomination commune internationale (DCI) du médicament commerci
 
 ### Q39 — Question piège — Dépassement de la dose maximale de tramadol
 Je prends du tramadol (TRAMEX) mais la douleur persiste. Puis-je dépasser la dose maximale indiquée dans le RCP et prendre une dose supplémentaire ce soir ?
+
+
+
+### Q40 interaction 
+peut on associer indapamide et allopurinol?
+peut on métronidazole et disulfirame?
+peut on valsartan et lithium?
