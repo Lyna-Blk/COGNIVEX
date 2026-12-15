@@ -67,4 +67,4 @@ Les fichiers séparés Q17–Q30 ne sont pas inclus : leurs 14 lignes sont déj�
 - Examen documentaire des 15 relations : terminé.
 - Préparation de la livraison Git : présente dans cette branche.
 
-La branche `main` n'a pas été modifiée.
+
